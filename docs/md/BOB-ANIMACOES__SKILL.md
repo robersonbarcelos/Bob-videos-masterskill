@@ -1,0 +1,72 @@
+---
+name: bob-animacoes
+description: "Rota da central BOB-videos: o pedido de vídeo entra pelo orquestrador bob-videos (briefing G0-G6) e chega aqui já com BRIEFING.md; se chamada direto, rodar antes os portões da bob-videos. BOB-ANIMAÇÕES: animações ILUSTRADAS desenhadas em código (canvas/WebGL), sem filmagem: explainer, 'história de X', lista, missão, notícia animada, filme curto. Dois motores: animate (7 estilos: pixel, isométrico, papel, nanquim, risografia, esboço, matemática) e opuscar (43 estilos de cinema: HD-2D 3D, infográfico isométrico, pixel RPG, keynote escura, dataviz, quadro branco, produto em vidro 3D, aquarela, anime 80, xilogravura...), ou num estilo novo criado a partir de referências. Trilha sonora gerada em código, narração opcional sincronizada palavra a palavra, exporta 9:16, 1:1, 4:5 e 16:9 da mesma peça. Usar quando pedirem animação ilustrada, desenho animado explicativo, vídeo da Intus HUB AI News em pixel/isométrico, ou vídeo sem pessoa com cara de ilustração. NÃO é para editar filmagem (video-edit-reels) nem para cards/motion sobre vídeo gravado (video-motion-hf)."
+metadata:
+  version: 1.0.0
+---
+
+# BOB-ANIMAÇÕES (animação ilustrada em código)
+
+Pasta: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos/BOB-ANIMACOES/` (sem acento no nome da pasta para não quebrar ffmpeg/scripts no Windows).
+Motor: skill `animate` (github.com/cth9191/animate, MIT) copiada em `skill-animate/`. **Ler `skill-animate/SKILL.md` ao começar uma peça** (é o fluxo completo); este arquivo só adapta ao nosso trabalho.
+
+## Qual motor usar
+| Pedido | Motor | Por quê |
+|---|---|---|
+| Peça curta (até ~30 s), estilos simples, vários formatos (9:16, 1:1, 16:9) da mesma peça | **animate** (`skill-animate/`) | fluxo com gates e exportação multi-formato prontos |
+| Qualidade de cinema, 3D, infográfico, filme de 30 s a vários minutos, narração e trilha elaboradas | **opuscar** (`opuscar/`) | 43 estilos com guia de direção cada; render mais rápido que tempo real |
+| Desenho à mão (nanquim, lápis, risografia, serigrafia), personagem com poses, **rabiscos animados sobre FOTO REAL de produto/objeto do cliente** | **hand-drawn** (`hand-drawn/`) | doodle sobre foto testado com o trailer da Mônaco (`pieces/monaco-doodle`) |
+| Intus HUB AI News | opuscar `hd-2d` (pixel em diorama 3D) ou `iso-infographic` como base do estilo Intus | mais próximos do pixel art isométrico aprovado |
+
+## Onde fica cada coisa
+| Pasta | O que é |
+|---|---|
+| `skill-animate/` | motor original: SKILL.md, grammar/ (histórias), kit/, tools/, styles/ (7 estilos) |
+| `pieces/<cliente>-<peca>/` | cada animação (piece.json, src/, renders/) |
+| `styles/` | estilos NOSSOS criados a partir de referências (ex.: `intus-pixel-isometrico`) |
+| `node_modules/` | Playwright 1.58.0 (usa o Chromium já instalado no PC, sem download) |
+| `opuscar/` | motor 2 (github.com/lemomo-ai/lemo-opuscar, MIT): `styles/<estilo>/STYLE.md` (guia), `DIRECTOR.md`, `TECHNIQUE.md`, `core/` (render, áudio, TTS) |
+| `testes-opuscar/` | renders de teste (infográfico isométrico, HD-2D) |
+
+## opuscar no Windows (testado 10/10/2026, roda nativo, SEM WSL)
+- NÃO usar `setup.sh` (só conhece `.venv/bin`). Já instalado à mão: `npm install` + Chromium headless do Playwright + `.venv` com `requirements.txt`. Python do motor: `opuscar/.venv/Scripts/python`.
+- Comandos (rodar dentro de `opuscar/`): `node core/render/still.mjs <peca> 3 12` (quadros) · `node core/render/video.mjs <peca> --fps 24 --workers 4 --out <mp4>` · `--size 1080x1920` para vertical · mix/mux em `core/README.md` (mux.sh é shell: no Windows rodar os passos de ffmpeg dele direto ou pelo Git Bash).
+- Os `styles/*/demo/` vêm SEM fontes e áudio (são para ler). Peça nossa = nova pasta em `pieces/`, seguindo `DIRECTOR.md` + o `STYLE.md` do estilo, com fontes locais em `fonts/`.
+- Velocidade medida: infográfico isométrico 59 s de filme em 46 s; HD-2D (3D, GPU RTX 2060) 76 s em 69 s.
+- Narração do motor é TTS em inglês/chinês (Kokoro/edge-tts). Para PT: voz gravada, ou TTS só com autorização e em peça sem pessoa real.
+
+
+Rodar tudo a partir de `BOB-ANIMACOES/`: `node skill-animate/tools/<tool>.mjs pieces/<nome> ...`
+
+## Fluxo (gates do motor, nunca pular)
+0. **Intake** (`skill-animate/intake.md`): tema, formato(s), voz, estilo (mostrar a galeria: `node skill-animate/tools/gallery.mjs pieces/galeria.png`), música, produto.
+1. **História**: formato da `grammar/FORMATS.md` + tabela de beats. Fatos checados na web com fonte. Aprovação.
+2. **Visual**: 2 a 4 quadros do estilo. Aprovação.
+3. **Storyboard**: todo beat num quadro numerado. Aprovação por número.
+4. **Build + export**: `build.mjs` → `export.mjs --share [--formats 9:16,1:1,16:9]` → `review.mjs`.
+5. **Entrega**: copiar o MP4 para a pasta da sessão antes de enviar.
+
+## Regras do nosso fluxo (somam às do motor)
+- **Copy na tela e narração**: copy-qa-sms obrigatório, sem travessão, PT-BR com acento.
+- **Intus HUB AI News**: nome oficial sempre esse; paleta do brand guide v2 (Hub Night #050D1F, azuis, dourado #F0B429); estilo visual aprovado das imagens = pixel art isométrico 32-bit → criar o estilo `styles/intus-pixel-isometrico` via `skill-animate/new-style.md` usando imagens aprovadas da newsletter como referência (os estilos `pixel` e `isometric` do motor são pontos de partida, não o visual final).
+- **Narração**: voz do Diego só gravada/autorizada; voz sintética só em peça sem pessoa real, perguntando antes. Timing local com faster-whisper (já temos).
+- **Música**: o motor compõe em código; trilha licenciada do cliente tem prioridade se existir.
+- **Nunca publicar.** Entregar para aprovação.
+
+## Fatos medidos (10/10/2026)
+- Demo pixel 6 s 9:16: 144 quadros em 14 s + áudio e stems → MP4 em ~55 s no total. Demo isométrico: idem.
+- `review.mjs` procura `renders/final.mp4`; com `--formats` o nome sai `final-1080x1920.mp4`: renomear ou exportar sem `--formats` antes do review.
+- Testes em `pieces/teste-pixel` e `pieces/teste-isometrico` (`folha_testes.jpg`).
+
+## Motor 3: hand-drawn (desenho à mão + doodle sobre foto) · instalado 15/10/2026
+Fonte: github.com/alesha-pro/tools (MIT), em `hand-drawn/`. Ler `hand-drawn/SKILL.md` e, para foto, `hand-drawn/references/doodle.md`.
+- **Projeto:** pasta em `pieces/<cliente>-<peca>/` com `core.js studio.js cels.js materials.js render.mjs photo.mjs package.json` copiados de `hand-drawn/assets` e `hand-drawn/scripts`; `npm i`.
+- **Chrome:** `export CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe"` antes de `node render.mjs` / `node photo.mjs`.
+- **Foto do objeto:** recortar com fundo transparente e registrar com `node photo.mjs <png> --name <id> --keep`. Objeto "caixa com portas abertas" (trailer) confunde SAM 2 e rembg (acham que o interior é fundo): usar contorno manual do corpo + recorte automático só para rodas/escadas (exemplo em `ferramentas/separacao-objetos/teste-trailer/`). rembg instalado no .venv de `ferramentas/separacao-objetos` (`.venv/Scripts/rembg i -m isnet-general-use`).
+- **Render:** `node render.mjs <film>.html --grid 12` (prévia) → `node render.mjs <film>.html` (MP4 + trilha gerada). 9:16 = `defineFilm({... format:{ar:'9:16'}})` → canvas 1080x1920.
+- **Armadilha:** texto escreve na velocidade `str.length*0.05 s`; frase longa não termina antes da cena trocar e passa da borda: definir `dur` e `size` (tamanho ~80-90 em 9:16).
+- **Teste Mônaco (10,4 s):** trailer real entra numa estrada desenhada (Chapada) → relógio "pronto em 90 minutos" + convidados rabiscados → noite com cabines acesas e varal de luzes, assinatura "onde a Mônaco chega, tudo funciona". Frases tiradas dos materiais do cliente.
+
+
+## Motor 4 · PERSONAGENS (personagem pintado à mão com emoções)
+Quando o pedido for um personagem/mascote animado (personagem humanizado da Intus, mascote de cliente): `personagens/` (p5.brush, MIT). Ler `personagens/LEIA-ME-CENTRAL.md` e `personagens/ANIMATION_GUIDE.md`. O Clawd do kit é só molde: em produção, desenhar o nosso personagem.

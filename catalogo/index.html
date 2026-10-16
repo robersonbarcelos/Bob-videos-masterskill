@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca BOB-videos</title>
+<style>
+  :root { --bg:#0d1017; --panel:#151a24; --line:#252c3a; --tx:#e9edf5; --mut:#8b95a8; --acc:#f0b429; --acc2:#3399ff; --ok:#3ecf8e; --chip:#1d2330; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f5f6f8; --panel:#fff; --line:#e1e4ea; --tx:#141821; --mut:#5d6677; --chip:#eef0f4; } }
+  :root[data-theme="light"] { --bg:#f5f6f8; --panel:#fff; --line:#e1e4ea; --tx:#141821; --mut:#5d6677; --chip:#eef0f4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { padding:28px 24px 8px; max-width:1500px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; letter-spacing:-.01em; }
+  .sub { color:var(--mut); font-size:14px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:120px; }
+  .stat b { display:block; font-size:22px; } .stat span { color:var(--mut); font-size:12px; }
+  nav { position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .navin { max-width:1500px; margin:0 auto; padding:10px 24px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .tab { background:var(--chip); color:var(--tx); border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; font:inherit; font-size:14px; }
+  .tab.on { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  #busca { margin-left:auto; min-width:220px; flex:0 1 320px; background:var(--panel); color:var(--tx); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font:inherit; }
+  main { max-width:1500px; margin:0 auto; padding:18px 24px 60px; }
+  .intro { color:var(--mut); margin:0 0 14px; max-width:980px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+  .chip { background:var(--chip); border:1px solid var(--line); color:var(--tx); border-radius:999px; padding:4px 11px; font-size:13px; cursor:pointer; }
+  .chip.on { background:var(--acc2); border-color:var(--acc2); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+  .grid.vert { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .it { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .media { position:relative; background:#000; aspect-ratio:16/9; overflow:hidden; }
+  .vert .media { aspect-ratio:9/16; }
+  .media img, .media video { width:100%; height:100%; object-fit:cover; display:block; }
+  .media .sem { position:absolute; inset:0; display:grid; place-items:center; color:#7c869a; font-size:13px; padding:12px; text-align:center; }
+  .media iframe { position:absolute; left:0; top:0; width:1920px; height:1080px; border:0; transform-origin:0 0; pointer-events:none; background:#000; }
+  .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .t { font-weight:600; font-size:14.5px; }
+  .d { color:var(--mut); font-size:13px; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; }
+  .tg { font-size:11.5px; background:var(--chip); border-radius:6px; padding:2px 7px; color:var(--mut); }
+  .tg.ok { background:color-mix(in srgb,var(--ok) 22%,transparent); color:var(--ok); }
+  .tg.acc { background:color-mix(in srgb,var(--acc) 22%,transparent); color:var(--acc); }
+  .btn { align-self:flex-start; background:transparent; border:1px solid var(--line); color:var(--tx); border-radius:8px; padding:5px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  .btn:hover { border-color:var(--acc); }
+  .mais { display:block; margin:18px auto 0; }
+  .vazio { color:var(--mut); padding:30px 0; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+  .wrap { overflow-x:auto; }
+  @media (max-width:600px) { header, main, .navin { padding-left:16px; padding-right:16px; } #busca { min-width:0; flex:1 1 100%; } .grid, .grid.vert { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+  .form { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .fq { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .fq label { font-weight:600; font-size:14px; } .fq .g { color:var(--acc); font-weight:700; margin-right:6px; }
+  .fq select, .fq input, .fq textarea, #saida { background:var(--bg); color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; font-size:14px; width:100%; }
+  .fq textarea { min-height:70px; resize:vertical; }
+  #saida { min-height:260px; font-family:ui-monospace,Consolas,monospace; font-size:13px; margin-top:14px; }
+  .rota { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .rota h3 { margin:0 0 6px; font-size:16px; } .rota .k { color:var(--acc); }
+  .lnk { color:var(--acc2); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Biblioteca BOB-videos</h1><div class="sub"><a href="../docs/index.html" style="color:var(--acc2)">Documentação completa: skills, gates, receitas, perfis</a></div>
+  <div class="sub" id="sub"></div>
+  <div class="stats" id="stats"></div>
+</header>
+<nav><div class="navin" id="tabs"><input id="busca" placeholder="Buscar (ex.: número, gráfico, chat, 3d, mapa)"></div></nav>
+<main id="main"></main>
+<script src="dados.js"></script>
+<script>
+const D = window.DADOS, S = D.secoes, $ = s => document.querySelector(s);
+const TAG = { 'motion-primitive':'movimento base','showcase':'vitrine','transition':'transição','typography':'tipografia','overlay':'overlay','video-primitive':'vídeo','reveal':'revelação','carousel':'carrossel','images':'imagens','3d':'3D','gallery':'galeria','shader':'shader','captions':'legenda','product-demo':'demo de produto','background':'fundo','effect':'efeito','caption-style':'estilo de legenda','data':'dados/números','camera':'câmera','text':'texto','webgl':'WebGL','mock-ui':'tela simulada','vertical':'vertical 9:16','title-card':'título','social':'social','handwritten':'manuscrito','lower-third':'lower-third','chart':'gráfico','map':'mapa','logo':'logo','ai':'IA','chat':'chat','app':'app','counter':'contador','kinetic':'cinético','glitch':'glitch','particles':'partículas' };
+const tr = t => TAG[t] || t;
+const ABAS = [
+  ['comecar', 'Começar um vídeo', 7, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo da central passa por G0 a G6 antes de produzir. O estilo (G3) é escolhido nas abas desta biblioteca.'],
+  ['fluxos', 'Fluxos e gates', S.fluxos.rotas.length, 'As rotas da central: qual skill roda, quais abas da biblioteca usar e quais gates aprovam o vídeo. Abaixo, os gates de saída e as 11 dinâmicas do Arsenal ONE TAKE (entram em todo motion).'],
+  ['nossos', 'Nossos testes', S.nossos.length, 'Vídeos que produzimos aqui com as ferramentas da central. É o nível real de entrega hoje.'],
+  ['registro', 'Blocos prontos HyperFrames', S.registro.length, 'Blocos e componentes prontos do motor de motion: passe o mouse para ver a prévia em movimento (vem da internet). Um bloco vira peça nossa trocando textos e cores pela marca do cliente.'],
+  ['cards', 'Cards da biblioteca', S.cards.length, 'Cards com textos e cores editáveis (2 estilos). Clique em "ver animado" para tocar o card. Os de apoio viram overlay 9:16 com card_reels.py; os de tela cheia precisam de versão vertical.'],
+  ['animacao', 'Estilos de animação', S.animacao.length, 'Estilos de animação ilustrada em código (BOB-ANIMAÇÕES): opuscar = cinema, 3D, infográfico; animate = curto e multi-formato.'],
+  ['legendas', 'Estilos de legenda', S.legendas.length, 'Identidades de legenda do motor (legenda atrás da pessoa e variações). As marcadas como testadas têm vídeo na aba Nossos testes.'],
+  ['inspiracoes', 'Inspirações', S.inspiracoes.length, '703 vídeos de motion feitos por IA (Claude Opus 5.5) com o prompt usado pelo criador. Filtre por tipo e tecnologia; clique na imagem para ver o vídeo e em "post" para o original. Escolha um e eu reproduzo com as nossas ferramentas.'],
+  ['curvas', 'Curvas medidas', S.curvas.length, 'As 12 curvas de animação medidas em 53 trechos de motion profissional (motionmaxxing). Use pelo nome em curvas.js. Linha tracejada = chegada ao destino (100%).'],
+  ['jogadas', 'Jogadas por cena', S.jogadas.length, 'Regras decodificadas de filmes profissionais, por momento (gancho, prova, virada, CTA) e conteúdo. Consulta por cena: biblioteca-motion/jogadas/consultar.py. Texto original em inglês; regras decodificadas por modelo, os números medidos valem mais.'],
+  ['transicoes', 'Transições', S.transicoes.length, 'Famílias de transição com código de referência, mais as aprovadas entre takes.'],
+];
+let aba = location.hash.slice(1) || 'comecar', filtro = null, limite = 60;
+$('#sub').textContent = `Central de vídeo: comece pela aba Começar · tudo o que a central sabe fazer em edição, motion e animação · gerado em ${D.gerado}`;
+$('#stats').innerHTML = ABAS.map(a => `<div class="stat"><b>${a[2]}</b><span>${a[1]}</span></div>`).join('');
+$('#tabs').insertAdjacentHTML('afterbegin', ABAS.map(a => `<button class="tab" data-a="${a[0]}">${a[1]}</button>`).join(''));
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { aba = b.dataset.a; filtro = null; limite = 60; location.hash = aba; render(); });
+$('#busca').oninput = () => { limite = 60; render(); };
+const q = () => $('#busca').value.trim().toLowerCase();
+const has = (o) => !q() || JSON.stringify(o).toLowerCase().includes(q());
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function hoverVideo(el){ const v = el.querySelector('video'); if(!v) return; el.onmouseenter = () => { if(!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }; el.onmouseleave = () => v.pause(); }
+function chips(lista){ return `<div class="chips">${lista.map(([k,n]) => `<span class="chip ${filtro===k?'on':''}" data-f="${esc(k)}">${esc(k)} <span style="opacity:.6">${n}</span></span>`).join('')}</div>`; }
+function bindChips(){ document.querySelectorAll('.chip').forEach(c => c.onclick = () => { filtro = filtro === c.dataset.f ? null : c.dataset.f; limite = 60; render(); }); }
+function mais(total){ return total > limite ? `<button class="btn mais" id="mais">Mostrar mais (${total - limite} restantes)</button>` : ''; }
+
+function ligarAbas(){
+  document.querySelectorAll('[data-go]').forEach(e => e.onclick = () => { aba = e.dataset.go; filtro = null; location.hash = aba; render(); scrollTo(0, 0); });
+  if (aba !== 'comecar') return;
+  const F = S.fluxos, g = id => document.getElementById(id);
+  const upd = () => { const r = F.rotas.find(x => x.id === g('f1').value);
+    g('f1d').innerHTML = `Skill: <b>${esc(r.skill)}</b><br>Gates: ${esc(r.gates.join(' · '))}`;
+    g('f3d').innerHTML = 'Escolher em: ' + r.abas.map(a => `<span class="lnk" data-go="${a}">${esc((ABAS.find(x => x[0] === a) || [a, a])[1])}</span>`).join(' · ');
+    document.querySelectorAll('#f3d [data-go]').forEach(e => e.onclick = () => { aba = e.dataset.go; location.hash = aba; render(); scrollTo(0, 0); });
+    g('saida').value = `BRIEFING DE VÍDEO (BOB-videos)\nG0 Pra quem: ${g('f0').value} | ${g('f0b').value}\nG1 Tipo: ${r.id} · ${r.nome} → ${r.skill}\nG2 Formato: ${g('f2').value} | ${g('f2b').value}\nG3 Estilo: ${g('f3').value}\nG4 Gancho: ${g('f4').value || '(gerar 5-7 opções)'}\nG5 Roteiro/material: ${g('f5').value}\nG6 Observações: ${g('f6').value}\nGates de saída: ${r.gates.join(', ')}`; };
+  document.querySelectorAll('.fq select, .fq input, .fq textarea').forEach(e => e.oninput = upd); upd();
+  g('copiar').onclick = () => { g('saida').select(); try { navigator.clipboard.writeText(g('saida').value); } catch (e) { document.execCommand('copy'); } g('copiar').textContent = 'Copiado'; };
+}
+function render(){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.a === aba));
+  const A = ABAS.find(a => a[0] === aba); let h = `<p class="intro">${A[3]}</p>`;
+  if (aba === 'comecar') {
+    const F = S.fluxos, op = a => a.map(x => `<option>${esc(x)}</option>`).join('');
+    h += `<div class="form">
+      <div class="fq"><label><span class="g">G0</span>Pra quem</label><select id="f0">${op(['(novo cliente)', ...F.clientes])}</select><input id="f0b" placeholder="público e objetivo (seguir, comentar, vender...)"></div>
+      <div class="fq"><label><span class="g">G1</span>Tipo de vídeo</label><select id="f1">${F.rotas.map(r => `<option value="${r.id}">${r.id} · ${esc(r.nome)}</option>`).join('')}</select><div class="d" id="f1d"></div></div>
+      <div class="fq"><label><span class="g">G2</span>Formato</label><select id="f2">${op(['9:16 Reels/Shorts', '1:1', '4:5', '16:9'])}</select><input id="f2b" placeholder="duração · narração (gravada / voz do Diego / sem) · CTA"></div>
+      <div class="fq"><label><span class="g">G3</span>Estilo</label><input id="f3" placeholder="item escolhido na biblioteca ou referência"><div class="d" id="f3d"></div></div>
+      <div class="fq"><label><span class="g">G4</span>Gancho (3 s)</label><textarea id="f4" placeholder="ideia do gancho ou deixe vazio: a central gera 5-7 (hook-writer + protocolo viral, 3 camadas: fala, texto, 1º segundo)"></textarea></div>
+      <div class="fq"><label><span class="g">G5</span>Roteiro / material</label><textarea id="f5" placeholder="link, arquivo, tema ou roteiro (copy-qa obrigatório)"></textarea></div>
+      <div class="fq"><label><span class="g">G6</span>Observações</label><textarea id="f6" placeholder="prazo, o que não pode, referências"></textarea></div>
+    </div><textarea id="saida" readonly></textarea><button class="btn" id="copiar" style="margin-top:8px">Copiar briefing</button>`;
+  }
+  if (aba === 'fluxos') {
+    const F = S.fluxos;
+    h += `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${F.rotas.filter(has).map(r => `<div class="rota"><h3><span class="k">${r.id}</span> · ${esc(r.nome)}</h3><div class="d"><b>Skill:</b> ${esc(r.skill)}</div><div class="d"><b>Abas para escolher o estilo:</b> ${r.abas.map(a => `<span class="lnk" data-go="${a}">${esc((ABAS.find(x => x[0] === a) || [a, a])[1])}</span>`).join(' · ')}</div><div class="tags" style="margin-top:8px">${r.gates.map(g => `<span class="tg acc">${esc(g)}</span>`).join('')}</div></div>`).join('')}</div>`;
+    h += `<h3 style="margin:26px 0 8px">Clientes: o que já existe (G0)</h3><div class="wrap"><table><tr><th>Cliente</th><th>Master (voz, marca, copy)</th><th>Perfil de VÍDEO</th><th>Marca CSS (motion)</th></tr>${F.cobertura.map(c => `<tr><td><b>${esc(c.c)}</b></td><td>${c.m ? '<span class="tg ok">sim</span>' : '-'}</td><td>${c.v ? '<span class="tg ok">pronto</span>' : '<span class="tg">criar no 1º vídeo</span>'}</td><td>${c.k ? '<span class="tg ok">sim</span>' : '-'}</td></tr>`).join('')}</table></div>`;
+    h += `<h3 style="margin:26px 0 8px">Portões de entrada</h3><div class="wrap"><table><tr><th>Portão</th><th>O quê</th><th>Como</th></tr>${F.portoes.map(p => `<tr><td><b>${p[0]}</b></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')}</table></div>`;
+    h += `<h3 style="margin:26px 0 8px">Gates de saída</h3><div class="wrap"><table><tr><th>Gate</th><th>Comando</th></tr>${F.saida.map(p => `<tr><td>${esc(p[0])}</td><td><code>${esc(p[1])}</code></td></tr>`).join('')}</table></div>`;
+    h += `<h3 style="margin:26px 0 8px">Arsenal ONE TAKE · 11 dinâmicas (uso comercial ok)</h3><div class="wrap"><table><tr><th>#</th><th>Dinâmica</th><th>Chamada</th><th>Quando usar</th></tr>${F.dinamicas.map(x => `<tr><td>${x.n}</td><td><b>${esc(x.nome)}</b></td><td><code>${esc(x.cham)}</code></td><td>${esc(x.uso)}</td></tr>`).join('')}</table></div>`;
+  }
+  if (aba === 'nossos') {
+    const L = S.nossos.filter(has);
+    h += `<div class="grid vert">${L.map(x => `<div class="it"><div class="media"><video src="../${esc(x.video)}#t=1.5" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="t">${esc(x.nome)}</div><div class="d">${esc(x.desc)}</div><div class="tags"><span class="tg ${x.status==='aprovado'?'ok':'acc'}">${esc(x.status)}</span><span class="tg">${esc(x.tipo)}</span><span class="tg">${esc(x.cliente)}</span></div></div></div>`).join('')}</div>`;
+    h += `<p class="intro" style="margin-top:22px">Peças aprovadas na biblioteca: ${S.pecas.map(p => `<b>${esc(p.nome)}</b> (${esc(p.cliente)})`).join(' · ')}</p>`;
+  }
+  if (aba === 'registro') {
+    const cont = {}; S.registro.forEach(x => x.tags.forEach(t => cont[tr(t)] = (cont[tr(t)]||0)+1));
+    const top = Object.entries(cont).sort((a,b) => b[1]-a[1]).slice(0, 34);
+    const L = S.registro.filter(x => has(x) && (!filtro || x.tags.map(tr).includes(filtro))).sort((a,b) => (!!b.video - !!a.video));
+    h += chips(top) + `<div class="grid">${L.slice(0, limite).map(x => `<div class="it"><div class="media">${x.poster ? `<img loading="lazy" src="${esc(x.poster)}" alt="">` : `<div class="sem">sem prévia online · ${esc(x.tipo === 'component' ? 'componente' : 'bloco')}</div>`}${x.video ? `<video muted loop playsinline preload="none" data-src="${esc(x.video)}" style="position:absolute;inset:0"></video>` : ''}</div><div class="body"><div class="t">${esc(x.titulo)}</div><div class="d">${esc(x.desc).slice(0, 170)}</div><div class="tags"><span class="tg acc">${x.tipo === 'component' ? 'componente' : 'bloco'}</span>${x.dim ? `<span class="tg">${esc(x.dim)}</span>` : ''}${x.tags.slice(0, 4).map(t => `<span class="tg">${esc(tr(t))}</span>`).join('')}</div></div></div>`).join('')}</div>` + mais(L.length);
+  }
+  if (aba === 'cards') {
+    const tipos = {}; S.cards.forEach(c => { const k = `${c.estilo.replace(/^\d+-/,'')} · ${c.tipo}`; tipos[k] = (tipos[k]||0)+1; });
+    const L = S.cards.filter(c => has(c) && (!filtro || `${c.estilo.replace(/^\d+-/,'')} · ${c.tipo}` === filtro));
+    h += chips(Object.entries(tipos)) + `<div class="grid">${L.slice(0, limite).map(c => `<div class="it"><div class="media" data-card="../${esc(c.arquivo)}"><div class="sem">${esc(c.tipo)}<br>${esc(c.variante)}</div></div><div class="body"><div class="t">${esc(c.variante || c.id)}</div><div class="d">${esc(c.estilo.replace(/^\d+-/,''))} · ${esc(c.nivel)}</div><div class="d">Textos editáveis: ${esc(c.slots.join(', ') || '-')}</div><button class="btn ver">ver animado</button></div></div>`).join('')}</div>` + mais(L.length);
+  }
+  if (aba === 'animacao') {
+    const mot = [['opuscar', S.animacao.filter(a => a.motor === 'opuscar').length], ['animate', S.animacao.filter(a => a.motor === 'animate').length]];
+    const L = S.animacao.filter(a => has(a) && (!filtro || a.motor === filtro));
+    h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags"><span class="tg acc">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
+  }
+  if (aba === 'legendas') {
+    const L = S.legendas.filter(has);
+    h += `<div class="wrap"><table><tr><th>Estilo</th><th>Superfície</th><th>Voz</th><th>Quando usar</th><th>Cena</th></tr>${L.map(l => `<tr><td><b>${esc(l.nome)}</b>${l.testado ? ' <span class="tg ok">testado</span>' : ''}</td><td>${esc(l.superficie)}</td><td>${esc(l.voz)}</td><td>${esc(l.quando)}</td><td>${esc(l.cena)}</td></tr>`).join('')}</table></div>`;
+  }
+
+  if (aba === 'inspiracoes') {
+    const TEC = { canvas: 'canvas', svg: 'SVG', threejs: '3D (three.js)', shader: 'shader', gsap: 'GSAP', css: 'CSS', audio: 'com áudio', playable: 'jogável', particles: 'partículas', pixel: 'pixel' };
+    const cnt = {}; S.inspiracoes.forEach(x => { cnt[x.cat] = (cnt[x.cat] || 0) + 1; x.tec.forEach(t => { const k = TEC[t] || t; cnt[k] = (cnt[k] || 0) + 1; }); });
+    const L = S.inspiracoes.filter(x => has(x) && (!filtro || x.cat === filtro || x.tec.map(t => TEC[t] || t).includes(filtro)));
+    h += chips(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 16)) + `<div class="grid">${L.slice(0, limite).map(x => `<div class="it"><a class="media" href="${esc(x.ver || x.post)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img)}" alt=""></a><div class="body"><div class="t">@${esc(x.a)}</div><div class="d">${esc(x.p).slice(0, 220)}${x.p.length > 220 ? '…' : ''}</div><div class="tags"><span class="tg acc">${esc(x.cat)}</span>${x.tec.slice(0, 3).map(t => `<span class="tg">${esc(TEC[t] || t)}</span>`).join('')}<a class="tg" href="${esc(x.post)}" target="_blank" rel="noopener">post</a></div></div></div>`).join('')}</div>` + mais(L.length);
+  }
+  if (aba === 'curvas') {
+    h += `<div class="chips">${S.regras_curvas.map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div>`;
+    const L = S.curvas.filter(has);
+    h += `<div class="grid">${L.map(c => { const W = 260, H = 170, P = 20, mx = Math.max(1.5, ...c.pts), mn = Math.min(0, ...c.pts);
+      const y = v => H - P - (v - mn) / (mx - mn) * (H - 2 * P), x = i => P + i / 40 * (W - 2 * P);
+      const d = c.pts.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+      return `<div class="it"><div class="media" style="aspect-ratio:auto;background:var(--panel)"><svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+        <line x1="${P}" x2="${W - P}" y1="${y(1)}" y2="${y(1)}" stroke="var(--mut)" stroke-dasharray="4 4"/><line x1="${P}" x2="${W - P}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>
+        <path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3"/>
+        <circle r="7" fill="var(--acc2)"><animateMotion dur="${(c.q / 30 * 2.2).toFixed(2)}s" repeatCount="indefinite" path="${d}" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear"/></circle></svg></div>
+        <div class="body"><div class="t">${esc(c.pt)} <span class="d">· ${esc(c.orig)}</span></div><div class="d">${esc(c.uso)}</div><div class="tags"><span class="tg acc">${c.q} quadros · ${(c.q / 30).toFixed(2)} s</span></div></div></div>`; }).join('')}</div>`;
+  }
+  if (aba === 'jogadas') {
+    const MOM = { hook: 'gancho', proof: 'prova', turn: 'virada', cta: 'CTA' }, CON = { type: 'texto', ui: 'interface', logo: 'logo', number: 'número', abstract: 'abstrato', '3d': '3D', photo: 'foto' };
+    const cnt = {}; S.jogadas.forEach(j => { cnt[MOM[j.m] || j.m] = (cnt[MOM[j.m] || j.m] || 0) + 1; j.c.forEach(c => cnt[CON[c] || c] = (cnt[CON[c] || c] || 0) + 1); });
+    const L = S.jogadas.filter(j => has(j) && (!filtro || (MOM[j.m] || j.m) === filtro || j.c.map(c => CON[c] || c).includes(filtro)));
+    h += chips(Object.entries(cnt)) + `<div class="wrap"><table><tr><th>Momento</th><th>Conteúdo</th><th>Mecânica</th><th>Regra</th></tr>${L.slice(0, limite).map(j => `<tr><td><b>${esc(MOM[j.m] || j.m)}</b><div class="d">${esc(j.id)}</div></td><td>${esc(j.c.map(c => CON[c] || c).join(', '))}</td><td>${esc(j.mec.replace(/-/g, ' '))}</td><td>${esc(j.r)}</td></tr>`).join('')}</table></div>` + mais(L.length);
+  }
+  if (aba === 'transicoes') {
+    h += `<div class="wrap"><table><tr><th>Aprovadas entre takes</th><th>Cliente</th></tr><tr><td>Dissolução 0,3 s sem som</td><td>BNB CONNECT</td></tr><tr><td>Fadeblack 0,4 s</td><td>VEM PRA EUROPA</td></tr><tr><td>Dissolução 0,4 s</td><td>CAROL</td></tr><tr><td>Corte seco dentro da fala</td><td>todos</td></tr></table></div>
+      <p class="intro" style="margin-top:18px">Famílias de transição de motion com código (biblioteca-motion/transicoes/referencia). Prévias em movimento: aba Blocos prontos, filtro "transição" (${S.registro.filter(x => x.tags.includes('transition')).length} itens).</p>
+      <div class="chips">${S.transicoes.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  }
+  $('#main').innerHTML = h; bindChips(); ligarAbas();
+  document.querySelectorAll('.it').forEach(hoverVideo);
+  const m = $('#mais'); if (m) m.onclick = () => { limite += 60; render(); };
+  document.querySelectorAll('.ver').forEach(b => b.onclick = () => {
+    const box = b.closest('.it').querySelector('.media'); const w = box.clientWidth;
+    box.innerHTML = `<iframe src="${box.dataset.card}" style="transform:scale(${w/1920})"></iframe>`; b.textContent = 'carregando...';
+    const f = box.querySelector('iframe');
+    f.onload = () => {   // o card nasce pausado (o motor comanda quadro a quadro): dar play em loop
+      let n = 0; const tenta = () => {
+        const t = f.contentWindow && f.contentWindow.__timelines, ks = t ? Object.keys(t) : [];
+        if (!ks.length) { if (n++ < 40) return setTimeout(tenta, 100); b.textContent = 'sem animação'; return; }
+        // relógio próprio: avança o card quadro a quadro (como o motor faz no render), em loop com 0,8 s de pausa no fim
+        const t0 = performance.now();
+        const tick = () => { if (!f.isConnected) return clearInterval(id); const tempo = (performance.now() - t0) / 1000;
+          ks.forEach(k => { const tl = t[k], d = Math.max(tl.duration(), 0.1); tl.pause(); tl.seek(Math.min(tempo % (d + 0.8), d), false); }); };
+        const id = setInterval(tick, 33); tick();
+        b.textContent = 'tocando (em loop)';
+      }; tenta();
+    };
+  });
+}
+render();
+</script>
+</body>
+</html>

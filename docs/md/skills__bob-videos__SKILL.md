@@ -1,0 +1,138 @@
+---
+name: bob-videos
+description: "ORQUESTRADOR e porta de entrada de todo vídeo da central BOB-videos (edição, motion, animação, colagem, vídeo gerado por IA). Usar SEMPRE que o usuário chegar com um material, ideia ou pedido de vídeo: 'quero fazer um vídeo', 'edita esse vídeo', 'faz um reels', 'motion disso', 'anima isso', 'vídeo pro cliente X'. Roda o portão de briefing (pra quem, tipo, formato, estilo com a biblioteca aberta, gancho de 3 s, roteiro com copy-qa, plano de cenas), escolhe a rota certa e liga os gates de saída. Depois entrega o trabalho para a skill da rota (video-edit-reels, video-motion-hf, bob-animacoes, broll-colagem, video-engine-gate)."
+---
+
+# BOB-videos · Orquestrador (porta de entrada + portões + rotas + gates)
+
+Como o production-orchestrator-sms do Master, mas para vídeo: interpreta o pedido, roda os portões, chama as skills de gancho/roteiro/copy, roteia para a skill de produção certa e cobra os gates de saída. Pedidos de vídeo que chegarem pelo orquestrador do Master também caem aqui.
+
+Central: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos` (mapa completo em `CENTRAL.md`).
+Nenhum vídeo começa sem passar pelos portões G0 a G6. Cada portão termina com aprovação do usuário.
+Registrar as respostas em `<projeto>/BRIEFING.md` (modelo em `skills/bob-videos/BRIEFING-MODELO.md`).
+
+## Passo 0 · Abrir a biblioteca (sempre)
+```
+python ferramentas/comparador/servir.py . 8770      (na pasta BOB-videos, em segundo plano; se já estiver rodando, não abrir de novo)
+http://localhost:8770/catalogo/index.html           (abrir no navegador para o usuário)
+```
+A aba **Começar** tem o mesmo briefing em formulário: o usuário pode preencher e colar o resumo no chat.
+Antes de abrir, atualizar: `python catalogo/gerar.py`.
+
+## G0 · Pra quem (buscar, não perguntar)
+Rodar `python skills/bob-videos/perfil.py <cliente>` (ou `--todos` para a tabela de cobertura). Ele junta:
+- **Master** (`Master-social-design-system/clients/<cliente>/`): `CLAUDE.md`, `production-rules.md` (voz e proibições de copy), `brand-spec.md`/`DESIGN.md` (marca), `positioning-consolidado.md`, `content-system.md`, `video-style-reels.md`.
+- **BOB-videos**: perfil de VÍDEO `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e marca `biblioteca-motion/marcas/<cliente>.css`.
+Status que ele devolve:
+- **PRONTO** → seguir o perfil de vídeo + regras de copy do master. Não perguntar o que já está lá.
+- **SEM PERFIL DE VÍDEO** (existe no master) → ler o master, propor o perfil de vídeo a partir da marca e fazer só as perguntas que faltam (`profiles/_MODELO`); salvar o perfil depois da 1ª aprovação.
+- **CLIENTE NOVO** → onboarding no master (production-orchestrator-sms / social-media-context-sms) + briefing de vídeo.
+Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vender, explicar).
+
+## G1 · Tipo de vídeo (define a rota)
+| Tipo | Rota | Gates próprios |
+|---|---|---|
+| A · Edição de vídeo gravado | **video-edit-reels** | erros/takes, legenda, plano de B-roll, música 2 mixes, `reels.py qa` |
+| B · Edição + motion (cards, legenda atrás, overlays) | video-edit-reels → **video-motion-hf** | A + 3 variações de motion + `hf.py check` |
+| C · Motion do zero (sem filmagem): MOTION CARROSSEL ACHEI, explainer, anúncio, notícia | **video-motion-hf** (receita 4) | voz, legenda, `look.py`, **continuidade.py ≥ 0,75**, música 2 mixes |
+| D · Animação ilustrada / personagem | **bob-animacoes** (animate · opuscar · hand-drawn · personagens) | folha de quadros, trilha, `verificar_som` |
+| E · B-roll de colagem (metáfora de 5 s) | `broll-colagem/LEIA-ME.md` (IA, pago) | 3 portões próprios (metáfora → imagem → vídeo) |
+| F · Vídeo gerado por IA (Seedance, Omni, Flow) | **video-engine-gate** (gravado → takes + prompts Omni: `motion-takes`; personagem fixo entre cenas: `motion-scenes`) | gates da skill |
+| G · Cortar vídeo longo em Shorts | **shorts** → acabamento A/B | |
+| H · ONE TAKE (estudo, NÃO publica) | receita 7 | só quando o usuário escrever "ONE TAKE" |
+
+Em C, D e B o **Arsenal ONE TAKE** (`biblioteca-motion/arsenal-one-take/DINAMICAS.md`) entra sempre: cena vira a próxima, câmera operador.
+
+## G2 · Formato
+Proporção (9:16 padrão Reels · 1:1 · 4:5 · 16:9) · duração alvo · plataforma · narração (gravada / voz do Diego no ElevenLabs / sem) ·
+legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o perfil já define, não perguntar.
+
+**Skills de copy conectadas (quem faz o quê):**
+| Parte | Skill | Observação |
+|---|---|---|
+| Ângulo / framework narrativo | `narrative-framework-sms` | 5 frameworks; roda quando o ângulo está em aberto |
+| Gancho 3 s | `hook-writer-sms` + `protocolo-viral` | 11 padrões + contraste/contradição/loop de curiosidade |
+| Roteiro (fala, cenas, CTA falado) | `video-script-sms` | estrutura de Reel/Short/VSL |
+| Texto na tela e legenda queimada | regras do perfil de vídeo + `copy-qa-sms` | palavra-chave em destaque, sem travessão |
+| CTA | perfil de vídeo + `production-rules.md` do cliente | ex.: Intus "comenta PALAVRA", BNB WhatsApp, Moto Fácil telefone fixo |
+| Legenda do post (caption) | `caption-writer-sms` | entregue junto com o vídeo |
+| Referência de outro criador | `reference-analyzer-sms` · `ref-video-concepts` | copiar mecanismo, nunca a copy |
+| Gate final de toda copy | **`copy-qa-sms`** | obrigatório, sempre |
+
+## G3 · Estilo (escolher NA biblioteca: obrigatório abrir o HTML)
+**Sempre** abrir a biblioteca HTML para o usuário (servidor 8770 + navegador na aba indicada pela rota, ou `SendUserFile` do `catalogo/index.html` se o navegador não estiver disponível) e só então sugerir.
+Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usuário olhando o HTML. Abas por rota:
+- Edição: perfil do cliente + aba **Legendas** + **Peças**.
+- Motion: abas **Nossos testes** (formatos aprovados), **Cards**, **Blocos HyperFrames**, **Curvas**, **Jogadas**, **Transições**.
+- Animação: aba **Animação** (estilos dos 4 motores) e **Inspirações** (703 vídeos com prompt).
+Se o usuário trouxer referência: assistir com `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
+
+## G4 · Gancho de 3 segundos (obrigatório)
+Pergunta-mestra: **"Nos 3 primeiros segundos a pessoa está convencida a ver até o fim? Onde o vídeo paga essa promessa?"**
+1. Ângulo em aberto → `narrative-framework-sms` (Value-Stack, Problem-Proof, Hack List, Rant Callout, Demo Walkthrough).
+2. Gerar 5 a 7 ganchos com `hook-writer-sms` (11 padrões: Contrarian, Question, Story Opener, Statistic, List Preview, Bold Claim, Empathy, Before/After, Confession, Authority Steal, Future Shock) e cruzar com `protocolo-viral` (contraste, contradição, simbolismo emprestado, loop de curiosidade).
+3. Cada gancho de vídeo tem **3 camadas**: o que se FALA · o que está ESCRITO na tela · o que se VÊ/OUVE no 1º segundo (movimento, som, imagem que quebra o scroll). Marcar o recomendado e o momento em que o vídeo paga.
+4. Intus "Achei": seguir `feedback_hook_structure` e `feedback_carousel_repo_pattern` (tom de descoberta, subtítulo em trio).
+5. `copy-qa-sms` em todos antes de mostrar. Usuário escolhe 1 (ou 2 para teste A/B).
+
+## G5 · Roteiro e copy
+`video-script-sms` (ou o roteiro do usuário) + `caption-writer-sms` (legenda do post) → **`copy-qa-sms` obrigatório** em fala, texto na tela, legenda e CTA (sem travessão, sem padrão de IA).
+Afirmações sobre produto/ferramenta: conferir na fonte (fact-check) antes de gravar voz. Preço/telefone/nome: conferir na memória do cliente.
+
+## G6 · Plano de cenas (aprovar antes de produzir)
+Tabela: `tempo · fala · o que aparece · dinâmica do arsenal (o que carrega para a próxima) · peça da biblioteca · som`.
+Para edição: mapa cena → take + plano de B-roll por minutagem. **B-roll de banco/internet:** `get-brolls` (`get-brolls/SKILL.md`, `.venv/Scripts/python scripts/gb.py ... --project <projeto>/projeto_brolls`): busca em YouTube, NASA, Wikimedia (sem chave) e Pexels/Pixabay/Freepik (com chave em `get-brolls/.env`), prévia, aprovação humana e ORIGEM.md (direitos) por clipe.
+
+**Checklist de composição criativa (antes de aprovar o plano):**
+1. O 1º segundo já se move ou soa (nada de tela parada esperando).
+2. Algo acontece em TODA cena (nenhuma cena só "mostra").
+3. Ritmo variado: planos curtos (0,3 s) ao lado de descansos (1,5 a 2,5 s); pelo menos 1 descanso PARADO.
+4. Toda passagem diz o que carrega para a próxima (Arsenal ONE TAKE); dissolve só se justificado.
+5. A causa aparece: cursor/mão/fala provoca cada reação.
+6. Um destaque por vez: o olho sabe onde olhar (contraste, cor de destaque da marca).
+7. Prova antes da promessa final: número, tela real, resultado.
+8. Final com CTA claro e 0,6 a 1,4 s de respiro.
+
+## GV · Gate de voz e dublagem (obrigatório)
+Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** Antes, olhar a seção "Voz de narração" do PERFIL.md do cliente: se já tem voz aprovada, usar a dele.
+| Situação | Caminho | Custo |
+|---|---|---|
+| Fala gravada pela pessoa | nada a fazer | - |
+| Narração com voz do Diego | ElevenLabs (`BOB-videos/.env`; voz e ajustes em `reference_elevenlabs_voz_diego`) | ~1 crédito por caractere |
+| Narração para cliente com voz salva | **VoiceStudio**: `python ferramentas/voicestudio/narrar.py texto.txt saida.wav --voz "<Cliente> Voz N"` (vozes em `ferramentas/voicestudio/vozes.json`) | grátis |
+| Cliente sem voz salva | testar 2 a 3 vozes no VoiceStudio (descritor + seed, idioma `pt`, nunca "portuguese accent") e no ElevenLabs (biblioteca pública, amostras grátis); o usuário escolhe; salvar em `vozes.json` + perfil no VoiceStudio + seção "Voz de narração" do PERFIL.md | grátis / créditos |
+| Ritmo e respiro | **modelagem do texto** (`ferramentas/voicestudio/ESTILO-MODELAGEM.md`): texto inteiro numa chamada, lista com ponto final, linha em branco entre blocos, velocidade 0.92. No ElevenLabs também dá `<break time="0.6s"/>`. **Nunca cortar e colar silêncio** (troca a voz e deixa emenda) | - |
+| Dublagem para outro idioma (só áudio) | ElevenLabs ou VoiceStudio + legenda no idioma novo + copy-qa | - |
+Conferência obrigatória: transcrever a narração com o Whisper (texto inteiro, sem repetição nem falta). Clonagem de voz de pessoa real só com autorização.
+Registrar no BRIEFING.md: voz escolhida, motor, idioma(s), autorização de clonagem.
+
+## GB · Gate do B-roll (obrigatório quando o plano tem B-roll)
+1. Listar as ideias de B-roll do plano em `<projeto>/PLANO-BROLL.md` (`python skills/bob-videos/broll_plano.py modelo <projeto>`): `id · tempo · fala · o que mostrar · origem · tipo · buscas`.
+2. **Para cada ideia, perguntar a origem:**
+   - **voce**: o usuário fornece o arquivo.
+   - **banco**: a central procura (YouTube, NASA, Wikimedia sem chave; Pexels, Pixabay com chave em `get-brolls/.env`; **Freepik** com `skills/bob-videos/freepik_busca.py <projeto>`, chave em `BOB-videos/.env`).
+   - **ambos**: o usuário manda 1 opção e a central busca outra nos bancos para comparar.
+   - **produzido**: card, motion, colagem ou animação da central (sem busca).
+   Tipo: **literal** (coisa com nome: empresa, lugar, evento; banco genérico não serve) ou **ilustrativo** (ideia genérica; Pexels/Pixabay servem).
+3. As ideias são a **base da busca**: `broll_plano.py brief <projeto>` gera `projeto_brolls/BRIEF.md` do get-brolls só com as ideias banco/ambos e valida. `broll_plano.py status <projeto>` mostra o que falta do usuário.
+4. Busca e aprovação pelo get-brolls (`get-brolls/SKILL.md`): `gb.py brief` (comandos prontos por ideia) → `search` → `preview` → `review` (página de aprovação) → `fetch` (só o trecho aprovado) → `deliver` (com `ORIGEM.md` de direitos por clipe). Nada entra no vídeo sem aprovação.
+5. Uso em cliente: conferir a licença no `ORIGEM.md`; YouTube só com permissão clara.
+
+## Produção
+Entregar para a skill da rota com o BRIEFING.md. Projeto em `BOB-videos/<cliente>/` (edição) ou `projetos-motion/<cliente>-<peca>/` (motion).
+
+## Gates de saída (antes de mostrar o vídeo)
+| Gate | Comando | Vale para |
+|---|---|---|
+| QA técnico (pretos, congelados, áudio, legenda) | `reels.py qa <video>` | todos |
+| Som (picos, cliques, níveis) | `verificar_som.py` | todos com efeitos |
+| Música: 2 mixagens (atual × carve) | `reels.py render` / `fonte/som.py` | todos com música |
+| Continuidade (anti-PPT) ≥ 0,75 | `skills/video-motion-hf/scripts/continuidade.py <video>` | motion/animação com 2+ cenas |
+| Look (vazio, deriva, final parado) | `skills/video-motion-hf/scripts/look.py` | motion |
+| Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
+| Copy na tela | `copy-qa-sms` | todos |
+| Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
+Nunca publicar. Mostrar o vídeo com `SendUserFile`, dizer quais gates passaram e quais avisos ficaram.
+
+## Saúde da central
+`python auditoria/auditar.py` (todos os testes) · relatório em `auditoria/RELATORIO.md`.
