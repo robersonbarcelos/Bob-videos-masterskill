@@ -167,7 +167,8 @@ Perfis de vídeo prontos: **ABS Motos, BNB Connect, Carol Staggemeier, CTG Senti
 | Tarefa | Comando |
 |---|---|
 | Testar tudo | `python auditoria/auditar.py` (103 testes, ~6 min) |
-| Atualizar a biblioteca | `python catalogo/gerar.py` |
+| Atualizar a biblioteca | `python catalogo/gerar.py` (também envia o site online) |
+| Biblioteca online (GitHub privado + Vercel com senha) | `python publicar/montar_site.py --enviar`; ver `publicar/LEIA-ME.md` |
 | Depois de editar o orquestrador | `python skills/bob-videos/sincronizar.py` |
 | Depois de editar a skill de edição | `python ~/.claude/skills/video-edit-reels/scripts/sincronizar.py` |
 | Depois de editar a skill de motion | `python skills/video-motion-hf/scripts/sincronizar.py` |
