@@ -1,6 +1,7 @@
 # Perfil de vídeo · BNB CONNECT (Reels com a Glauce)
 Aprovado em 08/10/2026 no Reels 01 (versão final REELS01_v15, 2:35). Inspiração: Reels da Tay (Vinci): DdBhfqGAAQv.mp4, DWG5Z9_DdzF.mp4, DVR5redDdo1.mp4 em C:\Users\Pichau\Downloads.
-Usar SEMPRE em vídeo da BNB, salvo pedido contrário. Projeto de referência completo: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\PRODUZIDOS\07-10 - REELS 01 (BASES, BROLL, EDICAO). B-rolls do cliente: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\BROLSS.
+Usar SEMPRE em vídeo da BNB, salvo pedido contrário. Projeto de referência completo: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\PRODUZIDOS\07-10 - REELS 01 (BASES, BROLL, EDICAO). B-rolls do cliente: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\BROLSS e \broll (vídeos novos: casa pé na areia, pesquisa/sazonalidade, equipe trabalhando); fotos reais em \FOTOS REAIS IMOVEIS PORTFOLIO.
+**2º vídeo de referência (20/10/2026): "Se eu fosse anunciar no Airbnb"** · versão aprovada `BOB-videos/bnb-se-eu-fosse/BNB_SE_EU_FOSSE_v10.mp4` (1:56). Projeto completo e scripts em `BOB-videos/bnb-se-eu-fosse/` (cadeia: `scripts/gerar.sh` → `finalizar.py` → `broll.py`). Tudo o que mudou nele está marcado abaixo como **(v. "Se eu fosse")**.
 
 ## 1. Ideia geral
 Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica viva no peito, closes nas ênfases, cards de prova no topo, 1 ou 2 telas cheias, música contínua e cliques sutis. A pessoa fica sempre presente nos momentos de confiança e emoção; B-roll só onde ela descreve processo.
@@ -19,13 +20,22 @@ Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica vi
 - Close simulado 1,4x (crop 770x1370 em x=145 y=338) nas ênfases emocionais: credencial falada, "não perde o controle", "não é só pra ficar bonito", "não tratamos de forma massificada", "Você escolhe, a gente se adapta" e a cena intimista antes do CTA. Plano aberto no gancho, nas viradas, no CTA e SEMPRE durante card no topo (no close a cabeça começa em y≈300 e o card cobriria o rosto). Enquadramento aplicado por take antes da dissolução.
 - Scripts (scripts/): assemble_v5.py (cortes + dissoluções → timeline.json) · full5.py (PLAN de closes) · base_framed.py (render final: closes + filtro + cards + legenda + botão; env CARDS, SUBS, OUT, DUR) · remap.py (remapeia o PLAN para uma nova linha do tempo; CUIDADO: regrava full5.py a partir de full.py).
 
-## 3b. Transições de impacto (em teste desde 20/10/2026)
+## 3a. Câmera virtual e velocidade (v. "Se eu fosse", aprovado 20/10/2026)
+- **Câmera virtual no lugar dos closes estáticos** (`scripts/camera.py` + `camera.yaml` do projeto): zoom out no gancho (1,30→1,00 com easing "out" em ~2,9 s) e planos alternados por frase (aberto 1,00–1,03 / fechado ~1,16–1,20, deslocamento lateral ±20–25 px), deriva lenta dentro de cada plano. Roda sobre o render BASE (sem legenda) e a legenda é queimada depois, para não mexer com a câmera.
+- **Zoom ancorado na BOCA** (AX=540, AY=1150): o rosto não desce no plano fechado e a legenda baixa nunca cobre a boca.
+- **Gesto de mãos = plano aberto (1,00)**, como em "é assim que eu faria". 1,00 é o máximo: os takes da Glauce vêm com faixa preta (conteúdo 700x932 em 720x1280) e o filtro do projeto recorta para preencher o 9:16.
+- **Velocidade por cena** (`scripts/velocidade_cenas.py`, troca no meio de cada dissolução, legenda e câmera aceleram junto, música NUNCA): 1,1x onde ela fala mais rápido e 1,2x nas cenas lentas. **Trechos importantes ficam em 1x** (no vídeo: ponte "Só que fazer isso toda semana..." e controle "Ter um coanfitrião não significa perder o controle"). Grava `trabalho/timeline_vel.json` para posicionar B-roll e sons na linha do tempo nova.
+- **Respiro entre takes**: dá para encurtar por cena com `respiro_fade` e `inicio_cena` no projeto.yaml (reels.py aceita por cena).
+- **Final do CTA**: o take termina com ela sorrindo ~1 s depois de "bio"; manter esse sorriso (o montar corta na fala, a cauda entra à parte).
+
+## 3b. Transições de impacto (aprovado no gancho em 20/10/2026)
 Usar no GANCHO e quando o roteiro TROCA DE SITUAÇÃO (ex.: do problema para a solução, do "antes" para o "como eu faria", de um passo para o outro). No resto, segue a dissolução de 0,3 s.
 Script: `scripts/efeitos_transicao.py` (funções `flash_foto`, `whip_pan`, `bokeh`; teste: `python scripts/efeitos_transicao.py VIDEO.mp4 FIM_A INICIO_B pasta [efeito]`). Exemplos no gancho do vídeo "Se eu fosse anunciar": `exemplos_transicao/`.
 - **flash_foto** (ref. DbL2tHmuz68 0:02): a pessoa vira silhueta branca (2 quadros), estoura exposta, tremor, 2 quadros brancos e corta. Som: `camera_foto_shutter_4` + `camera_foto_flash_1`. Combina com o tema fotos do anúncio.
 - **whip_pan** (ref. DbL2tHmuz68 0:31): giro de câmera simulado, A sai para a esquerda com desfoque horizontal e B entra pela direita (4+4 quadros). Som: `swoosh_whoosh_3`. O mais dinâmico; ideal em troca de situação.
 - **bokeh** (ref. DXL9nodDevc 0:31): clarão dourado com bolhas de bokeh e arco de luz, estoura e abre na cena seguinte. Som: `swoosh_15` + `sino_acerto_small_bell`. O mais acolhedor, no tom quente da marca.
-Sons vêm do arsenal real (`sons/arsenal`); o pico do som é alinhado ao corte automaticamente. Música Rising entra no corte do gancho.
+Sons vêm do arsenal real (`sons/arsenal`); o pico do som é alinhado ao corte automaticamente. A música entra no corte do gancho.
+**Aprovado (v. "Se eu fosse"): flash_foto no gancho** ("É assim que eu faria" → credencial, no lugar da dissolução) e **whip_pan na troca de situação** (anúncio → precificação). No vídeo final o efeito é aplicado sem mudar a duração (`finalizar.py`, `broll.py`).
 
 ## 4. Legenda tipográfica
 Ver legenda_tipografica.py + exemplo_marcacao_reels01_completa.txt (vídeo inteiro: 47 blocos, 423 palavras).
@@ -33,7 +43,8 @@ Ver legenda_tipografica.py + exemplo_marcacao_reels01_completa.txt (vídeo intei
 - Modos @empilha (linhas acumulam até o fim da ideia) e @troca (uma expressão por vez); ~25 a 30% dos blocos em troca (listas e viradas).
 - Linhas mistas ("s: no seu | b: anúncio,"); linha mista acima de 940 px quebra em duas (nunca encolher a pequena). Margem irregular por bloco. Entrelinha apertada.
 - Cor de destaque: azul claro da família Petróleo `&H00D4B86B` (#6BB8D4), em ~1 a cada 2 ou 3 blocos (BNB CONNECT, primeiras, o controle, diagnóstico, inteligência, 2 mil, conversão, gestão completa, tempo real...). Texto branco, sombra suave, sem contorno.
-- Posição: topo do bloco em y=1120, base mais baixa ≤ 1650. Entrada: fade 60 ms + escala 88→100% em 120 ms.
+- Posição **(v. "Se eu fosse", padrão novo)**: abaixo do queixo, `LEG_TOP=1350` e `LEG_PE=1680` (base máxima; bloco alto sobe só o necessário, para não entrar na interface do Instagram). Vídeos antigos: topo 1120. Bloco isolado pode descer com `@empilha +260` na marcação. Entrada: fade 60 ms + escala 88→100% em 120 ms.
+- Por cima de **tela cheia** a legenda continua visível (broll.py renderiza a legenda de novo sobre o vídeo cheio).
 - "BNB" e "BNB CONNECT" sempre em caixa alta; "Airbnb" intacto. Mostrar a marcação ao usuário antes do render final.
 - Da revisão do v15: a script em AZUL (X) perde contraste sobre fundo claro (ex.: "você escolhe" na frente da parede). Preferir a script branca (x) quando o fundo atrás for claro.
 
@@ -47,14 +58,23 @@ Todos ficam no topo, centralizados, acima da cabeça; entram deslizando 40 px + 
 - **Tela cheia:** vídeo vertical 1080x1920, fade 0,2 s; voz e legenda continuam por cima; sem som de entrada.
 - Formato da variável CARDS: [arquivo, t0, t1, y, (fade_in), (fade_out), (slide)]. Arquivos .mov/.mp4 entram com -itsoffset t0; imagens com -loop.
 - Prints pequenos (<500 px) ficam suaves: pedir prints do celular em tela cheia.
+**Novidades (v. "Se eu fosse", `scripts/broll.py`, compõe sobre o vídeo final com âncoras de palavra):**
+- **Selos PASSO 1–4**: pílula petróleo #052F42 com ponto azul #6BB8D4, Montserrat Bold 64, y=110, ~1,6 s, na entrada de cada passo do roteiro, com `swoosh_whoosh_1` (+2 dB, precisa ser audível).
+- **Card de vídeo a partir de mp4 comum** (sem .mov): moldura 680 px, recorte 16:9 (ex.: pesquisa/sazonalidade no "preço do vizinho", tablet 10-01 no "acompanhar pelo aplicativo", ~6 s, começando na frase e não só na palavra).
+- **Tela cheia**: vídeo real do cliente (casa pé na areia na "sazonalidade"; equipe trabalhando na "equipe especializada"), som do B-roll MUDO, voz + música + legenda por cima.
+- **Comparativo dos 2 produtos** (no "você escolhe qual envolvimento"): dois cards lado a lado no topo · esquerda bege "VOCÊ OPERA / Gestão do Anúncio / Apoio estratégico e comercial" · direita petróleo "A GENTE CUIDA / Gestão Completa / Do anúncio à operação"; itens linha a linha (Anúncio e fotos, Preço semanal, Estratégia, Operação do dia a dia), ✓ azul e **X vermelho** na operação do dia a dia da Gestão do Anúncio. Textos do site da BNB; itens a confirmar com a Glauce.
+- **Material reaproveitável já pronto**: cards do Reels 01 (`PRODUZIDOS/07-10 - REELS 01/BROLL/cards`: c_perfil Superhost, c_anuncios1/2, c_logo, c_05-01 gráficos, c_11-01 produto, v03–v12 vídeos com moldura) + selo Airbnb e 2 avaliações reais 5★ (`bnb-se-eu-fosse/broll_cliente/`).
+- Evitar card de foto que não bate com a fala (ex.: sala no "calendário"): na dúvida, deixar só ela falando.
 
 ## 6. Som
-- Música: "Rising" (Origo, Epidemic Sound; licença do usuário cobre cliente) a -17,4 dB (~12 dB abaixo da voz), fade in 0,4 s e out 2,5 s.
+- Música: "Rising" (Origo, Epidemic Sound; licença do usuário cobre cliente) a -17,4 dB (~12 dB abaixo da voz), fade in 0,4 s e out 2,5 s. **(v. "Se eu fosse"): "Let's Go!" (Speedy The Spider, Epidemic)** no mesmo nível, entrando no flash do gancho. Opções em `BNB CONNECT/PRODUZIDOS/ES_*.mp3`.
+- **Efeitos do arsenal real** (`BOB-videos/sons/arsenal`, aba Sons da biblioteca; os sintéticos foram reprovados): obturador `camera_foto_shutter_4` em fotos, `ui_digital_mouse_click` em card de pessoa/vídeo/botão, `sino_acerto_ding` no selo Airbnb, `sino_acerto_correct` nas avaliações, `swoosh_*` em logo, PASSOS e transições, `dinheiro_cash_register` baixinho em número/estratégia, `ui_digital_chat_message` em cards que pipocam. Nada de humor/meme ou tensão pesada (exceção: erro bem baixo no X vermelho).
 - Cliques (sfx/; biblioteca completa em BOB-videos/sons): **clique_mouse** = card de logo, pessoa, vídeo e botão LINK NA BIO; **obturador_foto** = cada imagem estática (prints, fotos e cada troca de sequência). Pico -18 dBFS, ~0,18 s após o início do card (0,05 s nas trocas de sequência; 0,30 s no botão).
 - Final: alimiter 0.75 → ~-15,4 LUFS, pico ~-2,2 dBFS.
 
 ## 7. CTA
-Botão "LINK NA BIO" variação 3 (gradiente IG, em ../../assets/button) no topo, y=110, entra na palavra "link", com clique de mouse no pouso. A legenda tipográfica do CTA termina em "render." grande.
+Botão "LINK NA BIO" variação 3 (gradiente IG, em ../../assets/button) no topo, y=110, entra na palavra "link", com clique de mouse no pouso.
+**Final (v. "Se eu fosse", padrão novo):** logo BNB entra em "Clique no link" e o botão logo abaixo; depois do sorriso dela a tela faz **fade para branco (0,4 s)** e logo + botão ficam mais **2,8 s** sobre o branco, com a música terminando em fade (EXTRA em `finalizar.py`). A legenda tipográfica do CTA termina em "render." grande.
 
 ## 8. Fluxo de produção
 1. Transcrever os takes → mapa cena/take → aprovação.
