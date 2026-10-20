@@ -142,7 +142,7 @@ function render(){
   if (aba === 'sons') {
     const cats = [...new Set(S.sons.map(x => x.categoria))];
     h += `<div class="chips"><span class="chip ${!filtro ? 'on' : ''}" data-f="">todos</span>${cats.map(c => `<span class="chip ${filtro === c ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</span>`).join('')}</div>`;
-    const tg = {arsenal: 'arsenal (recriado)', aprovado: 'aprovado em vídeo', testado: 'testado, não usado'};
+    const tg = {arsenal: 'arsenal', aprovado: 'aprovado em vídeo', testado: 'testado, não usado'};
     h += `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">` + S.sons.filter(x => !filtro || x.categoria === filtro).map(x => `<div class="rota"><h3 style="margin:0 0 6px;font-family:monospace">${esc(x.nome)}</h3>
       <div class="tags" style="margin-bottom:6px"><span class="tg ${x.grupo === 'testado' ? '' : 'ok'}">${esc(tg[x.grupo] || x.grupo)}</span><span class="tg">${esc(x.categoria)}</span>${x.duracao_ms ? `<span class="tg">${x.duracao_ms} ms</span>` : ''}</div>
       <audio controls preload="none" src="../${esc(x.previa)}" style="width:100%"></audio>
