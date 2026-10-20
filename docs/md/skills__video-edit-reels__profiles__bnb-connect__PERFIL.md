@@ -19,6 +19,14 @@ Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica vi
 - Close simulado 1,4x (crop 770x1370 em x=145 y=338) nas ênfases emocionais: credencial falada, "não perde o controle", "não é só pra ficar bonito", "não tratamos de forma massificada", "Você escolhe, a gente se adapta" e a cena intimista antes do CTA. Plano aberto no gancho, nas viradas, no CTA e SEMPRE durante card no topo (no close a cabeça começa em y≈300 e o card cobriria o rosto). Enquadramento aplicado por take antes da dissolução.
 - Scripts (scripts/): assemble_v5.py (cortes + dissoluções → timeline.json) · full5.py (PLAN de closes) · base_framed.py (render final: closes + filtro + cards + legenda + botão; env CARDS, SUBS, OUT, DUR) · remap.py (remapeia o PLAN para uma nova linha do tempo; CUIDADO: regrava full5.py a partir de full.py).
 
+## 3b. Transições de impacto (em teste desde 20/10/2026)
+Usar no GANCHO e quando o roteiro TROCA DE SITUAÇÃO (ex.: do problema para a solução, do "antes" para o "como eu faria", de um passo para o outro). No resto, segue a dissolução de 0,3 s.
+Script: `scripts/efeitos_transicao.py` (funções `flash_foto`, `whip_pan`, `bokeh`; teste: `python scripts/efeitos_transicao.py VIDEO.mp4 FIM_A INICIO_B pasta [efeito]`). Exemplos no gancho do vídeo "Se eu fosse anunciar": `exemplos_transicao/`.
+- **flash_foto** (ref. DbL2tHmuz68 0:02): a pessoa vira silhueta branca (2 quadros), estoura exposta, tremor, 2 quadros brancos e corta. Som: `camera_foto_shutter_4` + `camera_foto_flash_1`. Combina com o tema fotos do anúncio.
+- **whip_pan** (ref. DbL2tHmuz68 0:31): giro de câmera simulado, A sai para a esquerda com desfoque horizontal e B entra pela direita (4+4 quadros). Som: `swoosh_whoosh_3`. O mais dinâmico; ideal em troca de situação.
+- **bokeh** (ref. DXL9nodDevc 0:31): clarão dourado com bolhas de bokeh e arco de luz, estoura e abre na cena seguinte. Som: `swoosh_15` + `sino_acerto_small_bell`. O mais acolhedor, no tom quente da marca.
+Sons vêm do arsenal real (`sons/arsenal`); o pico do som é alinhado ao corte automaticamente. Música Rising entra no corte do gancho.
+
 ## 4. Legenda tipográfica
 Ver legenda_tipografica.py + exemplo_marcacao_reels01_completa.txt (vídeo inteiro: 47 blocos, 423 palavras).
 - Montserrat Bold/ExtraBold + **Dancing Script Bold** (script, `fonts/DancingScript-Bold.ttf`, família "Dancing Script Bold BNB"; aprovada em 20/10/2026 no teste do vídeo "Se eu fosse", substitui a Gabriola). Pequena 72 · grande 150 · script 180 (a Dancing é maior por em que a Gabriola; a 260 antiga só vale para a Gabriola). No projeto.yaml: `legenda: {fonte_script: DancingScript-Bold.ttf, tamanho_script: 180}`. A Gabriola continua em fonts/ para refazer vídeos antigos.
