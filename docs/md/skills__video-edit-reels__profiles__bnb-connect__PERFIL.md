@@ -21,7 +21,7 @@ Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica vi
 
 ## 4. Legenda tipográfica
 Ver legenda_tipografica.py + exemplo_marcacao_reels01_completa.txt (vídeo inteiro: 47 blocos, 423 palavras).
-- Montserrat Bold/ExtraBold + Gabriola (script). Pequena 72 · grande 150 · script 260.
+- Montserrat Bold/ExtraBold + **Dancing Script Bold** (script, `fonts/DancingScript-Bold.ttf`, família "Dancing Script Bold BNB"; aprovada em 20/10/2026 no teste do vídeo "Se eu fosse", substitui a Gabriola). Pequena 72 · grande 150 · script 180 (a Dancing é maior por em que a Gabriola; a 260 antiga só vale para a Gabriola). No projeto.yaml: `legenda: {fonte_script: DancingScript-Bold.ttf, tamanho_script: 180}`. A Gabriola continua em fonts/ para refazer vídeos antigos.
 - Modos @empilha (linhas acumulam até o fim da ideia) e @troca (uma expressão por vez); ~25 a 30% dos blocos em troca (listas e viradas).
 - Linhas mistas ("s: no seu | b: anúncio,"); linha mista acima de 940 px quebra em duas (nunca encolher a pequena). Margem irregular por bloco. Entrelinha apertada.
 - Cor de destaque: azul claro da família Petróleo `&H00D4B86B` (#6BB8D4), em ~1 a cada 2 ou 3 blocos (BNB CONNECT, primeiras, o controle, diagnóstico, inteligência, 2 mil, conversão, gestão completa, tempo real...). Texto branco, sombra suave, sem contorno.
@@ -60,7 +60,7 @@ Botão "LINK NA BIO" variação 3 (gradiente IG, em ../../assets/button) no topo
 
 ## Motion (skill video-motion-hf, aprovado 10/10/2026 no Reels 01)
 - **Lower-third de apresentação da pessoa (PADRÃO, usar sempre que ela se apresenta):** `BOB-videos/biblioteca-motion/lower-third-apresentacao/` · "Glauce Terra" + "COANFITRIÃ · BNB CONNECT", barra e cargo azul #6BB8D4, caixa rgba(10,32,44,.78), Montserrat Bold, y=1440, 4,2 s, entra ~0,5 s antes do nome.
-- **Card de destaque compacto:** só palavras-chave (ex.: "uma das primeiras" em Gabriola 92 azul #2E8FB3 + "COANFITRIÃS AIRBNB · BRASIL" Montserrat 30), cartão branco pequeno centralizado no topo (y=120). NÃO usar card grande com frase inteira (ocupa a cena).
+- **Card de destaque compacto:** só palavras-chave (ex.: "uma das primeiras" em Dancing Script 80 (antes Gabriola 92) azul #2E8FB3 + "COANFITRIÃS AIRBNB · BRASIL" Montserrat 30), cartão branco pequeno centralizado no topo (y=120). NÃO usar card grande com frase inteira (ocupa a cena).
 - **Citação:** UMA linha, aspas coladas no texto ("Você não perde o controle de nada"), Montserrat 44 branca com sombra, palavra-chave em faixa azul #2E8FB3 (azul solto some na parede clara), palavra a palavra no ritmo da fala, y=190.
 - Fonte das peças: `BOB-videos/biblioteca-motion/cards/bnb-destaque-e-citacao/index.html`.
 - Legenda atrás da pessoa (gancho): 3 variações testadas (ink, loud, keynote) em `projetos-motion/bnb-legendas/`; escolha pendente.
