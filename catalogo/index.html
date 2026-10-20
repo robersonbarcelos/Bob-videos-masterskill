@@ -144,7 +144,7 @@ function render(){
         if (li && !ul) { out += '<ul>'; ul = true; } if (!li && ul) { out += '</ul>'; ul = false; }
         const x = (li ? l.trim().slice(2) : l).replace(/[*][*](.+?)[*][*]/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
         out += li ? '<li>' + x + '</li>' : (x.trim() ? '<p>' + x + '</p>' : ''); }); return out + (ul ? '</ul>' : ''); };
-    const sel = filtro || S.clientes[0].slug, c = S.clientes.find(x => x.slug === sel) || S.clientes[0];
+    const sel = filtro || (S.clientes.find(x => x.slug === 'bnb-connect') || S.clientes[0]).slug, c = S.clientes.find(x => x.slug === sel) || S.clientes[0];
     const bloco = (tit, corpo) => corpo ? `<div class="rota" style="margin-bottom:14px"><h3>${tit}</h3>${corpo}</div>` : '';
     h += `<div class="chips">${S.clientes.map(x => `<span class="chip ${x.slug === c.slug ? 'on' : ''}" data-f="${esc(x.slug)}">${esc(x.slug)}</span>`).join('')}</div>`;
     h += `<h2 style="margin:18px 0 6px">${esc(c.nome)}</h2><div class="tags" style="margin-bottom:10px"><span class="tg ok">perfil de vídeo</span>${c.master ? '<span class="tg ok">master (voz, marca, copy)</span>' : '<span class="tg">sem master</span>'}${c.marca ? '<span class="tg ok">marca CSS (motion)</span>' : '<span class="tg">sem marca CSS</span>'}<span class="tg">${esc(c.pasta)}</span></div><p class="intro">${esc(c.intro)}</p>`;
