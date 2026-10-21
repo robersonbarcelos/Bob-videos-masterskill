@@ -1,7 +1,7 @@
 # Perfil de vídeo · BNB CONNECT (Reels com a Glauce)
 Aprovado em 08/10/2026 no Reels 01 (versão final REELS01_v15, 2:35). Inspiração: Reels da Tay (Vinci): DdBhfqGAAQv.mp4, DWG5Z9_DdzF.mp4, DVR5redDdo1.mp4 em C:\Users\Pichau\Downloads.
 Usar SEMPRE em vídeo da BNB, salvo pedido contrário. Projeto de referência completo: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\PRODUZIDOS\07-10 - REELS 01 (BASES, BROLL, EDICAO). B-rolls do cliente: C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\BROLSS e \broll (vídeos novos: casa pé na areia, pesquisa/sazonalidade, equipe trabalhando); fotos reais em \FOTOS REAIS IMOVEIS PORTFOLIO.
-**2º vídeo de referência (20/10/2026): "Se eu fosse anunciar no Airbnb"** · versão aprovada `BOB-videos/bnb-se-eu-fosse/BNB_SE_EU_FOSSE_v10.mp4` (1:56). Projeto completo e scripts em `BOB-videos/bnb-se-eu-fosse/` (cadeia: `scripts/gerar.sh` → `finalizar.py` → `broll.py`). Tudo o que mudou nele está marcado abaixo como **(v. "Se eu fosse")**.
+**2º vídeo de referência (20/10/2026): "Se eu fosse anunciar no Airbnb"** · versão aprovada `BOB-videos/bnb-se-eu-fosse/BNB_SE_EU_FOSSE_v11.mp4` (1:56). Projeto completo e scripts em `BOB-videos/bnb-se-eu-fosse/` (cadeia: `scripts/gerar.sh` → `finalizar.py` → `broll.py`). Tudo o que mudou nele está marcado abaixo como **(v. "Se eu fosse")**.
 
 ## 1. Ideia geral
 Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica viva no peito, closes nas ênfases, cards de prova no topo, 1 ou 2 telas cheias, música contínua e cliques sutis. A pessoa fica sempre presente nos momentos de confiança e emoção; B-roll só onde ela descreve processo.
@@ -63,7 +63,7 @@ Todos ficam no topo, centralizados, acima da cabeça; entram deslizando 40 px + 
 - **Card de vídeo a partir de mp4 comum** (sem .mov): moldura 680 px, recorte 16:9 (ex.: pesquisa/sazonalidade no "preço do vizinho", tablet 10-01 no "acompanhar pelo aplicativo", ~6 s, começando na frase e não só na palavra).
 - **Tela cheia**: vídeo real do cliente (casa pé na areia na "sazonalidade"; equipe trabalhando na "equipe especializada"), som do B-roll MUDO, voz + música + legenda por cima.
 - **Comparativo dos 2 produtos** (no "você escolhe qual envolvimento"): dois cards lado a lado no topo · esquerda bege "VOCÊ OPERA / Gestão do Anúncio / Apoio estratégico e comercial" · direita petróleo "A GENTE CUIDA / Gestão Completa / Do anúncio à operação"; itens linha a linha (Anúncio e fotos, Preço semanal, Estratégia, Operação do dia a dia), ✓ azul e **X vermelho** na operação do dia a dia da Gestão do Anúncio. Textos do site da BNB; itens a confirmar com a Glauce.
-- **Material reaproveitável já pronto**: cards do Reels 01 (`PRODUZIDOS/07-10 - REELS 01/BROLL/cards`: c_perfil Superhost, c_anuncios1/2, c_logo, c_05-01 gráficos, c_11-01 produto, v03–v12 vídeos com moldura) + selo Airbnb e 2 avaliações reais 5★ (`bnb-se-eu-fosse/broll_cliente/`).
+- **Material reaproveitável já pronto**: cards do Reels 01 (`PRODUZIDOS/07-10 - REELS 01/BROLL/cards`: c_anuncios1/2, c_logo, c_05-01 gráficos, c_11-01 produto, v03–v12 vídeos com moldura) + print do perfil novo da Glauce (aprovado 21/10/2026, card largo 980 px, entra em "anos"; substitui o c_perfil antigo) + selo Airbnb e 2 avaliações reais 5★ (`bnb-se-eu-fosse/broll_cliente/`).
 - Evitar card de foto que não bate com a fala (ex.: sala no "calendário"): na dúvida, deixar só ela falando.
 
 ## 6. Som

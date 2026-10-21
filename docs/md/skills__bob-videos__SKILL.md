@@ -132,7 +132,7 @@ Entregar para a skill da rota com o BRIEFING.md. Projeto em `BOB-videos/<cliente
 | Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
 | Copy na tela | `copy-qa-sms` | todos |
 | Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
-Nunca publicar. Mostrar o vídeo com `SendUserFile`, dizer quais gates passaram e quais avisos ficaram.
+Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final salvo** (ENTREGA-MODELO.md §3b). Toda entrega segue `ENTREGA-MODELO.md` (vídeo dentro da conversa: copiar para a pasta da sessão, `SendUserFile` em render, título `vN`, "O que mudou", o que foi e não foi conferido).
 
 ## Saúde da central
 `python auditoria/auditar.py` (todos os testes) · relatório em `auditoria/RELATORIO.md`.
