@@ -39,6 +39,7 @@ Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vende
 | E · B-roll de colagem (metáfora de 5 s) | `broll-colagem/LEIA-ME.md` (IA, pago) | 3 portões próprios (metáfora → imagem → vídeo) |
 | F · Vídeo gerado por IA (Seedance, Omni, Flow) | **video-engine-gate** (gravado → takes + prompts Omni: `motion-takes`; personagem fixo entre cenas: `motion-scenes`) | gates da skill |
 | G · Cortar vídeo longo em Shorts | **shorts** → acabamento A/B | |
+| I · **Lançamento de site ou produto** (15-25 s, interface real, música no ritmo) | **video-motion-hf** receita 8 | plano + tom aprovados, legibilidade 0,3 s/palavra, continuidade, capa no quadro 0, texto do post |
 | H · ONE TAKE (estudo, NÃO publica) | receita 7 | só quando o usuário escrever "ONE TAKE" |
 
 Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, explicação com apresentador, demonstração narrada, short-drama): ler o roteiro do formato em `biblioteca-motion/referencia-hypit/formatos/` antes do plano de cenas.
@@ -85,6 +86,8 @@ Afirmações sobre produto/ferramenta: conferir na fonte (fact-check) antes de g
 Tabela: `tempo · fala · o que aparece · dinâmica do arsenal (o que carrega para a próxima) · peça da biblioteca · som`.
 Para edição: mapa cena → take + plano de B-roll por minutagem. **B-roll de banco/internet:** `get-brolls` (`get-brolls/SKILL.md`, `.venv/Scripts/python scripts/gb.py ... --project <projeto>/projeto_brolls`): busca em YouTube, NASA, Wikimedia (sem chave) e Pexels/Pixabay/Freepik (com chave em `get-brolls/.env`), prévia, aprovação humana e ORIGEM.md (direitos) por clipe.
 
+**Tom (motion e lançamento):** padrão · polido · paródia de startup · caótico · seco · cinematográfico · app-store (ritmo e transições em `skills/video-motion-hf/receitas/8-lancamento.md`). Escolher no G3 junto com o estilo.
+
 **Checklist de composição criativa (antes de aprovar o plano):**
 1. O 1º segundo já se move ou soa (nada de tela parada esperando).
 2. Algo acontece em TODA cena (nenhuma cena só "mostra").
@@ -94,6 +97,10 @@ Para edição: mapa cena → take + plano de B-roll por minutagem. **B-roll de b
 6. Um destaque por vez: o olho sabe onde olhar (contraste, cor de destaque da marca).
 7. Prova antes da promessa final: número, tela real, resultado.
 8. Final com CTA claro e 0,6 a 1,4 s de respiro.
+9. **Legível:** texto que é para ler fica inteiro e parado ~0,3 s por palavra (a partir de quando a linha inteira está na tela).
+10. **Nunca dissolve simples entre dois layouts cheios:** o antigo sai, depois o novo entra (ou passa pelo fundo).
+11. **Capa:** melhor quadro parado gravado como quadro 0 do MP4 (miniatura certa em toda plataforma).
+12. Música com batidas: `scripts/batidas.py`; momentos principais nos pontos fortes. Efeitos CC0 em `sons/cc0-kenney/`.
 
 ## GV · Gate de voz e dublagem (obrigatório)
 Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** Antes, olhar a seção "Voz de narração" do PERFIL.md do cliente: se já tem voz aprovada, usar a dele.

@@ -10,6 +10,14 @@ metadata:
 Pasta: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos/BOB-ANIMACOES/` (sem acento no nome da pasta para não quebrar ffmpeg/scripts no Windows).
 Motor: skill `animate` (github.com/cth9191/animate, MIT) copiada em `skill-animate/`. **Ler `skill-animate/SKILL.md` ao começar uma peça** (é o fluxo completo); este arquivo só adapta ao nosso trabalho.
 
+## ⛔ Gate zero (antes de qualquer código)
+Incidente 16/10/2026: 3 testes feitos "à mão" em canvas/three.js, fora dos motores e sem quadros aprovados, saíram com qualidade muito abaixo das referências. Nunca mais:
+- [ ] Motor escolhido na tabela abaixo e guia LIDO (`skill-animate/SKILL.md`, `opuscar/DIRECTOR.md` + `styles/<estilo>/STYLE.md`, `hand-drawn/SKILL.md`, `personagens/ANIMATION_GUIDE.md`). Dizer ao usuário: motor + estilo + guia.
+- [ ] Peça criada em `pieces/<cliente>-<peca>/` com a estrutura do motor (nada de HTML avulso em outra pasta).
+- [ ] Referência estudada quadro a quadro (luz, material, textura, composição, acting) e anotada.
+- [ ] **2 a 3 quadros parados** em 1080x1920, lado a lado com a referência, aprovados pelo usuário ANTES de animar. Teste também passa por aqui.
+- [ ] Se o estilo pedido não existe em nenhum motor: criar estilo novo pelo `skill-animate/new-style.md` (ou STYLE.md no opuscar) com as referências, não improvisar.
+
 ## Qual motor usar
 | Pedido | Motor | Por quê |
 |---|---|---|

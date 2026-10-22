@@ -86,6 +86,7 @@ Usuário ──► bob-videos (ORQUESTRADOR) ◄──► Biblioteca HTML (catal
 | **E Colagem** | metáfora (aprovar) → imagem parada (aprovar) → vídeo Gemini Omni (quadro inicial vazio + final aprovado) → QA sem letra falsa |
 | **F IA** | video-engine-gate e skills de SKILLS-DE-VIDEOS |
 | **G Shorts** | shorts → acabamento A/B |
+| **I Lançamento** | inspecionar site/produto → plano + tom (aprovar) → batidas.py → HyperFrames com interface real → quadros de todas as cenas e transições → render → capa no quadro 0 → texto do post (caption-writer + copy-qa) |
 | **H ONE TAKE** | só a pedido; `onetake.py novo/sonda/render/verificar`; saída `_ESTUDO`, não publicar |
 
 ### 5.3 Gates de saída
@@ -152,6 +153,8 @@ Clonar fora da central → ler → comparar com o que existe → agregar só com
 | ONE TAKE: motor onetake só estudo; Arsenal reescrito em código próprio | licença PolyForm Noncommercial; as ideias são livres, o código não |
 | Gate de continuidade por movimento (não por semelhança) | semelhança aprovava dissolve; movimento separa PPT (0,00) de plano-sequência (1,00) |
 | HyperFrames como motor de motion | Apache 2.0, já instalado; Remotion cobra licença de empresa |
+| Batidas por `batidas.py` (/brag, MIT), não `hf.py beats` | teste em trilha de 96 BPM: batidas.py 95,7 BPM; hf.py beats 112,6 BPM com batidas falsas |
+| Efeitos CC0 do /brag em `sons/cc0-kenney/`; músicas do /brag não | músicas com licença não confirmada |
 | Fontes de B-roll: YouTube, NASA, Wikimedia, Pixabay, Freepik | Pexels com emissão de chave pausada (15/10/2026) |
 | Colagem pelo motor gbro (não VOX) | chamada direta ao Gemini, sem serviço pago intermediário |
 | Personagens: kit ClaudeAnimationBase como molde | MIT; Clawd é da Anthropic, nunca em vídeo publicado |

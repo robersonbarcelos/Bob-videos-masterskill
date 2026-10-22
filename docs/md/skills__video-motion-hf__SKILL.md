@@ -29,6 +29,7 @@ Motor: `BOB-videos/motor-hyperframes` (CLI 0.8.145 fixado). Projetos: `BOB-video
 | Música mais presente sem brigar com a voz | `receitas/5-musica-carve.md` | em validação |
 | Vitrine, produto, imóvel no ritmo da música | `receitas/6-ritmo-batida.md` | peça independente |
 | **Arsenal ONE TAKE** (sempre disponível, comercial ok): transformar, atravessar, câmera operador, dividir/juntar, cursor causa + gate `scripts/continuidade.py` | `biblioteca-motion/arsenal-one-take/DINAMICAS.md` | camada em qualquer motion |
+| **Lançamento de site ou produto** (15-25 s, interface real, tons, batidas, capa no quadro 0, texto do post) | `receitas/8-lancamento.md` | peça independente |
 | **ONE TAKE**: plano-sequência, cada cena nasce da anterior, câmera operador (estudo, sem publicação) | `receitas/7-one-take.md` | peça independente |
 
 ## Biblioteca (consultar ANTES de desenhar)

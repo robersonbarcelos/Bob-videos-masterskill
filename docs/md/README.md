@@ -65,7 +65,7 @@ Tudo o que foi decidido fica no `BRIEFING.md` do projeto (modelo em `skills/bob-
 
 ---
 
-## 4. As 8 rotas
+## 4. As 9 rotas
 | Rota | Quando | Skill que produz | Gates próprios |
 |---|---|---|---|
 | **A · Edição de vídeo gravado** | Pessoa falando para a câmera, takes, legenda, B-roll, música | `video-edit-reels` | erros de fala aprovados, mapa de takes, legenda, plano de B-roll, música 2 mixes, `reels.py qa` |
@@ -75,6 +75,7 @@ Tudo o que foi decidido fica no `BRIEFING.md` do projeto (modelo em `skills/bob-
 | **E · B-roll de colagem** | Frase de 5 s vira metáfora de papel que se monta peça por peça | `broll-colagem` (Gemini Omni Flash, pago) | metáfora aprovada → imagem aprovada → vídeo; proibido letra falsa |
 | **F · Vídeo gerado por IA** | Seedance, Gemini Omni, Google Flow; personagem fixo entre cenas | `video-engine-gate` (+ `motion-takes`, `motion-scenes`) | gates da própria skill |
 | **G · Cortar vídeo longo** | Live, podcast, aula em vários Shorts | `shorts` → acabamento pela rota A/B | gates da rota A |
+| **I · Lançamento de site/produto** | Divulgar LP, site, app ou ferramenta em 15-25 s com a interface real, música no ritmo e texto do post | `video-motion-hf` receita 8 | plano e tom aprovados, legível 0,3 s/palavra, continuidade, capa no quadro 0 |
 | **H · ONE TAKE (estudo)** | Só quando você escrever "ONE TAKE" | `video-motion-hf` receita 7 (motor onetake) | oráculo do onetake; arquivo sai com `_ESTUDO`; **nunca publicar** |
 
 Nas rotas B, C e D o **Arsenal ONE TAKE** entra sempre (código nosso, uso comercial liberado): cada passagem de cena carrega algo para a próxima, com câmera de operador.
@@ -128,6 +129,8 @@ Quando eu entregar, digo quais gates passaram e quais avisos ficaram. **Nada é 
 **Fluxo do gate GB:** `broll_plano.py modelo <projeto>` → você marca a origem de cada ideia → `broll_plano.py brief <projeto>` (as ideias viram a base de busca do get-brolls) → busca → prévia → página de aprovação → baixo só o trecho aprovado → `ORIGEM.md` de direitos por clipe. `broll_plano.py status <projeto>` mostra o que falta você mandar.
 
 ---
+
+**Efeitos sonoros:** `sons/cc0-kenney/` (260 sons CC0: interface, impacto, 32 teclas, cartas/fichas). **Batidas da música:** `skills/video-motion-hf/scripts/batidas.py` (andamento, batidas e pontos fortes).
 
 ## 8. A biblioteca (catalogo/)
 | Aba | O que tem |
