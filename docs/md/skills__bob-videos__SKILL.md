@@ -41,6 +41,8 @@ Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vende
 | G · Cortar vídeo longo em Shorts | **shorts** → acabamento A/B | |
 | H · ONE TAKE (estudo, NÃO publica) | receita 7 | só quando o usuário escrever "ONE TAKE" |
 
+Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, explicação com apresentador, demonstração narrada, short-drama): ler o roteiro do formato em `biblioteca-motion/referencia-hypit/formatos/` antes do plano de cenas.
+
 Em C, D e B o **Arsenal ONE TAKE** (`biblioteca-motion/arsenal-one-take/DINAMICAS.md`) entra sempre: cena vira a próxima, câmera operador.
 
 ## G2 · Formato
@@ -65,7 +67,7 @@ Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usu�
 - Edição: perfil do cliente + aba **Legendas** + **Peças**.
 - Motion: abas **Nossos testes** (formatos aprovados), **Cards**, **Blocos HyperFrames**, **Curvas**, **Jogadas**, **Transições**.
 - Animação: aba **Animação** (estilos dos 4 motores) e **Inspirações** (703 vídeos com prompt).
-Se o usuário trouxer referência: assistir com `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
+Se o usuário trouxer referência: **`python ferramentas/ler-referencia/ler_referencia.py <video> <projeto>/referencia`** (grade legendada, cortes, eventos, ritmo, paleta, ficha ANALISE.md) + `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
 
 ## G4 · Gancho de 3 segundos (obrigatório)
 Pergunta-mestra: **"Nos 3 primeiros segundos a pessoa está convencida a ver até o fim? Onde o vídeo paga essa promessa?"**

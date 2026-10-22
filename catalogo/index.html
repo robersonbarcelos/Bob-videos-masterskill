@@ -79,6 +79,7 @@ const ABAS = [
   ['clientes', 'Clientes', S.clientes.length, 'Perfil de vídeo salvo de cada cliente: estilo, filtro de cor, fontes com amostra, cores, assets, sons, scripts e vídeos aprovados. É o que o G0 lê antes de produzir. Fonte: skills/video-edit-reels/profiles/<cliente>/PERFIL.md (rode python catalogo/gerar.py para atualizar).'],
   ['sons', 'Sons', S.sons.length, 'Arsenal de efeitos sonoros para os vídeos: whooshes de transição, brilho de luz, pops, cliques e sinos. Os do arsenal são efeitos reais escolhidos do pacote SONS E FEITOS (swoosh, slow motion, rise, glitch); a prévia tem +10 dB só para audição, o .wav já está no nível de uso. Filtre por categoria. Para gerar de novo: python sons/arsenal/importar_arsenal.py.'],
   ['fluxos', 'Fluxos e gates', S.fluxos.rotas.length, 'As rotas da central: qual skill roda, quais abas da biblioteca usar e quais gates aprovam o vídeo. Abaixo, os gates de saída e as 11 dinâmicas do Arsenal ONE TAKE (entram em todo motion).'],
+  ['componentes', 'Componentes (referência)', S.componentes.length, 'Componentes prontos de outro sistema (Hypit), para inspiração: legenda karaokê em caixa, adesivo de comentário, emoji em entrevista, placar de ranking, texto com máscara. Para usar num vídeo, recriamos no nosso HyperFrames com a marca do cliente. Formatos de vídeo com roteiro: ' + S.formatos.map(f => f.nome).join(' · ') + '.'],
   ['nossos', 'Nossos testes', S.nossos.length, 'Vídeos que produzimos aqui com as ferramentas da central. É o nível real de entrega hoje.'],
   ['registro', 'Blocos prontos HyperFrames', S.registro.length, 'Blocos e componentes prontos do motor de motion: passe o mouse para ver a prévia em movimento (vem da internet). Um bloco vira peça nossa trocando textos e cores pela marca do cliente.'],
   ['cards', 'Cards da biblioteca', S.cards.length, 'Cards com textos e cores editáveis (2 estilos). Clique em "ver animado" para tocar o card. Os de apoio viram overlay 9:16 com card_reels.py; os de tela cheia precisam de versão vertical.'],
@@ -167,6 +168,10 @@ function render(){
     h += bloco('Vídeos aprovados e testes', c.videos.length ? `<div class="grid vert">${c.videos.map(v => `<div class="it"><div class="media"><video src="../${esc(v)}#t=1.5" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="d">${esc(v.split('/').slice(-2).join('/'))}</div></div></div>`).join('')}</div>` : '');
     h += bloco('Scripts do perfil', c.scripts.length ? `<div class="tags">${c.scripts.map(x => `<span class="tg">${esc(x)}</span>`).join('')}</div>` : '');
     h += `<h3 style="margin:24px 0 8px">PERFIL.md completo</h3>` + c.secoes.map((x, i) => `<details style="margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px"${i < 2 ? ' open' : ''}><summary style="cursor:pointer;font-weight:600">${esc(x.t)}</summary><div class="d" style="margin-top:8px">${mdh(x.md)}</div></details>`).join('');
+  }
+  if (aba === 'componentes') {
+    const L = S.componentes.filter(has);
+    h += `<div class="grid vert">${L.map(c => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(c.img)}" alt=""></div><div class="body"><div class="t">${esc(c.nome)} <span class="d">· ${esc(c.arq)}</span></div><div class="d">${esc(c.desc)}</div><div class="tags"><span class="tg acc">referência Hypit</span><span class="tg">${esc(c.pasta)}</span></div></div></div>`).join('')}</div>`;
   }
   if (aba === 'nossos') {
     const L = S.nossos.filter(has);
