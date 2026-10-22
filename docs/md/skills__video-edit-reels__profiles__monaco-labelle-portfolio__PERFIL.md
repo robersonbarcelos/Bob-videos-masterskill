@@ -7,7 +7,7 @@ Dossiê da marca: `SKILLS/Master-social-design-system/clients/monaco-banheiros/`
 
 ## 0. Gates antes de começar
 1. **Marca pelo PRODUTO, não pela duração.** Mônaco = trailer (não entra em casa). LA BELLE = cabine que entra em casa/ambiente (ex.: Bodas de Ouro, 2º andar). Uma marca nunca cita a outra.
-2. **Data do evento:** nem sempre existe. Se faltar, perguntar (gate). Sem data, a linha de data sai.
+2. **DATA DO EVENTO: NUNCA entra na capa/ficha** de nenhum vídeo de portfólio (Mônaco ou LA BELLE). Regra do Diego de 22/10/2026. Não perguntar, não buscar na web, não colocar. Vale para vídeos novos e para toda correção de vídeo antigo. Exceção inevitável: data que já vem escrita na imagem original do cliente (ex.: logo do convite dos Gaviões, folder do evento); não dá para tirar sem alterar a imagem, avisar o Diego.
 3. **Logo/capa do evento:** pedir ou achar na pasta. Se for JPG com fundo preto, usar a máscara de `abertura.py` (tira bordas e linha vertical do JPG).
 4. **Música:** só faixa com licença livre (Epidemic da pasta MUSICAS do evento ou gerada). Nunca pacote comercial.
 5. Nunca escrever a palavra "portfólio" na tela. Nunca "ENTREGUE POR": só a marca.
@@ -76,7 +76,7 @@ Fundo gradiente marinho, moldura dourada, logo da marca (520 px), "LUXO E CONFOR
 - **Legenda:** não repetir em texto o que a imagem já diz (ex.: "Sejam bem-vindos" sobre o túnel que já escreve isso). Legenda longa: a fonte reduz sozinha até caber em 940 px.
 - **Texto de contexto de produto:** "MÔNACO · OPÇÃO DE SANITÁRIOS DO EVENTO" foi a redação aprovada para a placa de sanitários do evento (a placa não traz a marca Mônaco).
 - **Fotos de qualquer proporção:** faixa nítida na largura total sobre fundo desfocado, com zoom lento ('p'); foto 9:16 em tela cheia ('pf'). Foto nítida vale mais que vídeo de 576x1024.
-- **Data do evento:** quando o cliente diz "é a data da conferência", buscar na web, usar e pedir confirmação (aqui: 06 a 09 OUT 2026).
+- **Data do evento:** NÃO entra mais na ficha (regra de 22/10/2026). A FIERGS foi refeita sem a data (Mônaco v3, LA BELLE v2).
 - Música: pasta `musicas bases` (Epidemic): White Orchid (Brett Gregory), nível constante desde o início.
 
 
@@ -89,7 +89,7 @@ Mesma estrutura do vídeo Mônaco da FIERGS (ficha V1 moldura, rota SP→POA com
 - **Cartão final:** branco, logo, "Um banheiro, como o banheiro da sua casa, *pelo tempo que você precisar*" (frase do site), "ATENDEMOS TODO O BRASIL · DESDE 1994" (flyer), WhatsApp **(11) 97695-6565** (Ana Maria, do flyer; não usar o número da Mônaco), banheiroslabelle.com.br.
 - **Música:** "Anytime Soon" (Hampus Naeselius), MUS_SS=2, entrada suave que sobe junto com o corpo. Medida por andamento/energia, não ouvida. Ganho final volume 1,5 antes do limitador (pico -2,2 dB).
 - **Inserções:** vídeo 23.35.43 (ss 1.9 d 3.4 e ss 16.2 d 2.8) + fotos 35 (2), 36 (1), 38. Alguns módulos têm faixa azul lateral (aparece nas imagens).
-- **Pendências:** data da FIERGS ainda da busca na web; áudio não ouvido; ambient do vídeo 0,16 só na cena de chegada.
+- **Pendências:** áudio não ouvido; ambient do vídeo 0,16 só na cena de chegada.
 
 
 ## 12. MÔNACO · Travessia de balsa, Delfinópolis MG (aprovado)
@@ -104,15 +104,30 @@ Foco: mostrar que a Mônaco chega aos lugares mais distantes, levada de balsa. I
 - **Pendências:** "CÁSSIA" não confirmado como destino real; áudio não ouvido; lago do vídeo é de baixa resolução (aparece suave).
 
 
-## 13. LA BELLE · Festa na Roça, Fazenda Pura Fé (aprovado, v2)
-Festa junina de inauguração da Fazenda Pura Fé (Igreja Pura Fé), Vargem Grande do Sul SP, 1º de agosto de 2026. Identidade LA BELLE branco e dourado (seção 11). Scripts em `scripts/labelle-festa-roca/`. Pastas esperadas: vídeos, fotos, folder, `LOGO IGREJA PURA FÉ.jfif`, filme oficial `Dbg_YdruqP8.mp4` e `MUSICA/` na pasta do evento.
-- **Contexto vem do áudio do cliente** (transcrever com Groq Whisper `whisper-large-v3`, chave no `.env` da raiz): evento da igreja, não da LA BELLE. Confirmar o ano quando só o folder traz dia e mês.
-- **Ficha:** logo da igreja em selo arredondado (recorte quadrado com cantos de 130 px), título "Festa na *Roça*" em Cormorant, eyebrow "● INAUGURAÇÃO DA FAZENDA PURA FÉ", cidade, data. Sem linha de rota (foco no evento). Fundo: foto do trator com bandeirinhas.
-- **Folder do evento como cena, sem legenda:** o folder já traz data e local; legenda em cima cobria o texto dele.
-- **Filme oficial do evento (aftermovie, terceiros):** usar só IMAGEM, sem áudio (música de artista); tipo de cena `lc` (recorte central 16:9 sobre fundo desfocado, sem clarear). Takes bons: aéreo 0 a 2,4 s (antes do motion), corte da fita ~27,6 s, casal dançando ~42 s, pista ~56 s, sorteio ~64 s. Pedir autorização se for usar em anúncio.
-- **Vídeo de baixa resolução do produto:** tipo `vs` (quadro de 860 px sobre o próprio fundo desfocado).
-- **Transição de assinatura:** duas fileiras de bandeirinhas (dourado, creme, verde, laranja, azul, vermelho) cruzam a tela na troca ficha→corpo e antes do cartão final (`SWEEPS` em `completo.py`).
-- **Música:** instrumental junina licenciada escolhida pelo Diego (Passos de quadrilha, sanfona), nível constante, volume final 1,1 antes do limitador (pico -1,8 dB). Ambiente só 0,12 na primeira cena.
-- **Posicionamento:** o dono da LA BELLE dizia que o módulo não é para festa de 1 dia; o Diego autorizou este vídeo (inauguração).
-- **Cartão final LA BELLE:** inclui "ATENDEMOS TODO O BRASIL · DESDE 1994", vindo do flyer do cliente. "Desde 1994" vale para a empresa, os módulos são de 2026; pode ser trocado só por "Atendemos todo o Brasil".
-- **Pendências:** nome da igreja não conferido na internet; áudio não ouvido; cortes do aftermovie escolhidos por quadros.
+## 13. MÔNACO · Festa na Roça, Fazenda Pura Fé (aprovado; corrigido de LA BELLE para Mônaco em 22/10/2026)
+Festa junina de inauguração da Fazenda Pura Fé (Igreja Pura Fé), Vargem Grande do Sul SP. ERA tratado como LA BELLE por engano do Diego; o cliente é a **Mônaco**. Identidade Mônaco (marinho, dourado, Cinzel, logo Mônaco, CTA Mônaco (11) 97628-4782). Scripts em `scripts/festa-roca/` (base do Xingu). A versão LA BELLE foi descartada.
+- **Ficha:** selo da igreja (300 px, y=250), título "FESTA / NA ROÇA" em Cinzel 110, eyebrow "● INAUGURAÇÃO DA FAZENDA PURA FÉ", "VARGEM GRANDE DO SUL · SP", **sem data**. Fundo: foto do trator com bandeirinhas (`BGV = None` usa o still `fundos/fundo_v1.png`).
+- **Material do produto:** as cenas de banheiro eram duas (`22.54.55 (1)` com degraus e `22.39.36` cabine branca na grama). Por decisão do Diego, só `22.54.55 (1)` fica, estendida para 4,2 s ("A MÔNACO NA FESTA"). A cabine branca saiu.
+- **Folder do evento como cena, sem legenda** (já traz nome e local; ainda mostra a data escrita na imagem).
+- **Filme oficial do evento (terceiros):** só imagem, sem áudio; tipo `lc`. Takes: aéreo 0 a 2,4 s, corte da fita ~27,6 s, casal ~42 s, pista ~56 s, sorteio ~64 s. Pedir autorização se for anúncio.
+- **Transição:** bandeirinhas coloridas (garland), na troca ficha→corpo e antes do cartão final.
+- **Música:** "Passos de quadrilha" (Ronaldo Reyz), nível constante; pico -1,8 dB.
+- **Cartão final:** padrão Mônaco "LUXO E CONFORTO PARA SEU EVENTO" + WhatsApp Mônaco.
+- **Pendências:** nome da igreja não confirmado na internet; áudio não ouvido.
+
+## 14. MÔNACO · Arraiá Xingu, festa junina na rua (Colégio Xingu, Santo André SP) (aprovado)
+Identidade Mônaco (marinho, dourado, Cinzel), ficha V1 moldura. Scripts em `scripts/xingu/`. Pastas esperadas: clipes de celular `22.57.*`, filme do evento (`DaV6tD_Kqxg.mp4`, terceiros) e arte do evento na pasta do evento; música em `ok 07*/MUSICA` (a faixa junina "Hoje eu estou feliz", Ronaldo Reyz).
+- **Dados vêm do material:** a arte do evento (`.webp`) trouxe nome, tema, data e horário; a faixa na rua confirmou a data e a festa na rua. Conferir sempre arte e faixa, os nomes podem divergir ("Arraiá Xingu" x "Festa Caipira 2026"; usado o da arte).
+- **Logo do cliente sem arquivo:** recortada do último quadro do filme do evento (fundo branco, t≈177,4 s), ampliada 4x e colocada em selo branco arredondado 760x360 (`assets/logo_xingu_badge.png`), porque a logo é escura.
+- **Ficha:** selo do colégio, título em duas linhas "ARRAIÁ / XINGU" (Cinzel 110), eyebrow "● FESTA JUNINA NA RUA", "SANTO ANDRÉ · SP" e data; sem rota. Fundo: clipe da fachada em vídeo (`22.57.58`), com desfoque de 4 px (o clipe é 382x850 ampliado 2,8x) e véu marinho 0,46.
+- **Clipes estreitos (382x850, proporção 0,45):** o fundo desfocado do tipo `vs` precisa de `scale=1080:-2,crop=1080:1920`; com `scale=-2:1920` a largura fica menor que 1080 e o ffmpeg falha ("crop too big").
+- **Filme do evento (IG, terceiros):** só imagem, sem áudio. Os tempos do mosaico de 6 em 6 s têm deslocamento de ~3 s; sempre conferir o quadro antes de fixar o corte (churrasqueira em ~15 a 17 s, quadrilha ~52 s, brincadeira ~137 s, roda ~154 s).
+- **Transição de assinatura:** bandeirinhas nas cores da arte do evento (verde, azul, amarelo) com dourado e creme, mesma função `garland` da Festa na Roça (cores trocadas em `cores`).
+- **Cartão final Mônaco padrão:** "LUXO E CONFORTO PARA SEU EVENTO", WhatsApp (11) 97628-4782. O WhatsApp da faixa do colégio NÃO entra.
+- **Música:** ambiente só 0,12 na cena do trailer; clipes com banda ao vivo ficam sem ambiente (risco de música de artista). Volume da música 0,90 e ganho final 1,1 (pico -1,8 dB). Com nenhum ganho de ambiente, a expressão do ffmpeg usa '0' (`amb = ... or '0'`).
+- **Crianças:** priorizar takes abertos, sem close de rosto de menores.
+- **Pendências:** autorização do filme do colégio para anúncio; áudio não ouvido; trailer só em um clipe de baixa resolução.
+
+
+## REGRA GERAL (22/10/2026): sem data do evento na capa
+Nenhuma ficha de portfólio Mônaco ou LA BELLE leva a data do evento. Corrigidos sem data (22/10/2026): FIERGS Mônaco (v3) e LA BELLE (v2), Leilão Myharas (V1 com moldura, v5), travessia de balsa (v2), Arraiá Xingu (v2) e Festa na Roça (v3). Scripts da central e da cópia instalada já sem `T_DAT`/`T_DATA`. Ficam com data inevitável: Gaviões (a logo do convite traz a data escrita; precisa alterar a imagem) e a cena do folder da Festa na Roça ("Dia 01 de agosto").

@@ -11,6 +11,9 @@ Depoimento da Glauce no sofá, ritmo de Reels editorial: legenda tipográfica vi
 - Filtro "B" (quente, âmbar, pretos densos), aplicado ANTES de cards, legenda e botão:
   `eq=saturation=1.5:contrast=1.10:brightness=-0.03:gamma=0.93,colorbalance=rs=0.05:rm=0.08:bm=-0.09:bs=-0.05,vignette=angle=PI/6`
 - B-roll (cards e tela cheia) fica com a cor original.
+- **Filtro limpo (v. "Selos", aprovado 21/10/2026, padrão para gravação com pouca luz):** o filtro B amplia o grão da pele ("parece atrás de vidro sujo"). Quando o take for HEVC 720p escuro, tirar o ruído com nlmeans e usar cor mais leve:
+  `scale=1080:1920:flags=lanczos,nlmeans=s=4:p=7:r=9,eq=saturation=1.18:contrast=1.04:brightness=0.0:gamma=0.98,colorbalance=rs=0.03:rm=0.04:bm=-0.04:bs=-0.02`
+  hqdn3d não resolve. Sempre comparar um quadro do rosto antes de renderizar tudo.
 
 ## 3. Dinâmica de cortes
 - O roteiro manda na ordem. Escolher o melhor take por cena (transcrição Whisper medium com prompt de nomes + mapa cena→take aprovado pelo usuário).
@@ -66,6 +69,15 @@ Todos ficam no topo, centralizados, acima da cabeça; entram deslizando 40 px + 
 - **Material reaproveitável já pronto**: cards do Reels 01 (`PRODUZIDOS/07-10 - REELS 01/BROLL/cards`: c_anuncios1/2, c_logo, c_05-01 gráficos, c_11-01 produto, v03–v12 vídeos com moldura) + print do perfil novo da Glauce (aprovado 21/10/2026, card largo 980 px, entra em "anos"; substitui o c_perfil antigo) + selo Airbnb e 2 avaliações reais 5★ (`bnb-se-eu-fosse/broll_cliente/`).
 - Evitar card de foto que não bate com a fala (ex.: sala no "calendário"): na dúvida, deixar só ela falando.
 
+**Novidades (v. "Selos Superhost x Preferido", aprovado 21/10/2026, `scripts/selos/broll.py`, exemplos em `exemplos_selos/`):**
+- **E-mail/print do cliente em tela cheia** logo depois do flash do gancho ("atualização"), com a legenda por cima.
+- **Pílulas de selo** (SUPERHOST, PREFERIDO DOS HÓSPEDES, A CADA 3 MESES): mesma pílula petróleo dos PASSOS, ficam até a frase seguinte terminar (não sumir rápido).
+- **Recortes de e-mail do Airbnb** como cards (medalha, KPIs, recompensa, avaliação), cada um na frase que cita o item.
+- **Prints reais de anúncios BNB com o selo** em sequência (largura 720): foto do anúncio + selo recortados juntos, trocando a cada ~1,4 s.
+- **Medalhas douradas 3D Top 10/5/1** lado a lado (`assets_cards/medalhas/m10, m5, m1`), uma por palavra. O "5" foi sintetizado: trocar por arte real se aparecer.
+- **Comparativo de selos**: dois cards "SUPERHOST · é um selo do ANFITRIÃO · vale para a pessoa" x "PREFERIDO DOS HÓSPEDES · é um selo do ANÚNCIO · vale para cada imóvel". Copy curta e paralela; a 1ª versão (mais longa) confundiu.
+- Card de avaliação real fica até o fim da palavra-chave + 0,3 s.
+
 ## 6. Som
 - Música: "Rising" (Origo, Epidemic Sound; licença do usuário cobre cliente) a -17,4 dB (~12 dB abaixo da voz), fade in 0,4 s e out 2,5 s. **(v. "Se eu fosse"): "Let's Go!" (Speedy The Spider, Epidemic)** no mesmo nível, entrando no flash do gancho. Opções em `BNB CONNECT/PRODUZIDOS/ES_*.mp3`.
 - **Efeitos do arsenal real** (`BOB-videos/sons/arsenal`, aba Sons da biblioteca; os sintéticos foram reprovados): obturador `camera_foto_shutter_4` em fotos, `ui_digital_mouse_click` em card de pessoa/vídeo/botão, `sino_acerto_ding` no selo Airbnb, `sino_acerto_correct` nas avaliações, `swoosh_*` em logo, PASSOS e transições, `dinheiro_cash_register` baixinho em número/estratégia, `ui_digital_chat_message` em cards que pipocam. Nada de humor/meme ou tensão pesada (exceção: erro bem baixo no X vermelho).
@@ -76,6 +88,9 @@ Todos ficam no topo, centralizados, acima da cabeça; entram deslizando 40 px + 
 Botão "LINK NA BIO" variação 3 (gradiente IG, em ../../assets/button) no topo, y=110, entra na palavra "link", com clique de mouse no pouso.
 **Final (v. "Se eu fosse", padrão novo):** logo BNB entra em "Clique no link" e o botão logo abaixo; depois do sorriso dela a tela faz **fade para branco (0,4 s)** e logo + botão ficam mais **2,8 s** sobre o branco, com a música terminando em fade (EXTRA em `finalizar.py`). A legenda tipográfica do CTA termina em "render." grande.
 
+**Final (v. "Selos"):** nunca cortar no meio da fala. A frase final do take vai inteira (ex.: "É isso que buscamos… para que o imóvel tenha uma performance melhor na plataforma."), depois **~1,2 s do rosto dela em silêncio, tirado do próprio take** (`scripts/selos/cauda.sh`), e o card branco entra 0,9 s depois da última palavra: logo y=430, frase padrão "Seu imóvel precisa / *performar.*" y=900, botão LINK NA BIO y=1250.
+Sons extras aprovados: rise antes da virada, glitch no flash, ding mais alto no "preferido", caixa registradora em "visibilidade", swoosh_15 em palavras de peso, chat pop em "É simples"/"e outros não". Música "Keep Waiting" (Victor Lundberg, Epidemic) a -15,5.
+
 ## 8. Fluxo de produção
 1. Transcrever os takes → mapa cena/take → aprovação.
 2. assemble_v5 → timeline.
@@ -84,7 +99,9 @@ Botão "LINK NA BIO" variação 3 (gradiente IG, em ../../assets/button) no topo
 5. Plano de B-roll por minutagem (aprovação; material real do cliente primeiro).
 6. Render (base_framed) + mix de música e cliques.
 7. QA: decode, LUFS/pico, folha de quadros, legenda sem cobrir rosto, cards sem cobrir a cabeça.
-8. Enviar SEMPRE a partir de BOB-videos/ (arquivo em C:\ARQUIVOS aparece "Indisponível" no app).
+8. **Depois de cada `reels.py montar`:** rodar `scripts/selos/corrigir_falas.py` ("Superhost do Airbnb", "o Airbnb vai") e apagar palavras de borda que vazam na legenda; conferir que a marcação tem o mesmo número de palavras da linha do tempo.
+9. Velocidade por cena via `VEL` (abertura/explicação 1,15x, trecho principal 1x, BNB 1,05x); cortar tropeço/olho fechado medindo o RMS da fala.
+10. Enviar SEMPRE a partir de BOB-videos/ (arquivo em C:\ARQUIVOS aparece "Indisponível" no app).
 
 ## Motion (skill video-motion-hf, aprovado 10/10/2026 no Reels 01)
 - **Lower-third de apresentação da pessoa (PADRÃO, usar sempre que ela se apresenta):** `BOB-videos/biblioteca-motion/lower-third-apresentacao/` · "Glauce Terra" + "COANFITRIÃ · BNB CONNECT", barra e cargo azul #6BB8D4, caixa rgba(10,32,44,.78), Montserrat Bold, y=1440, 4,2 s, entra ~0,5 s antes do nome.
