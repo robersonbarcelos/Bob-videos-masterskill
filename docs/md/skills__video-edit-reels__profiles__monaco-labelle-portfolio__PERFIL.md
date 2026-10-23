@@ -131,3 +131,16 @@ Identidade Mônaco (marinho, dourado, Cinzel), ficha V1 moldura. Scripts em `scr
 
 ## REGRA GERAL (22/10/2026): sem data do evento na capa
 Nenhuma ficha de portfólio Mônaco ou LA BELLE leva a data do evento. Corrigidos sem data (22/10/2026): FIERGS Mônaco (v3) e LA BELLE (v2), Leilão Myharas (V1 com moldura, v5), travessia de balsa (v2), Arraiá Xingu (v2) e Festa na Roça (v3). Scripts da central e da cópia instalada já sem `T_DAT`/`T_DATA`. Gaviões corrigido em 22/10/2026: a data "04.JULHO" e a hora "18.HORAS" foram apagadas da logo do convite (`logo_evento_gavioes.png` agora só tem o brasão centralizado, "57 ANOS DO GAVIÕES" e a frase; `logo_evento_com_data.png` guarda a original). Fica com data apenas a cena do folder da Festa na Roça ("Dia 01 de agosto"), aceita pelo Diego.
+
+
+## 15. LA BELLE · Içamento de cabine (Porte Construtora, São Paulo SP) (v1, aguardando aprovação)
+Vídeo de operação, não de evento: os módulos chegam de caminhão, são levados à mão até o prédio e retirados por içamento da sacada. Identidade LA BELLE branco e dourado (seção 11), **sem data na capa**. Scripts em `scripts/icamento/` (base do FIERGS LA BELLE). Pastas esperadas: vídeos e fotos do içamento na pasta do evento; foto de interior LA BELLE em `MATERIAIS CLIENTE\LABELLEanheiros`.
+- **Cliente na capa:** "● PORTE CONSTRUTORA" (decisão do Diego). O prédio da operação tem a placa "Metria 624" (Rua Vilela, 624, zona leste), mas a web não liga ele à Porte: NÃO citar o prédio.
+- **Capa:** cabo dourado com argola, estropos e cabine desenhados em linha (`icone_cabo.png`), "Içamento de cabine / *LABELLE*" em Cormorant, "São Paulo · SP"; fundo é o vídeo da descida pela fachada (`23.13.28`) lido por segundo ffmpeg em pipe, desfoque 3 px e véu creme 0,66. Pílula "IÇAMENTO · PORTE".
+- **Transição:** fio de içamento (dois cabos dourados com argola descem pela tela) na troca ficha→corpo e antes do cartão final (`fio` em `completo.py`).
+- **Tipo `vw`:** vídeo mais largo que 9:16 (476x640) em faixa nítida sobre o próprio fundo desfocado; vídeos de 478x850 (9:16) vão em tela cheia (`v`) e ficam suaves por serem baixa resolução.
+- **Interior:** 1 cena curta com foto do lavabo e vaso LA BELLE (pasta de materiais), legenda "Por dentro, qualidade *LABELLE*", antes do cartão.
+- **Cuidados de imagem:** evitar o clipe `23.13.32` (operador com camiseta "Delta", logo de terceiro); escolher takes de içamento controlado e evitar close de quem está no andaime sem proteção visível.
+- **Música:** Torpedo (Tigerblood Jewel), 144 bpm, nível alto e constante desde o início (sem intro): volume final 0,8 e pico -3,1 dB.
+- **Cartão final LA BELLE padrão** (frase do site, WhatsApp (11) 97695-6565).
+- **Pendências:** áudio não ouvido; aprovação do Diego; confirmar se a Porte autoriza aparecer no vídeo.

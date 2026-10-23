@@ -77,7 +77,7 @@ const tr = t => TAG[t] || t;
 const ABAS = [
   ['comecar', 'Começar um vídeo', 7, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo da central passa por G0 a G6 antes de produzir. O estilo (G3) é escolhido nas abas desta biblioteca.'],
   ['clientes', 'Clientes', S.clientes.length, 'Perfil de vídeo salvo de cada cliente: estilo, filtro de cor, fontes com amostra, cores, assets, sons, scripts e vídeos aprovados. É o que o G0 lê antes de produzir. Fonte: skills/video-edit-reels/profiles/<cliente>/PERFIL.md (rode python catalogo/gerar.py para atualizar).'],
-  ['sons', 'Sons', S.sons.length, 'Arsenal de efeitos sonoros para os vídeos: whooshes de transição, brilho de luz, pops, cliques e sinos. Os do arsenal são efeitos reais escolhidos do pacote SONS E FEITOS (swoosh, slow motion, rise, glitch); a prévia tem +10 dB só para audição, o .wav já está no nível de uso. Filtre por categoria. Para gerar de novo: python sons/arsenal/importar_arsenal.py.'],
+  ['sons', 'Sons', S.sons.length, 'Arsenal de efeitos sonoros para os vídeos: whooshes de transição, brilho de luz, pops, cliques e sinos. Os do arsenal são efeitos reais escolhidos do pacote SONS E FEITOS (swoosh, slow motion, rise, glitch); a prévia tem +10 dB só para audição, o .wav já está no nível de uso. Filtre por categoria. Para gerar de novo: python sons/arsenal/importar_arsenal.py. Grupo CC0: 260 efeitos de domínio público (interface, impacto, 32 teclas, cartas e fichas) com timbre e uso sugerido.'],
   ['fluxos', 'Fluxos e gates', S.fluxos.rotas.length, 'As rotas da central: qual skill roda, quais abas da biblioteca usar e quais gates aprovam o vídeo. Abaixo, os gates de saída e as 11 dinâmicas do Arsenal ONE TAKE (entram em todo motion).'],
   ['componentes', 'Componentes (referência)', S.componentes.length, 'Componentes prontos de outro sistema (Hypit), para inspiração: legenda karaokê em caixa, adesivo de comentário, emoji em entrevista, placar de ranking, texto com máscara. Para usar num vídeo, recriamos no nosso HyperFrames com a marca do cliente. Formatos de vídeo com roteiro: ' + S.formatos.map(f => f.nome).join(' · ') + '.'],
   ['nossos', 'Nossos testes', S.nossos.length, 'Vídeos que produzimos aqui com as ferramentas da central. É o nível real de entrega hoje.'],
@@ -143,7 +143,7 @@ function render(){
   if (aba === 'sons') {
     const cats = [...new Set(S.sons.map(x => x.categoria))];
     h += `<div class="chips"><span class="chip ${!filtro ? 'on' : ''}" data-f="">todos</span>${cats.map(c => `<span class="chip ${filtro === c ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</span>`).join('')}</div>`;
-    const tg = {arsenal: 'arsenal', aprovado: 'aprovado em vídeo', testado: 'testado, não usado'};
+    const tg = {arsenal: 'arsenal', aprovado: 'aprovado em vídeo', testado: 'testado, não usado', cc0: 'CC0 · uso comercial livre'};
     h += `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">` + S.sons.filter(x => !filtro || x.categoria === filtro).map(x => `<div class="rota"><h3 style="margin:0 0 6px;font-family:monospace">${esc(x.nome)}</h3>
       <div class="tags" style="margin-bottom:6px"><span class="tg ${x.grupo === 'testado' ? '' : 'ok'}">${esc(tg[x.grupo] || x.grupo)}</span><span class="tg">${esc(x.categoria)}</span>${x.duracao_ms ? `<span class="tg">${x.duracao_ms} ms</span>` : ''}</div>
       <audio controls preload="metadata" src="../${esc(x.previa)}?v=${esc(D.gerado||'')}" style="width:100%"></audio>
