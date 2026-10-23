@@ -22,7 +22,7 @@ Antes de abrir, atualizar: `python catalogo/gerar.py`.
 ## G0 · Pra quem (buscar, não perguntar)
 Rodar `python skills/bob-videos/perfil.py <cliente>` (ou `--todos` para a tabela de cobertura). Ele junta:
 - **Master** (`Master-social-design-system/clients/<cliente>/`): `CLAUDE.md`, `production-rules.md` (voz e proibições de copy), `brand-spec.md`/`DESIGN.md` (marca), `positioning-consolidado.md`, `content-system.md`, `video-style-reels.md`.
-- **BOB-videos**: perfil de VÍDEO `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e marca `biblioteca-motion/marcas/<cliente>.css`.
+- **BOB-videos**: perfil de VÍDEO em `clientes/<cliente>/PERFIL.md` (estrutura nova, fonte oficial; clientes ainda não migrados: `skills/video-edit-reels/profiles/<cliente>/PERFIL.md`) e marca em `clientes/<cliente>/marca/` (ou `biblioteca-motion/marcas/<cliente>.css`).
 Status que ele devolve:
 - **PRONTO** → seguir o perfil de vídeo + regras de copy do master. Não perguntar o que já está lá.
 - **SEM PERFIL DE VÍDEO** (existe no master) → ler o master, propor o perfil de vídeo a partir da marca e fazer só as perguntas que faltam (`profiles/_MODELO`); salvar o perfil depois da 1ª aprovação.
@@ -128,7 +128,11 @@ Registrar no BRIEFING.md: voz escolhida, motor, idioma(s), autorização de clon
 5. Uso em cliente: conferir a licença no `ORIGEM.md`; YouTube só com permissão clara.
 
 ## Produção
-Entregar para a skill da rota com o BRIEFING.md. Projeto em `BOB-videos/<cliente>/` (edição) ou `projetos-motion/<cliente>-<peca>/` (motion).
+Entregar para a skill da rota com o BRIEFING.md. **Projeto em `BOB-videos/clientes/<cliente>/projetos/AAAA-MM-DD_<peca>/`** (estrutura nova, piloto Servitec 23/10/2026):
+`BRIEFING.md · COPY.md · ENTREGA.md · fonte/ (código, scripts) · assets/ · audio/ (narração aprovada) · entregas/ (finais) · _intermediarios/ (testes de voz, quadros, renders)`.
+Marca do cliente (logo, fontes, cores.css, ícones aprovados) em `clientes/<cliente>/marca/`, voz em `clientes/<cliente>/vozes/VOZ.md`.
+Na sessão (worktree) fica só a prévia para mostrar no chat. **Fechamento obrigatório na aprovação:** `python skills/bob-videos/fechar_projeto.py <projeto> --final <arquivos> --sessao <pasta da sessão> --aplicar` (finais em entregas/, intermediários em _intermediarios/, ENTREGA.md, apaga a cópia da sessão). Uma versão só: nada de cópia extra do final fora do projeto, a não ser que o Diego peça.
+Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as duas pastas profiles/; o sincronizar.py da video-edit-reels recria profiles/ e apaga perfis que só existam na cópia).
 
 ## Gates de saída (antes de mostrar o vídeo)
 | Gate | Comando | Vale para |

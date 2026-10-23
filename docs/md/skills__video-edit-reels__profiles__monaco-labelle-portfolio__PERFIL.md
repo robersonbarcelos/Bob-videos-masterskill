@@ -133,14 +133,80 @@ Identidade Mônaco (marinho, dourado, Cinzel), ficha V1 moldura. Scripts em `scr
 Nenhuma ficha de portfólio Mônaco ou LA BELLE leva a data do evento. Corrigidos sem data (22/10/2026): FIERGS Mônaco (v3) e LA BELLE (v2), Leilão Myharas (V1 com moldura, v5), travessia de balsa (v2), Arraiá Xingu (v2) e Festa na Roça (v3). Scripts da central e da cópia instalada já sem `T_DAT`/`T_DATA`. Gaviões corrigido em 22/10/2026: a data "04.JULHO" e a hora "18.HORAS" foram apagadas da logo do convite (`logo_evento_gavioes.png` agora só tem o brasão centralizado, "57 ANOS DO GAVIÕES" e a frase; `logo_evento_com_data.png` guarda a original). Fica com data apenas a cena do folder da Festa na Roça ("Dia 01 de agosto"), aceita pelo Diego.
 
 
-## 15. LA BELLE · Içamento de cabine (Porte Construtora, São Paulo SP) (v1, aguardando aprovação)
-Vídeo de operação, não de evento: os módulos chegam de caminhão, são levados à mão até o prédio e retirados por içamento da sacada. Identidade LA BELLE branco e dourado (seção 11), **sem data na capa**. Scripts em `scripts/icamento/` (base do FIERGS LA BELLE). Pastas esperadas: vídeos e fotos do içamento na pasta do evento; foto de interior LA BELLE em `MATERIAIS CLIENTE\LABELLEanheiros`.
-- **Cliente na capa:** "● PORTE CONSTRUTORA" (decisão do Diego). O prédio da operação tem a placa "Metria 624" (Rua Vilela, 624, zona leste), mas a web não liga ele à Porte: NÃO citar o prédio.
-- **Capa:** cabo dourado com argola, estropos e cabine desenhados em linha (`icone_cabo.png`), "Içamento de cabine / *LABELLE*" em Cormorant, "São Paulo · SP"; fundo é o vídeo da descida pela fachada (`23.13.28`) lido por segundo ffmpeg em pipe, desfoque 3 px e véu creme 0,66. Pílula "IÇAMENTO · PORTE".
-- **Transição:** fio de içamento (dois cabos dourados com argola descem pela tela) na troca ficha→corpo e antes do cartão final (`fio` em `completo.py`).
-- **Tipo `vw`:** vídeo mais largo que 9:16 (476x640) em faixa nítida sobre o próprio fundo desfocado; vídeos de 478x850 (9:16) vão em tela cheia (`v`) e ficam suaves por serem baixa resolução.
-- **Interior:** 1 cena curta com foto do lavabo e vaso LA BELLE (pasta de materiais), legenda "Por dentro, qualidade *LABELLE*", antes do cartão.
-- **Cuidados de imagem:** evitar o clipe `23.13.32` (operador com camiseta "Delta", logo de terceiro); escolher takes de içamento controlado e evitar close de quem está no andaime sem proteção visível.
-- **Música:** Torpedo (Tigerblood Jewel), 144 bpm, nível alto e constante desde o início (sem intro): volume final 0,8 e pico -3,1 dB.
-- **Cartão final LA BELLE padrão** (frase do site, WhatsApp (11) 97695-6565).
-- **Pendências:** áudio não ouvido; aprovação do Diego; confirmar se a Porte autoriza aparecer no vídeo.
+## 15. LA BELLE · Retirada de cabines por içamento (Porte Construtora, São Paulo SP) (v2, APROVADO em 23/10/2026)
+Vídeo de operação, não de evento: os módulos LA BELLE ficaram **durante a obra** (Porte Construtora) e o que foi filmado é a **retirada**: o guincho elétrico no terraço, a cabine içada pela sacada, descendo pela fachada de vidro, levada na paleteira **do prédio ao caminhão** e cintada. O caminhão do primeiro clipe está **saindo carregado**, não chegando. A v1 tinha errado a ordem (chegada); corrigida na v2. Identidade LA BELLE branco e dourado (seção 11), sem data na capa. Scripts em `scripts/icamento/`.
+- **Lição:** conferir a direção de cada clipe (descida x subida, chegada x saída) com o Diego antes de montar; as imagens sozinhas enganam. O áudio do cliente ("para tirar, tirou içando da sacada") já dizia isso.
+- **Cliente na capa:** "● PORTE CONSTRUTORA" + "Retirada na obra · São Paulo". Não citar o prédio da placa (Metria 624), sem ligação confirmada com a Porte.
+- **Capa:** cabo dourado com argola e cabine em linha (`icone_cabo.png`), "Içamento de cabine / *LABELLE*" em Cormorant, fundo em vídeo da descida (`23.13.28`) com véu creme 0,66; pílula "IÇAMENTO · PORTE".
+- **Ordem do corpo (retirada):** guincho no terraço, retirada pela sacada, descida pela fachada, cabine no alto (foto), visão do alto, "Do prédio ao caminhão, no braço", carga pronta, operação concluída, "Qualidade LABELLE, até na obra" (interior LA BELLE da pasta de materiais), cartão final.
+- **Transição:** fio de içamento (dois cabos dourados com argola descem pela tela) na troca ficha→corpo e antes do cartão (`fio` em `completo.py`).
+- **Tipo `vw`:** vídeo mais largo que 9:16 (476x640) sobre o próprio fundo desfocado; os de 478x850 em tela cheia ficam suaves.
+- **Cuidados:** evitar o clipe `23.13.32` (camiseta "Delta", logo de terceiro) e close de quem está no andaime sem proteção visível.
+- **Música:** Torpedo (Tigerblood Jewel), 144 bpm, sem intro; volume final 0,8, pico -2,6 dB.
+- **Posicionamento:** o uso em obra combina com o "chega e fica" da LA BELLE.
+- **Pendências:** áudio não ouvido; confirmar se a Porte autoriza aparecer (não bloqueou a aprovação).
+
+
+## 16. LA BELLE · Restaurante Bertolotti, Extrema MG (v1, APROVADO em 23/10/2026)
+O restaurante (Armazém Bertolotti, turístico, italiano e mineiro) fez a reforma dos banheiros e a LA BELLE deixou um **módulo duplo** para atender os clientes durante a obra. Identidade LA BELLE branco e dourado (seção 11), **sem data na capa**. Scripts em `scripts/bertolotti/` (base do Içamento).
+- **Nome:** tratar como "Restaurante Bertolotti" (a placa diz Bertolotti; a pasta tinha "Bertolottoi").
+- **Capa (decisão do Diego):** "● RESTAURANTE BERTOLOTTI", "Reforma sem deixar / *de atender*", "Extrema · MG"; ícone de fonte de jardim em linha dourada; fundo é a foto da fonte, recorte 9:16, véu creme. Pílula "RESTAURANTE BERTOLOTTI".
+- **Gancho (decisão do Diego):** "Restaurante lotado e banheiros em obra? A LABELLE resolve" na primeira cena (outdoor do restaurante na estrada).
+- **Selo Tripadvisor Travellers' Choice 2026:** o Diego aprovou usar a foto do selo como cena de credibilidade ("Vencedor Travellers’ Choice 2026").
+- **Material autorizado:** o Diego avisou que todo material de portfólio que ele manda é autorizado; não perguntar sobre direitos (ver memória feedback_portfolio_material_autorizado).
+- **Vídeos do restaurante:** `DWhpz...` (49 s) sem texto na tela; `DcJFB...` (77 s) tem legendas queimadas no topo; tipo `vt` corta os 24% de cima e põe a faixa nítida sobre o fundo desfocado. `Dbos...` (influenciadora) não foi usado (legendas e rosto de terceiro por toda a tela).
+- **Fotos do módulo:** o celular carimbou data e hora no canto (14/04/2026). Cortar os 7% de baixo de cada foto (`fundos/mod_*.jpg`) para a data não aparecer.
+- **Transição:** galho de buganvília (flores magenta, folhas) cruza a tela na troca ficha→corpo e antes do cartão (`GAL`, `fio` em `completo.py`).
+- **Música:** "I Love You So (Instrumental Version)" de Mr. Steve, The Music Man (pasta `MUSICAS PARA USAR\ESTILOS INSTITUCIONAL`), nível constante desde o início; volume final 1,0, pico -2,0 dB.
+- **Interior:** 1 cena do interior LA BELLE (pasta de materiais): "Qualidade *LABELLE*, até na reforma".
+- **Estrutura:** outdoor, selo, jardim, salão cheio, módulo chega (caminhão), equipe leva, equipe posiciona, módulo pronto ("Pronto para atender"), restaurante não parou, interior LA BELLE, cartão final LA BELLE (WhatsApp (11) 97695-6565).
+- **Pendências:** não há foto da reforma dos banheiros nem do módulo em uso; áudio não ouvido (não bloqueou a aprovação).
+
+
+## 17. MÔNACO · Adzep Experience, track day (v1, APROVADO em 23/10/2026)
+Evento de marca em autódromo (patrocinadores bs2, Kwai, Sunprime, Pirelli, Adzep), com carros, coquetelaria e DJ. A Mônaco aparece em um clipe (`23.19.11`, 474x850, o `23.19.43` é idêntico): trailer com escada dobrável e porta aberta ao lado de um inflável da Adzep. Identidade Mônaco (marinho, dourado, Cinzel), sem data e sem local na capa (local do autódromo não confirmado). Scripts em `scripts/adzep/` (base do Mônaco Festa na Roça).
+- **Conceito aprovado:** "Pit stop de luxo" (a parada na pista também precisa ser de alto nível). Gancho da primeira cena: "PIT STOP DE LUXO, NO MEIO DA PISTA".
+- **Capa:** selo com a foto-logo do evento (`logo.jpeg` em retângulo arredondado, a logo está sobre foto e não dá para isolar), "PIT STOP / DE LUXO" em Cinzel, "● ADZEP EXPERIENCE · TRACK DAY", faixa quadriculada que entra deslizando; fundo em vídeo (reel de carros, ss 8 s) com desfoque 4 px e véu marinho. Pílula "ADZEP EXPERIENCE".
+- **Transição:** bandeira quadriculada preta e branca ondulada cruza a tela (`build_garland` virou faixa quadriculada) na troca ficha→corpo e antes do cartão.
+- **Música:** "Success Story" (Lukas Got Lucky, ESTILOS INSTITUCIONAL) com `MUS_SS = 14.5`: a ficha toca o trecho calmo e a batida forte entra em 23,5 s da faixa, no corte para o corpo; volume 0,62 e pico -0,9 dB. A alternativa era Lasers And Stuff.
+- **Lição de tempos:** o filme do evento (102 s) NÃO bate com a leitura dos mosaicos por fatia; gerar mapa de tempo com um quadro a cada 2 s e rótulo antes de fixar cortes (paddock aéreo ~82 s, carro branco aéreo ~66 s, BMW amarelo ~94 s).
+- **Piscadas brancas:** o reel de carros (`DeebYr3xDGD`) tem piscadas brancas rítmicas (~8,2, 9,5, 10,2 s); escolher janela sem piscada (usado 10,4 a 12,8 s), senão aparece um quadro claro no meio do vídeo.
+- **Clipes estreitos:** o fundo desfocado do tipo `vs` para 474x850 precisa de `scale=1080:-2,crop=1080:1920` (a largura de `scale=-2:1920` fica 1070).
+- **Pendências:** áudio não ouvido (música dos reels e narração não usados); local do autódromo e papel da Adzep (organizadora ou contratante).
+
+
+## 18. LA BELLE · Inauguração de empreendimento, Porte Engenharia (v3, APROVADO em 23/10/2026)
+Evento de inauguração do empreendimento da Porte (placa "Metria 624") à noite, em laje de obra decorada. Só cenas do evento (mesa, buffet, convidados), sem o apresentador. Identidade LA BELLE branco e dourado (seção 11), sem data. Scripts em `scripts/metria624/` (base do Bertolotti).
+- **Capa (v2, pedido do Diego):** a logo da Porte (arquivo do cliente `logo_porte_original.png`, 129x62, colocado SEM ALTERAÇÃO sobre um card branco arredondado, `logo_porte_badge.png`) no lugar do desenho do prédio, "Porte / *Engenharia*", "● INAUGURAÇÃO DE EMPREENDIMENTO", "São Paulo · SP"; pílula "PORTE ENGENHARIA". NÃO mostrar o nome do empreendimento na capa. Fundo: still desfocado da fachada à noite. Ficha mais curta: TCUT 7,6 / TTR 5,4 (era 9,0 / 6,8). Evitar ícone desenhado de prédio (o Diego achou ridículo).
+- **Logo do cliente: nunca recortar, limpar ou redesenhar.** Na v2 recortei a logo por limiar de cor e saíram linhas pretas extras; o Diego mandou o arquivo limpo. Se o cliente mandar o arquivo da logo, usar como está (só escalar e pôr num card).
+- **Nome da empresa:** "Porte Engenharia" (o Diego trocou "Construtora" por "Engenharia"); a logo da Porte no vídeo diz "engenharia e urbanismo".
+- **Legibilidade dos textos (lição):** legenda só em cena de 3,5 s ou mais; entra em 0,3 s e sai 0,1 s antes do fim, fade de 0,8 s; fonte 58 px; dissolução entre cenas 0,5 s. Cena curta (menos de 3 s) fica sem texto. Câmera lenta 0,6 a 0,8 nos takes curtos.
+- **Transição:** feixe de luz âmbar em 2,2 e 2,0 s, bem suave (faixa 0,24 + núcleo 0,45). Versões rápidas e fortes deixaram o vídeo tonto e lavaram um quadro.
+- **Mapa do `DcPZ` (47 s):** USAR 1 a 3 (fachada com placa), 11 a 12,4 (convidados), 13 a 16,9 (fachada azul), 17 a 19 (totem), 27 a 29 (telão), 29 a 30,6 e 31 a 32,2 (buffet). NÃO USAR: 4 a 9 e **a partir de 32,5** (o apresentador entra no fim da mesa de sucos), 21 a 41, 0 e 25 (flash), 46 (cartão AGP), 45 (preto). Piscadas brancas em 3,9, 12,5 a 12,8, 23,2 a 24,7, 30,7 a 30,8.
+- **Produto (celular 474x850, tipo `vs`):** corredor de cortinas TOILET (`23.14.15 (1)` ~35 s), cabines com LED rosa e verde (`23.14.16 (1)` ~2 s), interior com lavabo (`23.14.15` ~4,6 s), painel de cubos Porte (`23.14.15 (1)` ~25 s).
+- **Música:** "Toneloom - Violin" (MUSICAS PARA USAR\VIRAL), nível constante, pico -2,2 dB.
+- **Pendências:** áudio não ouvido (não bloqueou a aprovação).
+
+
+## 19. LA BELLE · Bastidores da chegada, escada (Porte Engenharia) (v1, APROVADO em 23/10/2026)
+Vídeo de BASTIDORES: os banheiros LA BELLE levados até o evento pela escada, na mão. Complementa o vídeo da inauguração (pasta 10) e o do içamento (pasta 9: desceram por içamento, subiram pela escada). Identidade LA BELLE branco e dourado, sem data. Scripts em `scripts/escada/` (base do Metria 624).
+- **Gancho antes da ficha (pedido do Diego):** o vídeo abre com 2,2 s da escada acelerada (3x), nítida, e só então vem a ficha (`HOOK = 2.2`, ficha 9,2 s no total, texto da ficha entra com atraso de HOOK; fundo da ficha é a própria escada desfocada).
+- **Capa:** logo original da Porte (card branco), "Bastidores da / *chegada*", "● INAUGURAÇÃO DE EMPREENDIMENTO", "São Paulo · SP"; pílula "BASTIDORES · PORTE".
+- **Aceleração:** o Diego achou 4x rápido demais: usar 2,3 a 3x no máximo (usado 2,8x na escada e 1,3x na laje).
+- **Mapa do `23.14.16 (2)` (50 s):** 0 a 34 s subindo; 36 a 46 s laje do evento (cabines com LED a partir de ~40 s); depois de 46 s luz estourada e borrado.
+- **Imagens da rua e do caminhão** (`23.13.30`, fotos do içamento) são da SAÍDA. O Diego decidiu usar como "a caminho do evento", e eu escrevi a legenda sem afirmar que chegam ou descarregam: "A equipe leva os módulos ao *evento*".
+- **Transição:** degraus dourados que sobem (2 s), na troca ficha→corpo e antes do cartão; tipo `vs` (quadro menor sobre fundo desfocado) para todo o corpo (474x850).
+- **Música:** "Happy" (Lukas Got Lucky, ESTILOS INSTITUCIONAL): entrada calma até 15 s e virada forte nesse ponto; `MUS_SS = 15 - TCUT` faz a virada cair no corte da ficha para o corpo. Nível constante e alto: baixar 2,5 dB no fim (pico saiu em 0,0 dB antes e ficou em -1,5 dB depois).
+- **Pendências:** áudio não ouvido (não bloqueou a aprovação).
+
+
+## 20. MÔNACO · Inauguração Coopama, Careaçu MG (v2, APROVADO em 23/10/2026)
+Inauguração de uma unidade com silos da Coopama (cooperativa de Machado MG) em Careaçu MG; evento do agro. A marca é Mônaco (o trailer tem o logo na traseira; o Diego não disse e eu conferi no material). Identidade Mônaco (marinho, dourado, Cinzel), sem data na capa. Scripts em `scripts/coopama/` (base do Adzep).
+- **Logo do cliente:** `logo_coopama_original.png` (204x71) sem alteração, num card com a mesma cor do fundo da logo (cinza azulado), pois ela não vinha com fundo branco.
+- **Capa:** "COOPAMA", "● EVENTO DE INAUGURAÇÃO", "UNIDADE EM CAREAÇU · MG"; fundo é o trailer com os silos ao fundo (still de `23.23.26` a 14 s); pílula "COOPAMA · CAREAÇU". Grafia: **Careaçu** (a placa diz assim).
+- **Filme institucional (`DeaWtDjMZF2`, 170 s):** usar só takes SEM ninguém falando para a câmera. Para esconder a legenda automática e as tarjas de nome, cortar os **34% de baixo** (`crop=iw:ih*0.66:0:0`, tipo `ft`); com 24% a legenda ainda aparecia. Evitar o quadro com número ("48.000 m²" aparece a partir de 76 s; usar 72 a 74,4 s). **Não usar os números da Coopama** (decisão do Diego).
+- **Takes usados do filme (v2):** aéreo dos silos (72 a 74,4 s, câmera lenta 0,7), placa sendo descoberta (140 a 144,8 s), auditório lotado visto de costas (55 a 56,8 s, 0,8x), abraço (124 a 125,2 s em 0,7: depois entra um homem falando com microfone), mesas do almoço (151 a 154,4 s), foto de grupo no palco (155 a 158 s). **Lição (Diego):** close de rosto de plateia sentada NÃO (v1 tinha 3 rostos em 44 a 46 e 89 a 92 s); trocados pelo auditório de costas e pelo telão verde da Coopama sob a tenda (`23.23.26 (2)`, tipo `lc`).
+- **Clipes do trailer (paisagem 1024x576):** tipo `lr`: faixa nítida com recorte deslocado à direita (trailer à direita) e `eq=gamma=1.3` (clipe escuro, chuva); fundo desfocado com o mesmo deslocamento.
+- **Transição:** faixa de piso modular verde (3 linhas de placas arredondadas) cruza a tela devagar (2,4 e 2,2 s). Dissolução 0,5 s; legendas só em cena de 3,5 s ou mais, fade 0,8 s.
+- **Música:** "Just along for the Ride" (Sunfish Grove, ESTILOS INSTITUCIONAL): entrada calma até ~17 s e sobe em ~19 s; `MUS_SS = 19 - TCUT`; respiro de ~38 a 40 s. Não tinha sido usada antes; pico final -1,5 dB.
+- **Pendências:** áudio não ouvido; clipes do trailer escuros e em baixa resolução (não bloquearam a aprovação).

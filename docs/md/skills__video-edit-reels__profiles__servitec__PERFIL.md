@@ -1,43 +1,52 @@
 # Perfil de vídeo · SERVITEC (Comercial e Locações)
-Aprovado em 22/10/2026 no vídeo BA20CERT2 (plataforma articulada Dingli), versão final v2 Moving Up.
+Aprovado em 22/10/2026 no vídeo BA20CERT2 (plataforma articulada Dingli), versão final v2 Moving Up. Confirmado em 23/10/2026 no vídeo S1008AC+.
 Referências de estilo: 2 vídeos da Fatih Vinç (MATERIAIS/21-10 - ba20cert2 paltaforma/exemplos): número herói atrás da máquina, ficha montada em camadas, rodapé de contato.
 Pasta do cliente: C:\ARQUIVOS\JOBS E EMPREGOS\SERVITEC · Master: Master-social-design-system/clients/servitec (voz, proibições, paleta) ·
-Projeto de referência (modelo para os próximos equipamentos): BOB-videos/projetos-motion/servitec-ba20cert2
+**Fonte oficial deste perfil: BOB-videos/clientes/servitec/PERFIL.md** (cópias em skills/video-edit-reels/profiles/servitec e ~/.claude/skills/video-edit-reels/profiles/servitec; editar SEMPRE a de clientes/ e rodar sincronizar_perfis.py).
+Pasta do cliente na central: clientes/servitec/ (marca/, vozes/, referencias/, projetos/).
 
 ## 1. Ideia geral
-Motion de equipamento de locação feito do zero (sem filmagem): foto recortada da máquina + especificações que entram junto com a fala + aplicações + CTA de WhatsApp.
+Motion de equipamento de locação feito do zero (sem filmagem): foto recortada da máquina + especificações que entram junto com a fala + aplicações + CTA de contato por telefone.
 Tom de especialista confiável: navy e amarelo, sem cara de "joguinho". Duas versões por equipamento: narrada e só trilha.
 
 ## 2. Formato e cor
 - 1080x1920, 30 fps, MP4. Todo texto dentro da área do feed 4:5 (y 285 a 1635).
 - Paleta FV04: navy #0D2B5C, navy escuro #0D2240, amarelo #FFD100, off-white #F5F6F7, grafite #1E1E1E. Anton (títulos) + Montserrat Bold (texto).
-- Logo oficial: assets/logo.png (do Servitec_Logo.pdf), grande e centralizada na abertura (480 px); no CTA centralizada no alto (420 px), em caixa branca, fora do número de fundo.
+- Logo oficial (do Servitec_Logo.pdf), grande e centralizada na abertura (480 px); no CTA centralizada no alto (420 px), em caixa branca, fora do número de fundo.
 
 ## 3. Estrutura (cenas ancoradas na narração)
-1. Gancho 0-3,4 s: fundo claro, máquina sobe do pé da tela, número herói gigante em cinza atrás (ex. "20M"), nome do modelo entra letra a letra saindo do desfoque com o número em destaque amarelo, frase curta ("Altura sem andaime").
-2. Nome + especificações: faixa navy diagonal sobe, máquina de lado desliza, selo "Disponível para locação", chip do tipo de máquina. 4 especificações com ícone em círculo amarelo: cada uma entra quando é falada e acende; a anterior apaga; no fim todas acesas. A FOTO DA MÁQUINA NÃO PULSA nas entradas (reprovado), só deriva lenta.
-3. Aplicações: faixa navy cobre a tela, "IDEAL PARA" + 4 cartões que entram quando falados + 3 pilares (Segurança, Desempenho, Solução) com ~2,5 s de respiro para leitura.
-4. CTA: "Disponível para locação" + "Alugue na Servitec" + WhatsApp (16) 2105-8109 em destaque amarelo com ícone verde original + site + "Sertãozinho e região".
+1. Gancho: fundo claro, máquina entra (sobe do pé da tela ou abre a tesoura), número herói gigante em cinza atrás (ex. "20M", "10M"), nome do modelo letra a letra saindo do desfoque com o número em destaque amarelo, frase curta.
+2. Diferencial da máquina (cena própria quando houver: ex. cota de medida da S1008AC+).
+3. Especificações: faixa navy diagonal, máquina de lado, selo "Disponível para locação", chip. 4 itens com ícone em círculo amarelo: cada um entra quando é falado e acende; o anterior apaga; no fim todos acesos. A FOTO DA MÁQUINA NÃO PULSA nas entradas (reprovado), só deriva lenta.
+4. Aplicações: faixa navy cobre a tela, "IDEAL PARA" + 4 cartões narrados + 3 pilares (Segurança, Desempenho, Solução) com ~2 s de respiro na fala para leitura.
+5. CTA: "Disponível para locação" + "Alugue na Servitec" + "ENTRE EM CONTATO" (16) 2105-0450 em destaque amarelo com ícone de telefone navy (Freepik #5312415, marca/icones/cta_telefone.svg) + site + "Sertãozinho e região".
 
-## 4. Legenda / texto na tela
-- Sem legenda queimada da fala: o texto na tela são os próprios dados (números grandes em Anton).
-- Grafia: BA20CERT2 escrito completo; WhatsApp sempre (16) 2105-8109.
+## 4. Texto na tela
+- Sem legenda queimada da fala: o texto na tela são os dados (números grandes em Anton). Copy passa pelo copy-qa-sms (sem travessão).
+- Telefone base da empresa (16) 2105-0450 (desde 23/10/2026). NÃO é WhatsApp: nunca citar WhatsApp nem usar ícone de WhatsApp; chamada "entre em contato". Narração termina em "Entre em contato com a Servitec." Ficha técnica conferida: altura máxima "em ambiente interno" quando for o caso; nada que a ficha não comprove.
 
 ## 5. Ícones
-- Freepik em vetor (API, icones/buscar_icones.py → escolha do Diego por #id → baixar.py). Pintados de uma cor só (amarelo ou navy) via máscara CSS; EXCEÇÃO: ícone do WhatsApp nas cores originais (verde), em círculo branco.
+- Freepik em vetor (API: buscar → escolha do Diego por #id → baixar). Pintados de uma cor só (amarelo ou navy) via máscara CSS (sem exceções; o ícone do WhatsApp saiu do CTA).
 
 ## 6. Som
-- Efeitos REAIS do arsenal (BOB-videos/sons/arsenal), nunca sintetizados (reprovados como "fake/joguinho"): subida rise_cinematico_19 no gancho, swoosh_08 / swoosh_18 nas trocas de cena, swoosh_transicao_11 nos selos, swoosh_whoosh_3 / _2 baixinhos nas entradas, ui_digital_mouse_click no WhatsApp.
-- Trilha aprovada: "Moving Up - Origo" (MUSICAS PARA USAR/ESTILOS INSTITUCIONAL), começando em 15,6 s da faixa para a virada cair na 1ª troca de cena. Licença Epidemic Sound (conferir assinatura ativa).
-- Mix (video/som_v2.py): narrada = voz -16 LUFS + trilha 0,35 com ducking pela voz; só trilha = -14 LUFS; pico <= -2 dB.
+- Efeitos REAIS do arsenal (BOB-videos/sons/arsenal), nunca sintetizados (reprovados como "fake/joguinho"): rise_cinematico_19 no gancho, swoosh_08 / swoosh_18 nas trocas de cena, swoosh_transicao_11 nos selos, swoosh_whoosh_3 / _2 baixinhos nas entradas, ui_digital_mouse_click no telefone.
+- Trilha: "Moving Up - Origo" (MUSICAS PARA USAR/ESTILOS INSTITUCIONAL) a partir de 15,6 s da faixa. Licença Epidemic Sound (conferir assinatura).
+- Mix (video/som.py): narrada = voz -16 LUFS + trilha 0,35 com ducking; só trilha = -14 LUFS alvo; pico <= -2 dB.
 
 ## 7. Voz de narração
-- ElevenLabs "Alex Pinhol - Brazilian Narrator, São Paulo" (xSg25W5Mu4ofKLjuHVJj), eleven_multilingual_v2, stability 0.55, similarity 0.8, style 0.15. Sotaque paulista, grave e confiante (VoiceStudio e vozes cariocas reprovados).
-- Pronúncia: "andaime" escrito "andâime"; modelo "BA20CERT2" escrito "bê á vinte sérti dois" (CERT dito "sérti", nunca soletrado). Frase nova encaixada: gerar com previous_text/next_text e mesma voz.
+- ElevenLabs "Alex Pinhol - Brazilian Narrator, São Paulo" (xSg25W5Mu4ofKLjuHVJj), eleven_multilingual_v2, stability 0.55, similarity 0.8, style 0.15. Texto inteiro numa chamada; gerar 2 takes e escolher.
+- Pronúncias: "andâime"; "BA20CERT2" = "bê á vinte sérti dois"; "S1008AC+" = "ésse mil e oito á cê mais". Pausa extra só em silêncio natural (medir antes de cortar).
 
 ## 8. Fluxo e arquivos
-- Projeto modelo: projetos-motion/servitec-ba20cert2 (BRIEFING.md, COPY.md, quadros/, icones/, vozes/, video/index.html HyperFrames, video/som_v2.py).
-- Render: python skills/video-motion-hf/scripts/hf.py render <video> --quality delivery.
-- ARMADILHA: o render por captura de tela deixa 8 px pretos na borda direita. Corrigir sempre depois do render:
-  ffmpeg -i video_sem_audio.mp4 -vf "crop=1072:1920:0:0,scale=1080:1920:flags=lanczos" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p fix.mp4
-- Entrega final: C:\ARQUIVOS\JOBS E EMPREGOS\SERVITEC\MATERIAIS\<pasta do equipamento>\FINAL
+- Novo equipamento: copiar o último projeto em clientes/servitec/projetos/AAAA-MM-DD_<modelo>/, trocar fotos/ficha/copy. Fotos com fundo branco: marca/recortar_fundo_branco.py. Logo, fontes, ícones e cores: marca/. Voz: vozes/VOZ.md.
+- Estrutura do projeto: fonte/ (index.html + som.py + audio/ de trabalho) · assets/ · audio/ (narração aprovada) · entregas/ (finais) · _intermediarios/ (testes de voz, quadros, renders) · BRIEFING.md · COPY.md · ENTREGA.md.
+- Fechamento: python skills/bob-videos/fechar_projeto.py <pasta do projeto> (move finais para entregas/, intermediários para _intermediarios/, grava ENTREGA.md).
+- 3 quadros parados aprovados antes de animar. Render: python skills/video-motion-hf/scripts/hf.py render <video> --quality delivery.
+- ARMADILHA: o render deixa 8 px pretos na borda direita. Corrigir sempre:
+  ffmpeg -i video_raw.mp4 -vf "crop=1072:1920:0:0,scale=1080:1920:flags=lanczos" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p video_sem_audio.mp4
+- QA: look.py (G2/G3) + continuidade.py >= 0,75.
+- Entrega: entregas/ do projeto (versão oficial). Cópia para o cliente em C:\ARQUIVOS\JOBS E EMPREGOS\SERVITEC\MATERIAIS\<pasta>\FINAL só se o Diego pedir.
+
+## 9. Equipamentos já feitos
+- BA20CERT2 (articulada 20 m) · 22/10/2026 · clientes/servitec/projetos/2026-10-22_ba20cert2 · finais em MATERIAIS/21-10 - ba20cert2 paltaforma/FINAL
+- S1008AC+ (tesoura 10 m) · 23/10/2026 · clientes/servitec/projetos/2026-10-23_s1008ac · finais em MATERIAIS/23-10 - s1008ac plataforma/FINAL (gancho da tesoura abrindo com clip-path; cena de cota de medida em SVG)

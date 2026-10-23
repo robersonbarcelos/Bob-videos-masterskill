@@ -32,6 +32,7 @@ bob-videos G0-G6 (pra quem · tipo · formato · estilo na biblioteca · gancho 
 Regra: **edição corta e monta; motion só acabamento.** Nunca o contrário.
 
 ## 3. Pastas
+**Estrutura nova (em migração, piloto Servitec 23/10/2026):** `clientes/<cliente>/` com `PERFIL.md` (fonte oficial), `marca/`, `vozes/`, `referencias/` e `projetos/AAAA-MM-DD_<peca>/` (`fonte/ assets/ audio/ entregas/ _intermediarios/` + `BRIEFING.md COPY.md ENTREGA.md`). Fechar projeto: `skills/bob-videos/fechar_projeto.py`. Perfis: `skills/bob-videos/sincronizar_perfis.py`. Nomes: minúsculo, hífen, sem acento; projeto `AAAA-MM-DD_peca`; final `CLIENTE_PECA_versao.mp4`.
 | Pasta | O que guarda |
 |---|---|
 | `skills/video-edit-reels/` | Cópia da skill de edição (fonte oficial em `~/.claude/skills/video-edit-reels`, sincronizar com `scripts/sincronizar.py`) |
