@@ -50,3 +50,12 @@ Tom de especialista confiável: navy e amarelo, sem cara de "joguinho". Duas ver
 ## 9. Equipamentos já feitos
 - BA20CERT2 (articulada 20 m) · 22/10/2026 · clientes/servitec/projetos/2026-10-22_ba20cert2 · finais em MATERIAIS/21-10 - ba20cert2 paltaforma/FINAL
 - S1008AC+ (tesoura 10 m) · 23/10/2026 · clientes/servitec/projetos/2026-10-23_s1008ac · finais em MATERIAIS/23-10 - s1008ac plataforma/FINAL (gancho da tesoura abrindo com clip-path; cena de cota de medida em SVG)
+
+## Recortes e visual de comparativo (aprovado 23/10/2026, comparativo articulada x tesoura)
+- **Recorte de máquina:** nunca usar foto pequena (a S1008AC+ antiga de 509 px tinha halo branco). Fonte certa = folhas do catálogo Dingli em alta (`C:\ARQUIVOS\JOBS E EMPREGOS\SERVITEC\MATERIAIS\07-10 - PALTAFORMAS ALUGUEL\` e `BASES\`, JPG CMYK ~2600x3600). Recortar com `skills/bob-videos/ferramentas/recortar_catalogo.py`: tira o branco dos vãos da tesoura e de trás do guarda-corpo, limpa o desenho cinza do catálogo entre os tubos e descontamina a borda. Conferir sempre com zoom sobre fundo escuro E sobre o fundo real antes de animar. Se não ficar limpo, a máquina vai num card branco.
+- **Recortes prontos:** `marca/maquinas/` (tesoura S0807AC+, tesoura S1008AC+, articulada BA20CERT2 erguida e lateral).
+- **Fundo com qualidade:** galpão real (Freepik #423420568, `marca/fundo_galpao_freepik_423420568.jpg`) desfocado (blur 5 px, brilho .62) sob véu navy mais escuro no topo e embaixo, zoom lento. Nada de fundo navy chapado com grade só.
+- **Faixas amarelas:** sempre com fade nas pontas (gradiente transparente → amarelo → transparente) e brilho leve; faixa de ponta seca não entra.
+- **Setas animadas:** escondidas (opacity 0) até começarem a desenhar (linha de comprimento zero com ponta redonda vira ponto amarelo parado). Seta nunca por cima da máquina: passa acima do cesto.
+- **Título do comparativo:** "PLATAFORMA ARTICULADA OU TESOURA?" (com a palavra PLATAFORMA, na tela e na fala).
+- **Voz regravada:** para reaproveitar a animação, `skills/bob-videos/ferramentas/reencaixar_voz.py` casa palavra a palavra a voz antiga com a nova e gera o mapa de tempo (ver `projetos/2026-10-23_comparativo/fonte-scripts/aplica_v2.py`).
