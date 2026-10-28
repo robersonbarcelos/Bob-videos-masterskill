@@ -8,7 +8,13 @@ description: "ORQUESTRADOR e porta de entrada de todo vídeo da central BOB-vide
 Como o production-orchestrator-sms do Master, mas para vídeo: interpreta o pedido, roda os portões, chama as skills de gancho/roteiro/copy, roteia para a skill de produção certa e cobra os gates de saída. Pedidos de vídeo que chegarem pelo orquestrador do Master também caem aqui.
 
 Central: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos` (mapa completo em `CENTRAL.md`).
-Nenhum vídeo começa sem passar pelos portões G0 a G6. Cada portão termina com aprovação do usuário.
+Nenhum vídeo começa sem passar pelos portões G0 a G8. Cada portão termina com aprovação do usuário.
+
+## Regra de parada (inegociável)
+- **Um portão por vez, e PARAR.** Ao fim de cada portão: mostrar o resultado por escrito e fazer a pergunta de aprovação. Não emendar o portão seguinte na mesma resposta, não "ir fazendo".
+- "Pode gerar"/"pode fazer" aprova SÓ o portão em que o usuário está; o próximo portão volta a parar.
+- Vale também quando o pedido entra por outra skill ou por um teste (engenharia reversa, teste de mascote, ajuste de versão): virou vídeo, entra aqui e segue os portões.
+- Lição de 27/10/2026 (day-trader com mascote): fui direto ao código sem o orquestrador, sem biblioteca e sem parar; a v1 saiu pobre e foi reprovada. Gate completo em `GATE-MOTION-QUALIDADE.md` (nesta pasta).
 Registrar as respostas em `<projeto>/BRIEFING.md` (modelo em `skills/bob-videos/BRIEFING-MODELO.md`).
 
 ## Passo 0 · Abrir a biblioteca (sempre)
@@ -63,6 +69,11 @@ legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o p
 | Gate final de toda copy | **`copy-qa-sms`** | obrigatório, sempre |
 
 ## G3 · Estilo (escolher NA biblioteca: obrigatório abrir o HTML)
+**Prova de consulta (obrigatória, registrar no BRIEFING.md em "Consultado na biblioteca"):** antes de propor qualquer estilo ou cena, listar o que foi olhado e o que serve:
+peças/estilos aprovados (`biblioteca-motion/CATALOGO.md`, aba Estilos aprovados, `clientes/<cliente>/` ou pasta do cliente como `intus-hub/`) ·
+jogadas (`python biblioteca-motion/jogadas/consultar.py --momento <hook|proof|turn|cta> --conteudo <...>`, citar os IDs) ·
+cards do `02-vidro-escuro`/`01-papel-explicativo` · `arsenal-one-take/DINAMICAS.md` · `curvas/CURVAS.md` · sons (`sons/arsenal/arsenal.json`, `sons/cc0-kenney/`).
+Sem essa lista, o G3 não está feito.
 **Sempre** abrir a biblioteca HTML para o usuário (servidor 8770 + navegador na aba indicada pela rota, ou `SendUserFile` do `catalogo/index.html` se o navegador não estiver disponível) e só então sugerir.
 Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usuário olhando o HTML. Abas por rota:
 - Edição: perfil do cliente + aba **Legendas** + **Peças**.
@@ -102,6 +113,16 @@ Para edição: mapa cena → take + plano de B-roll por minutagem. **B-roll de b
 11. **Capa:** melhor quadro parado gravado como quadro 0 do MP4 (miniatura certa em toda plataforma).
 12. Música com batidas: `scripts/batidas.py`; momentos principais nos pontos fortes. Efeitos CC0 em `sons/cc0-kenney/`.
 
+## G7 · Plano visual por escrito (motion, animação, lançamento: obrigatório)
+Antes de escrever qualquer código de cena: para **cada cena**, 2 ou 3 ideias de motion no modelo de `GATE-MOTION-QUALIDADE.md`
+(o que aparece · dado real usado · câmera · palavra que dispara · som do arsenal · referência da biblioteca), marcar a recomendada
+e pontuar no checklist das 10 alavancas (profundidade, dado real como herói, objeto certo, um herói por momento, ação na palavra,
+câmera viva, hierarquia, camadas de vida, som casado, respiro da fala 3,0-3,4 pal/s). PARAR e pedir aprovação.
+
+## G8 · Quadros-chave antes do render (obrigatório)
+`hf.py snapshot` (ou folha do motor) com 1 quadro por cena, já com personagem/legenda compostos, em uma folha. PARAR e pedir aprovação.
+Só depois: render completo, som e gates de saída.
+
 ## GV · Gate de voz e dublagem (obrigatório)
 Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** Antes, olhar a seção "Voz de narração" do PERFIL.md do cliente: se já tem voz aprovada, usar a dele.
 | Situação | Caminho | Custo |
@@ -110,6 +131,7 @@ Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** 
 | Narração com voz do Diego | ElevenLabs (`BOB-videos/.env`; voz e ajustes em `reference_elevenlabs_voz_diego`) | ~1 crédito por caractere |
 | Narração para cliente com voz salva | **VoiceStudio**: `python ferramentas/voicestudio/narrar.py texto.txt saida.wav --voz "<Cliente> Voz N"` (vozes em `ferramentas/voicestudio/vozes.json`) | grátis |
 | Cliente sem voz salva | testar 2 a 3 vozes no VoiceStudio (descritor + seed, idioma `pt`, nunca "portuguese accent") e no ElevenLabs (biblioteca pública, amostras grátis); o usuário escolhe; salvar em `vozes.json` + perfil no VoiceStudio + seção "Voz de narração" do PERFIL.md | grátis / créditos |
+| Velocidade (medir SEMPRE) | palavras ÷ duração = 3,0 a 3,4 pal/s (Diego ElevenLabs: speed 1.1). Acima de 4 atropela (reprovado 27/10) | - |
 | Ritmo e respiro | **modelagem do texto** (`ferramentas/voicestudio/ESTILO-MODELAGEM.md`): texto inteiro numa chamada, lista com ponto final, linha em branco entre blocos, velocidade 0.92. No ElevenLabs também dá `<break time="0.6s"/>`. **Nunca cortar e colar silêncio** (troca a voz e deixa emenda) | - |
 | Dublagem para outro idioma (só áudio) | ElevenLabs ou VoiceStudio + legenda no idioma novo + copy-qa | - |
 Conferência obrigatória: transcrever a narração com o Whisper (texto inteiro, sem repetição nem falta). Clonagem de voz de pessoa real só com autorização.
@@ -139,6 +161,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 |---|---|---|
 | QA técnico (pretos, congelados, áudio, legenda) | `reels.py qa <video>` | todos |
 | Som (picos, cliques, níveis) | `verificar_som.py` | todos com efeitos |
+| Efeitos REAIS (nunca sintetizados) | `sons/arsenal` + `sons/cc0-kenney`, alinhados pelo pico; listar os arquivos usados | todos com efeitos |
 | Música: 2 mixagens (atual × carve) | `reels.py render` / `fonte/som.py` | todos com música |
 | Continuidade (anti-PPT) ≥ 0,75 | `skills/video-motion-hf/scripts/continuidade.py <video>` | motion/animação com 2+ cenas |
 | Look (vazio, deriva, final parado) | `skills/video-motion-hf/scripts/look.py` | motion |
@@ -149,3 +172,6 @@ Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final 
 
 ## Saúde da central
 `python auditoria/auditar.py` (todos os testes) · relatório em `auditoria/RELATORIO.md`.
+
+## Referência para replicar (engenharia reversa)
+Se o usuário trouxer um vídeo de referência para extrair e replicar o estilo ("engenharia reversa de vídeo", "absorve esse vídeo", "replica esse estilo", clonar voz), acionar a skill `engenharia-reversa-video` (pasta `engenharia-reversa-video/`, fluxo F0 a F6). Ao final ela registra o estilo na aba Estilos aprovados e o G3 passa a oferecê-lo.

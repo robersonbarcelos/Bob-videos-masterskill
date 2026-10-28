@@ -34,3 +34,17 @@ Voz: gravada / ElevenLabs Diego / VoiceStudio / outro · Idioma(s): · Dublagem:
 
 ## Gates de saída
 - [ ] reels.py qa  - [ ] verificar_som  - [ ] música 2 mixes  - [ ] continuidade ≥ 0,75  - [ ] look.py  - [ ] hf.py check  - [ ] copy-qa na tela  - [ ] comparador (cliente)
+
+## Consultado na biblioteca (G3, obrigatório)
+- Peças/estilos aprovados que servem: 
+- Jogadas (IDs do consultar.py): 
+- Cards (estilo/arquivo): 
+- Dinâmicas ONE TAKE / curvas: 
+- Sons do arsenal previstos: 
+
+## G7 · Plano visual por escrito (aprovado em: )
+| Cena | Ideia A (recomendada) | Ideia B | Ideia C | Dado real | Câmera | Som | Checklist (10 alavancas) |
+|---|---|---|---|---|---|---|---|
+
+## G8 · Quadros-chave (aprovados em: )
+- Folha: 

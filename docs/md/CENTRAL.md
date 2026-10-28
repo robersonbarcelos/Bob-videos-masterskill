@@ -60,3 +60,5 @@ Ficam em `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e valem para edi
 - Aprovação com cliente: comparador antes/depois (`ferramentas/comparador`).
 - Entrega dentro de `BOB-videos/<projeto>/` (o app só exibe arquivos das pastas da sessão).
 - Instalação de programa novo só com permissão.
+
+| `engenharia-reversa-video/` | **Skill**: engenharia reversa de vídeo de referência (estrutura, câmera medida, voz clonada, remontagem, checagem visual, registro em Estilos aprovados). `SKILL.md`, `README.md`, `PRD.md`, `FLUXO.md`, `ARMADILHAS.md`, `scripts/` |

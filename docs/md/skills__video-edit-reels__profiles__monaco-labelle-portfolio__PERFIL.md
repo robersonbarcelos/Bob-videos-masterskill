@@ -1,4 +1,6 @@
 # Perfil de vídeo · MÔNACO e LA BELLE · vídeos de PORTFÓLIO (eventos, shows, feiras)
+> MAPA GERAL dos perfis de Mônaco e LA BELLE: `../LEIA-ME-MONACO-LABELLE.md`. Fichas por marca: `MARCA-MONACO.md` e `MARCA-LABELLE.md`. Reels: `../reels-monaco/` e `../reels-labelle/`.
+
 Aprovado em 2026-10-21 no vídeo **Leilão Myharas (Mônaco), V1 v4** (cliente aprovou a V1; a V2 ficou como alternativa).
 Uso: vídeo curto que o dono manda para prospect que pergunta "vocês já fizeram evento como esse?".
 Pasta do cliente: `C:\ARQUIVOS\JOBS E EMPREGOS\BANHEIROS MONACO\PORTFOLIO VIDEOS\<NN - Evento - MARCA>\` · Referências do cliente: `EXEMPLOS JA FEITOS` e `EVENTOS RECAP - EXEMPLOS`
@@ -133,7 +135,7 @@ Identidade Mônaco (marinho, dourado, Cinzel), ficha V1 moldura. Scripts em `scr
 Nenhuma ficha de portfólio Mônaco ou LA BELLE leva a data do evento. Corrigidos sem data (22/10/2026): FIERGS Mônaco (v3) e LA BELLE (v2), Leilão Myharas (V1 com moldura, v5), travessia de balsa (v2), Arraiá Xingu (v2) e Festa na Roça (v3). Scripts da central e da cópia instalada já sem `T_DAT`/`T_DATA`. Gaviões corrigido em 22/10/2026: a data "04.JULHO" e a hora "18.HORAS" foram apagadas da logo do convite (`logo_evento_gavioes.png` agora só tem o brasão centralizado, "57 ANOS DO GAVIÕES" e a frase; `logo_evento_com_data.png` guarda a original). Fica com data apenas a cena do folder da Festa na Roça ("Dia 01 de agosto"), aceita pelo Diego.
 
 
-## 15. LA BELLE · Retirada de cabines por içamento (Porte Construtora, São Paulo SP) (v2, APROVADO em 23/10/2026)
+## 15. LA BELLE · Retirada de cabines por içamento (Porte Construtora, São Paulo SP) (v3, APROVADO em 26/10/2026)
 Vídeo de operação, não de evento: os módulos LA BELLE ficaram **durante a obra** (Porte Construtora) e o que foi filmado é a **retirada**: o guincho elétrico no terraço, a cabine içada pela sacada, descendo pela fachada de vidro, levada na paleteira **do prédio ao caminhão** e cintada. O caminhão do primeiro clipe está **saindo carregado**, não chegando. A v1 tinha errado a ordem (chegada); corrigida na v2. Identidade LA BELLE branco e dourado (seção 11), sem data na capa. Scripts em `scripts/icamento/`.
 - **Lição:** conferir a direção de cada clipe (descida x subida, chegada x saída) com o Diego antes de montar; as imagens sozinhas enganam. O áudio do cliente ("para tirar, tirou içando da sacada") já dizia isso.
 - **Cliente na capa:** "● PORTE CONSTRUTORA" + "Retirada na obra · São Paulo". Não citar o prédio da placa (Metria 624), sem ligação confirmada com a Porte.
@@ -147,6 +149,7 @@ Vídeo de operação, não de evento: os módulos LA BELLE ficaram **durante a o
 - **Pendências:** áudio não ouvido; confirmar se a Porte autoriza aparecer (não bloqueou a aprovação).
 
 
+- **Ajuste 26/10/2026 (APROVADO):** pílula e local passam a 'DESMOBILIZAÇÃO · PORTE' (a cena é a desmobilização pela sacada, não retirada); legendas '*Desmobilização* pela sacada' e 'Qualidade *LABELLE*, no seu evento'. Vídeo: `LABELLE_ICAMENTO_V2.mp4`.
 ## 16. LA BELLE · Restaurante Bertolotti, Extrema MG (v1, APROVADO em 23/10/2026)
 O restaurante (Armazém Bertolotti, turístico, italiano e mineiro) fez a reforma dos banheiros e a LA BELLE deixou um **módulo duplo** para atender os clientes durante a obra. Identidade LA BELLE branco e dourado (seção 11), **sem data na capa**. Scripts em `scripts/bertolotti/` (base do Içamento).
 - **Nome:** tratar como "Restaurante Bertolotti" (a placa diz Bertolotti; a pasta tinha "Bertolottoi").
@@ -175,6 +178,7 @@ Evento de marca em autódromo (patrocinadores bs2, Kwai, Sunprime, Pirelli, Adze
 - **Pendências:** áudio não ouvido (música dos reels e narração não usados); local do autódromo e papel da Adzep (organizadora ou contratante).
 
 
+- **Ajuste 26/10/2026 (v2, APROVADO):** nome da pista na capa ('CIRCUITO PANAMERICANO · ELIAS FAUSTO · SP', abaixo das bandeiras quadriculadas) e legenda 'AUTÓDROMO DA PIRELLI' no prédio da Pirelli (clipe `DehHhJORDkT`, ss 80,7 s, 1,5 s a 0,6x). Cuidado: o script herda strings de outros eventos (ex.: Vargem Grande do Sul/Jacareí do Festa Junina); conferir ao copiar.
 ## 18. LA BELLE · Inauguração de empreendimento, Porte Engenharia (v3, APROVADO em 23/10/2026)
 Evento de inauguração do empreendimento da Porte (placa "Metria 624") à noite, em laje de obra decorada. Só cenas do evento (mesa, buffet, convidados), sem o apresentador. Identidade LA BELLE branco e dourado (seção 11), sem data. Scripts em `scripts/metria624/` (base do Bertolotti).
 - **Capa (v2, pedido do Diego):** a logo da Porte (arquivo do cliente `logo_porte_original.png`, 129x62, colocado SEM ALTERAÇÃO sobre um card branco arredondado, `logo_porte_badge.png`) no lugar do desenho do prédio, "Porte / *Engenharia*", "● INAUGURAÇÃO DE EMPREENDIMENTO", "São Paulo · SP"; pílula "PORTE ENGENHARIA". NÃO mostrar o nome do empreendimento na capa. Fundo: still desfocado da fachada à noite. Ficha mais curta: TCUT 7,6 / TTR 5,4 (era 9,0 / 6,8). Evitar ícone desenhado de prédio (o Diego achou ridículo).
@@ -200,6 +204,7 @@ Vídeo de BASTIDORES: os banheiros LA BELLE levados até o evento pela escada, n
 - **Pendências:** áudio não ouvido (não bloqueou a aprovação).
 
 
+- **v2 (APROVADO em 26/10/2026, 41,75 s):** entraram as cenas de carregar os módulos escada acima (24/10): calçada, final do terraço entrando pela porta (`17.19.03`, 24,5 s), `17.18.53`, `17.19.03 (1)`, dois trechos de `17.19.02` a 3x (10 s e 104 s, 9 s cada), laje, foto `17.18.51` (2 s), LED, interior. Rostos da equipe liberados pelo Diego. Cortados: porta de vidro, escada vazia (ficou só a laje) e cabines de lado. Legenda 'Sem elevador, a pé' na primeira cena de carregar. Pico de áudio 0,0 dB (V1 era -1,5): ouvir antes de publicar.
 ## 20. MÔNACO · Inauguração Coopama, Careaçu MG (v2, APROVADO em 23/10/2026)
 Inauguração de uma unidade com silos da Coopama (cooperativa de Machado MG) em Careaçu MG; evento do agro. A marca é Mônaco (o trailer tem o logo na traseira; o Diego não disse e eu conferi no material). Identidade Mônaco (marinho, dourado, Cinzel), sem data na capa. Scripts em `scripts/coopama/` (base do Adzep).
 - **Logo do cliente:** `logo_coopama_original.png` (204x71) sem alteração, num card com a mesma cor do fundo da logo (cinza azulado), pois ela não vinha com fundo branco.
@@ -210,3 +215,26 @@ Inauguração de uma unidade com silos da Coopama (cooperativa de Machado MG) em
 - **Transição:** faixa de piso modular verde (3 linhas de placas arredondadas) cruza a tela devagar (2,4 e 2,2 s). Dissolução 0,5 s; legendas só em cena de 3,5 s ou mais, fade 0,8 s.
 - **Música:** "Just along for the Ride" (Sunfish Grove, ESTILOS INSTITUCIONAL): entrada calma até ~17 s e sobe em ~19 s; `MUS_SS = 19 - TCUT`; respiro de ~38 a 40 s. Não tinha sido usada antes; pico final -1,5 dB.
 - **Pendências:** áudio não ouvido; clipes do trailer escuros e em baixa resolução (não bloquearam a aprovação).
+
+
+## 21. MÔNACO · Gravação da novela Coração Acelerado (Rede Globo), centro de Goiânia GO (v1, APROVADO em 24/10/2026)
+A Mônaco deu suporte à gravação da novela Coração Acelerado (Rede Globo) no centro de Goiânia. **Uso INTERNO** (o Diego manda a poucas pessoas; não é publicação): por isso a Globo e a logo dela podem aparecer. Se virar publicação, rever o uso da marca. Pasta só com **23 fotos e 1 áudio, SEM vídeo**, então sem som ambiente (decisão do Diego: só música). Identidade Mônaco (marinho, dourado, Cinzel), sem data. Scripts em `scripts/globo/` (base da Coopama).
+- **Lição:** conferir se a pasta TEM vídeo antes de prometer som ambiente; o Diego achava que havia vídeos e pediu o ambiente; sem vídeo, nem tentar buscar som de banco sem autorização.
+- **Capa:** logo da Globo (arquivo do cliente, `logo_globo_original.png`, 620x349) sem alteração num card de mesma cor do fundo da logo; "CORAÇÃO / ACELERADO", "● GRAVAÇÃO DA NOVELA · REDE GLOBO", "CENTRO DE GOIÂNIA · GO"; pílula "GLOBO · GOIÂNIA"; fundo: foto do trailer na praça desfocada.
+- **Corpo só com fotos:** tipo novo `pc` = foto 3:4 em tela cheia com zoom lento (`scale=w=1460*(1+0.07*t/d):h=-2` e `crop=1080:1920`), mais curtas que 3,6 s sem legenda. 9 fotos do trailer de 2 cabines (padrão geométrico dourado, estrela da marca), com pessoas só ao fundo.
+- **Transição:** faixa de luz de refletor diagonal, suave (2,4 e 2,2 s), a mesma do Metria 624 sem a cor do evento.
+- **Música:** "All That Matters" (Janset, ESTILOS DA CAROL, 164 s): intro calma até ~10,5 s e batida forte depois; `MUS_SS = 10,5 - TCUT`; pico final -1,5 dB.
+- **Pendências:** áudio não ouvido (não bloqueou a aprovação).
+
+
+- **Ajuste 26/10/2026 (v2, APROVADO):** o trabalho foi a INFRA da gravação (não a gravação): capa 'INFRA DA GRAVAÇÃO DA NOVELA · REDE GLOBO', legendas 'A MÔNACO NA INFRA' e 'INFRA DA GRAVAÇÃO DE CORAÇÃO ACELERADO'. Vídeo: `MONACO_GLOBO_V2.mp4`.
+## 22. MÔNACO · Encontro da ministra do Desenvolvimento Agrário com a Coopercampo, Pontal do Paranapanema (v2, APROVADO em 26/10/2026)
+Reunião da ministra Fernanda Machiaveli com a Coopercampo (Cooperativa Camponesa do Pontal), região longe, na divisa com o MS. Marca **Mônaco** (o Diego confirmou: o trailer azul-petróleo com padrão geométrico e estrela dourada). Versão **NEUTRA** (capa neutra, decisão do Diego): sem bandeiras do MST, sem rostos, sem plateia, sem frases políticas, sem nome da ministra. Os áudios do Diego trazem opiniões políticas; nada disso entra no vídeo. Scripts em `scripts/pontal/` (base do Globo).
+- **O produto quase não aparece:** só o trailer ao longe, sob a lona do palco (fotos `23.59.34` e `23.59.38 (2)`). O vídeo usa a foto `23.59.38 (2)` em dois recortes (`fundos/trailer_b.jpg` inteiro e `trailer_a.jpg` mais perto, 400x711 a partir de (280,270)). Se vierem mais fotos de perto do trailer, o vídeo melhora.
+- **Cuidado de medição:** a captura de tela com cabeçalho de 48 px deslocou minhas coordenadas; conferir sempre o recorte antes de renderizar (o primeiro zoom pegou só o gramado). Recortes além do fim da foto saem pretos.
+- **Capa:** card da Coopercampo (arquivo original, quadrado, cantos arredondados, `logo_coopercampo_original.png`), "PONTAL DO / PARANAPANEMA", "● ENCONTRO COM A COOPERCAMPO", "SÃO PAULO · SP" (o Pontal fica em SP; essa linha de estado foi minha), pílula "COOPERCAMPO · PONTAL"; fundo é o palco com cadeiras desfocado.
+- **Corpo:** campo aberto e tendas (vídeo 16 a 21 s; o palco com bandeiras aparece só até ~14 s), palco com a tela da Coopercampo (fotos 38 e 39 (1)), trailer ao longe (zoom), trailer mais perto. Sem bandeiras (fotos 8, 9, 10, 17 a 21 e o vídeo até ~14 s ficam fora) e sem plateia.
+- **Transição:** linha de horizonte dourada que sobe devagar (2,4 e 2,2 s).
+- **Música:** "Rewards of Risk" (Experia, ESTILOS INSTITUCIONAL): intro baixa (~0,10), média até ~42 s e entrada forte em 42 s; `MUS_SS = 42 - TCUT`. Sem som ambiente (vídeo só com vento, -38 dB).
+- **Pendências:** aprovação do Diego; áudio não ouvido; vídeo curto (28,5 s) por falta de material do produto.
+- **v2 (APROVADO):** capa destaca a ministra: '● REUNIÃO COM A MINISTRA DO / DESENVOLVIMENTO / AGRÁRIO / E AGRICULTURA FAMILIAR', sem nome de pessoa; corpo com bastidores da montagem e fotos da plenária lotada (termo 'plenária', não 'palestra'). Vídeo: `MONACO_PONTAL_V2.mp4`.

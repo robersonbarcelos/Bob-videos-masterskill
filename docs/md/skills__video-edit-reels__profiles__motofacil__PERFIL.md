@@ -68,3 +68,32 @@ Script de referência: scripts/modelo_moto_v4.py (bloco "3) encerramento"). Dura
 - Impacto de elemento gráfico forte (escudo/emblema): 'ES_Designed, Stinger, Stinger Impact, Metal Hit' (pico em 1,29 s), -2 dB.
 - Ritmo aprovado: takes de 6 batidas (~2,8 s), vídeo ~31 s, um elemento por take (o de 4 batidas ficou frenético).
 - Arquivos dos stingers: C:\ARQUIVOS\JOBS E EMPREGOS\MOTO FACIL\EDITORIAL\videos fazer.
+
+# ===== ATUALIZAÇÃO 26/10/2026: vídeos aprovados e regras (refeito após a pasta ser revertida) =====
+## Regras fixas novas
+- Selo REVISADA entra SEMPRE. Ordem: ANO > KM (contador) > FLEX > REVISADA. ANO e KM só quando o dado existir (nunca inventar).
+- Painel feio: sem takes de painel (nem no gancho); trocar por tanque, banco, rodas, escapamento, placa, lanterna. Painel só para mostrar o hodômetro quando o KM está legível e o painel é apresentável.
+- Título longo em 3 linhas: HONDA 100 preto / modelo 135 vermelho / "ESDI 150 FLEX" 120-125 vermelho. Escrever o modelo exatamente como o usuário digitou (ESDI x ESI).
+- Takes de 4 batidas quando a trilha é lenta (82-99 BPM), 6 batidas quando ~130 BPM. Gancho = 6 batidas.
+- Trilha: trocar de faixa a cada vídeo (não repetir a anterior). Usar a que o usuário indicar; a queda da música deve cair no fim do gancho (T0 = batida mais próxima de queda - 6 batidas).
+
+## Padrão de arquivos
+Rascunhos v1, v2: <pasta do job>\SAIDA. Aprovado: cópia em BOB-videos\motofacil\. Scripts em profiles\motofacil\scripts\ e quadros em assets\exemplos\. Sempre dar o caminho completo ao entregar.
+
+## Ganchos (variar a cada vídeo; usuário pediu mudança de efeito)
+| Gancho | Estado |
+|---|---|
+| 3 faixas horizontais + glitch RGB + flash branco (v4) | Aprovado: CG Fan 150 (20/10), Titan 2010, Titan 2014 |
+| Chicote encadeado: plano aberto > borrão > close do logo Honda no tanque > borrão > farol (scripts/titan_2012.py) | Aprovado: Titan 2012 (26/10) |
+| Persianas verticais (4 colunas alternando) | REJEITADO pelo usuário em 26/10. Script em scripts/titan_2012_persianas_REJEITADO.py. Não usar. |
+| Rajada de 8 cortes (v3) | Substituído pelo das 3 faixas |
+| A testar: desfoque > foco; push-in liso; rajada curta de 4-5 cortes na batida | Opções propostas |
+
+## Vídeos aprovados (script > saída em BOB-videos\motofacil\)
+- CG Fan ESDI 150 Flex (20/10): scripts/cg_fan.py, trilha He Got Away (130 BPM), selos KM 19.343, FLEX, REVISADA > MOTOFACIL_CGFAN_v1.mp4 (31,4 s).
+- Titan CG Fan ESDI 150 Flex ANO 2010 (21/10): scripts/titan_mix.py, trilha Divergent (92 BPM), selos ANO 2010, FLEX, REVISADA > MOTOFACIL_TITAN_CGFAN_v2.mp4 (31,2 s; cópia também como _2010_v2).
+- Titan CG Fan ESDI Flex 2014, 60 mil km (21/10): scripts/titan_60k.py, trilha Rush Hour (82,6 BPM), 4 selos, painel feio evitado > MOTOFACIL_TITAN_CGFAN_60K_v2.mp4 (34,9 s).
+- Titan CG Fan ESI 150 2012, Flex, 56.700 km (26/10): scripts/titan_2012.py, trilha Success Story (99 BPM, pasta MUSICAS PARA USAR\ESTILOS INSTITUCIONAL), 4 selos, gancho chicote > MOTOFACIL_TITAN_CGFAN_2012_v2.mp4 (29,1 s).
+- Como rodar: python <script> <trilha.mp3> <nome>. Caminhos do vídeo bruto e da saída ficam no topo de cada script (SRC, OUTD). Fonte costuma ser vídeo de celular ~478x850 (fica um pouco suave).
+- Quadros: assets/exemplos/quadro_titan*_selos.jpg e quadro_titan2012_gancho_chicote.jpg.
+- Obs.: reels.py qa exige projeto.yaml (não usado neste fluxo); QA feito com ffmpeg (loudness/pico) e contact sheet de quadros.
