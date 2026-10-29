@@ -1,6 +1,6 @@
 # Perfil de vídeo · CTG SENTINELA DA QUERÊNCIA (Santa Maria/RS)
-Aprovado em 12/10/2026 no Reel "Dia da Criança" (BOB-videos/ctg-sentinela/CTG_CRIANCA_modelo1_A3.mp4, 30 s, montagem de fotos e vídeos de evento).
-Projeto de referência: C:\ARQUIVOS\JOBS E EMPREGOS\CTG SENTINELA\12-10 - dia da criança\PROJETO (montar.py + versaoA2.py).
+Aprovado em 12/10/2026 no Reel "Dia da Criança" (30 s, montagem de fotos e vídeos de evento; projeto pontual, arquivos apagados em 28/10).
+Obs.: os scripts trilha.py e zoom_liso.py citados abaixo foram apagados junto com o projeto; as regras continuam valendo.
 Marca: Master-social-design-system/clients/ctg-sentinela (visual-system.md manda). Regra-mãe: "primeiro parecer Sentinela, depois lembrar o RS".
 
 ## 1. Cores (hex oficiais, nada fora disso)
@@ -23,6 +23,44 @@ Marca: Master-social-design-system/clients/ctg-sentinela (visual-system.md manda
 - Música: depende do evento (Dia da Criança = trilha gerada em código, scripts/trilha.py, ukulele/palmas/glockenspiel 120 BPM). Nada do pacote "músicas sem direitos".
 - Mix: loudnorm -15/-16 LUFS, limiter 0.66 level=false.
 
-## 4. Pendências conhecidas
+## 4. Linha "Impacto / agradecimento" (Festxiru, aprovado 21/10/2026)
+Vídeo aprovado: **FESTXIRU_agradecimento_v3_g1_emocao.mp4** (54,6 s, 1080x1920, 30 q/s). Projeto: clientes/ctg-sentinela/projetos/2026-10-21_festxiru-agradecimento (final em entregas/, scripts em fonte/). Cópia do gerador de assets em marca/festxiru_assets_v2.py; exemplos em marca/exemplos/.
+- **Gancho**: vídeo em tela cheia, sem moldura, texto em Montserrat/Anton sobre degradê escura vinda de baixo (y≈1150 em diante), última palavra em tarja azul. Ex.: "TEM EMOÇÃO QUE / SÓ QUEM VIVE / O SENTINELA / ENTENDE." Áudio do gancho a 0,85 de velocidade.
+- **Moldura do corpo**: faixa off-white em cima (0-285 px) com nome do evento + data em Montserrat 25 grafite; faixa off-white embaixo (1635-1920) com faixa tricolor fina na divisa (azul/verde/branco em terços, 20 px) e logo do CTG no canto inferior direito (200 px).
+- **Fontes**: **Anton** para impacto (tarjas e cartão final) + Montserrat Bold para apoio (marca/).
+- **Legendas**: tarjas azul #0D47A1 ou verde #1B8F4A em Anton 74, inclinação -1,6°, alinhadas à esquerda, alternando com texto grafite sem tarja ("ORGULHO" verde / "QUE SE VÊ.").
+- **Logo sem fundo**: a logo .jpg tem fundo claro; remover por distância de cor (logo_rgba em festxiru_assets_v2.py). Sobre fundo escuro a logo tem letra preta: usar fundo claro ou card.
+- **Cartão final**: off-white #F7F7F4 liso, logo 470 px no topo, "OBRIGADO" tarja azul Anton 230, texto grafite Anton 92, "SENTINELA" tarja verde, faixa tricolor na base.
+- **Montagem**: fusão de 0,4 s entre cenas, cenas de 2,6 a 4,8 s, rostos reenquadrados no recorte 9:16.
+- Papel envelhecido #F2ECD8 é dos carrosséis (Memórias / Tradição Explicada), não foi usado em vídeo.
+
+## 4b. Linha TBT "Recortes da nossa história" (aprovado 29/10/2026 no TBT ENART 2008 v4)
+Vídeo aprovado: **TBT_ENART_2008_9x16_v4.mp4** (52,4 s, 1080x1920, 30 q/s). Projeto: clientes/ctg-sentinela/projetos/2026-10-29_tbt-enart-2008 (código reaproveitável em fonte/quadros.py e fonte/montar.py; para um TBT novo, copiar a pasta fonte/ e trocar VIDEO, TRECHOS, GANCHO e o subtítulo).
+Quando usar: vídeo antigo do CTG (apresentação de invernada, ENART, rodeio, festa) ou montagem de fotos/vídeos de época. Postar como #TBT.
+
+**Visual**
+- **Fundo**: template "Template TBT em pergaminho gaúcho.png" (pasta do cliente), em 1080x1920.
+- **Título fixo** (canto superior esquerdo, ao lado da logo do template), centrado em x=400, topo y=150, Anton verde #1B8F4A com sombra verde-escura (14,82,42) deslocada 4/6 px: "RECORTES DA" 92 px / "NOSSA" 172 px / "HISTÓRIA" 172 px, entrelinha apertada (+16 px; +40 depois de NOSSA por causa do acento do Ó).
+- **Subtítulo** = referência do evento, Montserrat Bold 30 grafite #333, centralizado sob o título. Ex.: "CTG Sentinela da Querência · ENART 2008".
+- **Moldura de álbum (variação A · cantoneiras)**: cartão off-white #F7F7F4, janela de 900x660 px, borda de 26 px, 4 cantoneiras pretas triangulares de 70 px, inclinação -1,5°, sombra suave (10/18 px, desfoque 36), posição topo-esquerdo x=64, y=734.
+- **Vídeo antigo**: recortar só a área útil do quadro (tirar tarjas/textos queimados do original), limpeza leve (hqdn3d), escala lanczos, nitidez cas 0,5, saturação 0,92, contraste 1,04 e leve calor (rr 1,04 / bb 0,94). Nada de esticar para tela cheia: o vídeo vive dentro da moldura.
+
+**Estrutura e tempos**
+1. **Capa / gancho (0 a 3 s)**: moldura vazia com papel envelhecido (236,229,211) e o gancho em 3 linhas Anton centralizadas: linha 1 grafite 52, linha 2 azul #0D47A1 78, linha 3 verde 110 (ex.: "SENTINELA DA QUERÊNCIA / 8° COLOCADO NO / ENART DE 2008"). O cartão respira (escala 1 a 1,015). Quadro 0 = capa completa (miniatura).
+2. **A foto pousa (2,4 a 3,0 s)**: o cartão sobe (y -40, escala 1,06, rotação -3,2°) e pousa de volta já com o vídeo (power3.out); o gancho some em 0,25 s.
+3. **Corpo**: abertura do locutor SEMPRE inteira (nunca cortar a apresentação do CTG; no ENART, de "Senhoras" até "futuro"), depois 3 a 4 trechos de 6 s dos melhores momentos. Deriva lenta do cartão durante o vídeo. Duração total alvo 45 a 60 s.
+4. **Trocas**: desfoque cruzado de 0,8 s (sine.inOut): o trecho que sai vai a blur 14 px + brilho 0,85 enquanto o próximo entra de opacidade 0 e blur 14 para 0. Áudio cruza no mesmo tempo (acrossfade qsin). Nunca corte seco.
+5. **Final**: o último trecho escurece dentro da moldura (brilho 0,12 em 1,5 s), o papel da capa volta com "#TBTNOCTG" (Anton 150 verde com sombra) e "COMPARTILHE COM SEUS AMIGOS" (Montserrat 44 grafite). Respiro final 1,3 s.
+
+**Áudio**
+- O áudio original do vídeo antigo tem prioridade. Música de fundo só em TBT de montagem de fotos/vídeos.
+- **Vinheta de silêncio (aprovada 29/10)**: capa e final nunca ficam mudos. Usar uma das 2 vinhetas de marca/vinhetas-tbt/ (tbt_violao_nostalgico, tbt_milonga_patio), alternando entre os TBTs (o próximo é a milonga). Entrada baixa (I=-20) que some antes da fala, com um respiro curto; no final o original some primeiro e o violão entra com o MESMO trecho da capa (nunca o fim da faixa). Nunca tocar música por cima da música da dança. Receita completa no LEIA-ME.md da pasta.
+- **Novas variações de vinheta**: mesma linha (violão acústico nostálgico dedilhado ou milonga suave com violão, calmo, sem bateria), só banco com licença comercial clara. Nunca música gaúcha comercial.
+
+**Gates específicos**: conferir com Whisper que a fala do locutor está inteira; look.py G2/G3 (respiro final 0,6 a 1,4 s); continuidade.py acusa "troca" nos cruzamentos e o quadro final é longo por natureza do formato (aceito).
+
+**Legenda do post**: abre com "Hoje é dia de #TBTnoCTG" + "Separamos..." (o que é o vídeo); "tu", tom de memória e orgulho, cita o evento e o ano, termina em convite para marcar quem estava lá. Sem travessão.
+
+## 5. Pendências conhecidas
 - Pedir os vídeos originais do celular (WhatsApp derruba a resolução).
 - Modelo 3 "Polaroids do Sentinela" foi testado (montar.py) e ficou como alternativa para álbum de evento.

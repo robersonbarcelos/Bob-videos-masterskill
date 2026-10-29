@@ -35,3 +35,6 @@ Ritmo editorial calmo (Kinfolk): cortes limpos, respiração natural, B-roll com
 3. Propor B-roll por minutagem com formato (frente/sobre o vídeo/topo); testar só o trecho em 2–3 variações.
 4. `reels.py render` (base sem as legendas que vão por cima) → `compor.py` (overlays + legendas por cima) → `sons.py` (cliques) → `reels.py qa`.
 5. Entrega em BOB-videos/carol/. Capa do Reel e legenda do post a cliente faz.
+
+## ESTRUTURA CANÔNICA (29/10/2026) · fonte oficial = BOB-videos/clientes/carol-staggemeier/PERFIL.md
+`marca/` (assets, fonts) · `kit/` (scripts, projeto_referencia.yaml) · `projetos/2026-10-10_drop04/entregas/CAROL_DROP04_FINAL.mp4`. `profiles/carol-staggemeier/` guarda só o PERFIL.md (sincronizar_perfis.py carol-staggemeier).

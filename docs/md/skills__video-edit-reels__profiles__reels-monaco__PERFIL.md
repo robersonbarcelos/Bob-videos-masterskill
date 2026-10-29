@@ -31,3 +31,8 @@ Licenciada ou gerada. Não usar faixa comercial (replica nas 3 redes). Não usar
 
 ## Peças feitas
 Chapada A "Um dia no set" (27,9 s) e B "Reveal banheiro de luxo" (22,7 s); Unimed modelos A, B, B v2 (35,4 s) e C. Arquivos em `PRODUZIDOS/`.
+
+## Reels novos da Mônaco (em definição, 29/10/2026)
+Dois Reels de perfil: Adzep Experience (track day) e Coopama (Careaçu MG). Padrão proposto: capa = card 4:5 recuado sobre a mesma cena desfocada com véu marinho `#100C43`, moldura dourada fina na faixa y 335 a 1585, eyebrow dourado, headline Cinzel (linha 1 branca, linha 2 dourada), símbolo da Mônaco, sem site nem telefone; primeiros ~3,8 s do vídeo são essa capa animada; legendas Cinzel caixa alta; CTA = cartão final do portfólio Mônaco; sem narração; música licenciada. Material: nenhum dos dois eventos tem interior do trailer.
+- **Adzep, gancho APROVADO (Diego, 29/10/2026):** "O PIT STOP DE LUXO / DO TRACK DAY" (linha 1 branca, linha 2 dourada), eyebrow "● EVENTO DE CORRIDA DE ALTO PADRÃO". Primeiro segundo: bandeira quadriculada e o trailer com o inflável da Adzep em plano aberto. Paga na legenda "Alto padrão também na *parada*", com coquetel e DJ depois. A ideia de "no meio da pista" foi REJEITADA pelo Diego (o trailer não fica na pista). Pendente: confirmar se o trailer atendia o público ou só convidados ("público" x "convidados").
+- **Pendentes:** gancho do Coopama; montagem e música de cada Reel (propostas: Adzep A Lasers And Stuff, B New York City Punks; Coopama A Riding High on the Wind, B Buck Step-in; músicas não ouvidas nem medidas); posição do símbolo da Mônaco (rodapé do card ou topo); frase do cartão final; seguir sem interior.

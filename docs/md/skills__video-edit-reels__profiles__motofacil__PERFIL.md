@@ -97,3 +97,28 @@ Rascunhos v1, v2: <pasta do job>\SAIDA. Aprovado: cópia em BOB-videos\motofacil
 - Como rodar: python <script> <trilha.mp3> <nome>. Caminhos do vídeo bruto e da saída ficam no topo de cada script (SRC, OUTD). Fonte costuma ser vídeo de celular ~478x850 (fica um pouco suave).
 - Quadros: assets/exemplos/quadro_titan*_selos.jpg e quadro_titan2012_gancho_chicote.jpg.
 - Obs.: reels.py qa exige projeto.yaml (não usado neste fluxo); QA feito com ffmpeg (loudness/pico) e contact sheet de quadros.
+
+## ATUALIZAÇÃO 28/10/2026: KIT VISUAL HYPERFRAMES + CAPA C3 (Titan Fan 2012 · 51 mil km, aprovado v3)
+- Kit visual novo (materiais dos cards do feed: ouro, laca vermelha, preto piano, chanfro): `BOB-videos/clientes/motofacil/kit/` e `biblioteca-motion/marcas/motofacil.css`. Peças em `biblioteca-motion/pecas/motofacil-*`.
+- Botões/selos = variação C (chip branco inclinado + ícone colorido + pílula vidro preto com filete ouro). A (clássico) e B (joias) foram descartadas. Ícones em SVG (`scripts/icons.py`).
+- CAPA PADRÃO C3 no frame 0 (0 a 0,7 s, dissolve): NOVIDADE NA MOTO FÁCIL, logo, janela chanfrada com a moto inteira, HONDA/modelo/versão, selos ano/km/original/revisada, ENTRADA + RESTANTE EM ATÉ 36X. Usar em todas as motos.
+- Gancho B: tanque desfocado que abre; entradas do gancho começam em ~0,85 s depois da capa. Takes 3 s com chicote; painel evitado.
+- Música: damhall-biker-trail (120 BPM), queda em 16,5 s cai no fim do gancho. Trocar faixa a cada vídeo.
+- Scripts: `kit/overlay_build.py <batida>` gera o overlay (hf.py check/render --format webm), `kit/titan_kit.py <musica> <nome> <overlay.webm>` monta o vídeo. Trocar modelo/ano/km/TAKES/frames.
+- BUG evitado: tween com fromTo de opacity:1 num elemento oculto precisa `immediateRender:false` (o anel verde do clique ficou o vídeo todo na v2).
+- Vídeo aprovado: `clientes/motofacil/projetos/2026-10-28_titan-fan-2012-51k/entregas/`; quadros em `assets/exemplos/`.
+
+## REGRA DE FECHAMENTO (28/10/2026)
+Depois de aprovado: apagar as versões anteriores (v1, v2...) da SAIDA do job e ficar só a última; conferir o que melhorou nesta rodada e gravar no PERFIL; entregar ao usuário o caminho exato das pastas onde ficou salvo.
+
+## ESTRUTURA CANÔNICA (28/10/2026) · fonte oficial deste perfil = BOB-videos/clientes/motofacil/PERFIL.md
+Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
+- `PERFIL.md` (este) · `marca/` (logo, whatsapp, ícones, quadros-exemplo, capa C3) · `sons/` (ignição) · `kit/` (motor vivo: overlay_build.py, titan_kit.py, build.py, icons.py, kit.css, beats.py, fonts) · `scripts/` (scripts dos vídeos antigos) · `referencias/` (referências, cards, músicas) · `projetos/AAAA-MM-DD_peca/` (`entregas/` só o final aprovado, `assets/`, `BRIEFING.md`, `ENTREGA.md`, `_intermediarios/` só durante a produção).
+- `skills/video-edit-reels/profiles/motofacil/` guarda SÓ uma cópia do PERFIL.md (gerada por `skills/bob-videos/sincronizar_perfis.py motofacil`). Não salvar scripts/assets lá: a pasta profiles é recriada pelo sincronizar.py e o conteúdo some.
+- Vídeo bruto do cliente fica em `C:\ARQUIVOS\JOBS E EMPREGOS\MOTO FACIL\EDITORIAL\<data>\` (entrada do cliente, não é nosso). Nada que produzimos fica lá (sem SAIDA, sem _producao).
+
+## REGRA DE FECHAMENTO (substitui a anterior)
+1. Aprovou: apagar TODAS as versões anteriores e renders de teste (SAIDA, _intermediarios, pasta temporária da sessão, frames, overlay/, seg/).
+2. Final em `projetos/<data>_<peca>/entregas/` (única cópia). Sem cópia em outra pasta.
+3. Melhorias da rodada entram no PERFIL e em `kit/` (um lugar só).
+4. Rodar `sincronizar_perfis.py motofacil` e entregar ao usuário o caminho exato.

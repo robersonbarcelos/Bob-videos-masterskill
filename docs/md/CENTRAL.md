@@ -62,3 +62,7 @@ Ficam em `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e valem para edi
 - Instalação de programa novo só com permissão.
 
 | `engenharia-reversa-video/` | **Skill**: engenharia reversa de vídeo de referência (estrutura, câmera medida, voz clonada, remontagem, checagem visual, registro em Estilos aprovados). `SKILL.md`, `README.md`, `PRD.md`, `FLUXO.md`, `ARMADILHAS.md`, `scripts/` |
+
+
+## Regra de fechamento (28/10/2026)
+Uma pasta por cliente em `clientes/<cliente>/`. Ao aprovar: apagar versões, SAIDA, renders de teste e pastas temporárias; manter só o final em `projetos/<data>_<peca>/entregas/`; gravar melhorias no PERFIL e no `kit/`; rodar `sincronizar_perfis.py`; entregar o caminho exato. Proposta geral: PROPOSTA-REORGANIZACAO.md.
