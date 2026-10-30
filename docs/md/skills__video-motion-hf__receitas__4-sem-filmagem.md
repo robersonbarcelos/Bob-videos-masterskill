@@ -10,7 +10,7 @@
 6. QA de áudio da video-edit-reels no MP4 final (voz -16 LUFS, pico ≤ -2 dBFS).
 
 ## 1º teste real: carrossel → vídeo (Intus Vibe-Trading, 10/10/2026)
-Projeto: `projetos-motion/intus-vibe-trading-carrossel/` (index.html reutilizável: trocar o array `S` com a copy aprovada de outro carrossel).
+Projeto: `clientes/intus-hub/projetos/2026-10-10_vibe-trading-carrossel/` (index.html reutilizável: trocar o array `S` com a copy aprovada de outro carrossel).
 - **Copy:** usar a copy aprovada SEM alterar (alterar = nova rodada de copy-qa). Marcar destaque com `{g:...}` dourado e `{b:...}` azul; `big` = linha de impacto; `gap` = respiro.
 - **Ritmo de leitura:** 0,32 s + 0,22 s por palavra por linha, 1,0 s no fim do slide. Carrossel de 9 slides com copy integral = ~82 s. Para Reel de até 45 s, pedir uma versão enxuta da copy (e rodar copy-qa nela).
 - **ARMADILHA:** o motor lê `data-duration` do HTML ANTES do script rodar. Duração calculada em JS não vale: escrever a duração final no HTML (senão o vídeo corta no número provisório).
@@ -20,7 +20,7 @@ Projeto: `projetos-motion/intus-vibe-trading-carrossel/` (index.html reutilizáv
 - Tempos: snapshot ~10 s; render 81,7 s em 55 s.
 
 ## FORMATO "MOTION CARROSSEL ACHEI" (Intus Hub · nome oficial) · estilo Explainer HUD narrado (10/10/2026, estudo de referências em `referencias-motion/estudo-01/ANALISE.md`)
-Projeto modelo: `projetos-motion/intus-vibe-trading-hud/` · reutilizar `fonte/montar.py` + `fonte/modelo.html`.
+Projeto modelo: `clientes/intus-hub/projetos/2026-10-10_vibe-trading-hud/` · reutilizar `fonte/montar.py` + `fonte/modelo.html`.
 1. **Roteiro em 5 blocos** (gancho · "não é só isso" · prova · virada · limites/CTA) a partir de copy aprovada, só com fatos verificados → copy-qa-sms → aprovação.
 2. **Voz:** ElevenLabs, voz do Diego `p1jF93HG00JVm1SKPTw6`, speed 1.2 (padrão aprovado), endpoint `with-timestamps` → `audio/voz_palavras.json` (tempo de cada palavra). Texto inteiro numa chamada só (fala contínua). Resultado: 3,2 pal/s.
 3. **Cenas ancoradas na fala:** em `montar.py`, cada cena começa na palavra-âncora (`t('frase', n)`; cuidado com palavras repetidas: usar a ocorrência certa). Gera `index.html` com duração FIXA no HTML (armadilha conhecida) e `audio/eventos.json`.

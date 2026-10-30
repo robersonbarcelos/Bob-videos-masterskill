@@ -13,7 +13,7 @@ Atualizado em 15/10/2026.
 | Vídeo GERADO por IA (Seedance/Higgsfield, Gemini Omni, Google Flow) | **video-engine-gate** → skills de `SKILLS/SKILLS-DE-VIDEOS` | fora desta central |
 | Legenda atrás da pessoa, cards animados, overlays, motion | **video-motion-hf** | `skills/video-motion-hf/` |
 | Vídeo sem filmagem (explainer, motion de anúncio, notícia animada) | **video-motion-hf** receita 4 | idem |
-| Carrossel "Achei..." da Intus virando Reel narrado pelo Diego | **MOTION CARROSSEL ACHEI** (video-motion-hf receita 4) | modelo em `projetos-motion/intus-vibe-trading-hud/` |
+| Carrossel "Achei..." da Intus virando Reel narrado pelo Diego | **MOTION CARROSSEL ACHEI** (video-motion-hf receita 4) | modelo em `clientes/intus-hub/projetos/2026-10-10_vibe-trading-hud/` |
 | Vitrine no ritmo da música | **video-motion-hf** receita 6 | idem |
 | Deixar qualquer motion contínuo (cena vira a próxima, câmera operador) · **Arsenal ONE TAKE**, comercial ok | **video-motion-hf** + `biblioteca-motion/arsenal-one-take/` + gate `continuidade.py` | `biblioteca-motion/arsenal-one-take/` |
 | Filme de produto em plano-sequência (cada cena nasce da anterior) · **ONE TAKE** (só estudo, não publicar) | **video-motion-hf** receita 7 + `estudos/onetake/` | `estudos/onetake/` |

@@ -54,7 +54,7 @@ Quando usar: vídeo antigo do CTG (apresentação de invernada, ENART, rodeio, f
 
 **Áudio**
 - O áudio original do vídeo antigo tem prioridade. Música de fundo só em TBT de montagem de fotos/vídeos.
-- **Vinheta de silêncio (aprovada 29/10)**: capa e final nunca ficam mudos. Usar uma das 2 vinhetas de marca/vinhetas-tbt/ (tbt_violao_nostalgico, tbt_milonga_patio), alternando entre os TBTs (o próximo é a milonga). Entrada baixa (I=-20) que some antes da fala, com um respiro curto; no final o original some primeiro e o violão entra com o MESMO trecho da capa (nunca o fim da faixa). Nunca tocar música por cima da música da dança. Receita completa no LEIA-ME.md da pasta.
+- **Vinheta de silêncio (aprovada 29/10)**: capa e final nunca ficam mudos. Usar uma das 2 vinhetas de marca/vinhetas-tbt/ (tbt_violao_nostalgico, tbt_milonga_patio), alternando entre os TBTs (ordem: ENART 2008 violão, Chula 2001 milonga, FEGART 1988 violão, Luiz André 2024 milonga, Pau de Fita 2001 violão; o próximo é a milonga). Entrada baixa (I=-20) que some antes da fala, com um respiro curto; no final o original some primeiro e o violão entra com o MESMO trecho da capa (nunca o fim da faixa). Nunca tocar música por cima da música da dança. Receita completa no LEIA-ME.md da pasta.
 - **Novas variações de vinheta**: mesma linha (violão acústico nostálgico dedilhado ou milonga suave com violão, calmo, sem bateria), só banco com licença comercial clara. Nunca música gaúcha comercial.
 
 **Gates específicos**: conferir com Whisper que a fala do locutor está inteira; look.py G2/G3 (respiro final 0,6 a 1,4 s); continuidade.py acusa "troca" nos cruzamentos e o quadro final é longo por natureza do formato (aceito).

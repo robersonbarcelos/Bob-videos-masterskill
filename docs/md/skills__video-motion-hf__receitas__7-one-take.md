@@ -35,10 +35,10 @@ python skills/video-motion-hf/scripts/onetake.py sonda <nome>             # cont
 python skills/video-motion-hf/scripts/onetake.py render <nome> [--final]  # 1080p30 / 4K60, saída _ESTUDO
 python skills/video-motion-hf/scripts/onetake.py verificar <nome>         # oráculo anti-PPT
 ```
-Formato 9:16: usar `html,body{width:1080px;height:1920px}` no comp.html; o atalho detecta e renderiza em pé. Folha de quadros: `stills.py ... --width 1080 --height 1920`. Exemplo completo aprovado no oráculo: `projetos-motion/vibe-trading-onetake/` (continuidade 1,00).
+Formato 9:16: usar `html,body{width:1080px;height:1920px}` no comp.html; o atalho detecta e renderiza em pé. Folha de quadros: `stills.py ... --width 1080 --height 1920`. Exemplo completo aprovado no oráculo: `clientes/intus-hub/projetos/2026-10-10_vibe-trading-onetake/` (continuidade 1,00).
 
 ## Versão publicável com as nossas ferramentas (a construir quando precisar)
-- Base: modelo do MOTION CARROSSEL ACHEI (`projetos-motion/intus-vibe-trading-hud/fonte/`), voz ElevenLabs, âncoras por palavra, curvas medidas.
+- Base: modelo do MOTION CARROSSEL ACHEI (`clientes/intus-hub/projetos/2026-10-10_vibe-trading-hud/fonte/`), voz ElevenLabs, âncoras por palavra, curvas medidas.
 - Trocar o par "sai cena / entra cena" por **transformações** (GSAP Flip/morph de retângulo, `clip-path` abrindo a partir de um elemento, zoom através de um card), ancoradas na palavra.
 - Câmera: um contêiner `#camera` com `x/y/scale/rotation` animados por cena (perseguir, chicotear com curva `whip`, parar com `softLand` e segurar).
 - Desfoque de movimento: renderizar a 60 q/s e mesclar quadros (FFmpeg `tmix`) só nos trechos rápidos, ou CSS `filter: blur` direcional proporcional à velocidade.
