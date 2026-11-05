@@ -8,7 +8,7 @@ Atualizado em 15/10/2026.
 |---|---|---|
 | Editar vídeo gravado (Reels/Shorts): takes, silêncio, closes, legenda, B-roll, música, CTA | **video-edit-reels** | `skills/video-edit-reels/` |
 | B-roll real que não temos (gate GB: origem por ideia; busca YouTube, NASA, Wikimedia, Pixabay, Freepik) | **get-brolls** + `skills/bob-videos/broll_plano.py` + `freepik_busca.py` | `get-brolls/` |
-| Link ou vídeo de terceiro no template thread preto do Diego (Intus) | **pipeline Bob** (roda na VPS do Bob/Hermes, caminhos `/home/bob`; NÃO executa neste PC: aqui é só a especificação) | `01-bob-video-to-thread-template-publishing-pipeline-SKILL.md` + `02`, `03`, `04` |
+| Link ou vídeo de terceiro no template thread preto do Diego (Intus) | **pipeline Bob** (roda na VPS do Bob/Hermes, caminhos `/home/bob`; NÃO executa neste PC: aqui é só a especificação) | `docs-pipeline-bob/01-bob-video-to-thread-template-publishing-pipeline-SKILL.md` + `02`, `03`, `04` |
 | Cortar um vídeo LONGO (live, podcast, aula) em vários Shorts | **shorts** (skill global, Remotion) · depois acabamento com video-edit-reels/video-motion-hf | `~/.claude/skills/shorts` |
 | Vídeo GERADO por IA (Seedance/Higgsfield, Gemini Omni, Google Flow) | **video-engine-gate** → skills de `SKILLS/SKILLS-DE-VIDEOS` | fora desta central |
 | Legenda atrás da pessoa, cards animados, overlays, motion | **video-motion-hf** | `skills/video-motion-hf/` |
@@ -32,7 +32,19 @@ bob-videos G0-G6 (pra quem · tipo · formato · estilo na biblioteca · gancho 
 Regra: **edição corta e monta; motion só acabamento.** Nunca o contrário.
 
 ## 3. Pastas
-**Estrutura nova (em migração, piloto Servitec 23/10/2026):** `clientes/<cliente>/` com `PERFIL.md` (fonte oficial), `marca/`, `vozes/`, `referencias/` e `projetos/AAAA-MM-DD_<peca>/` (`fonte/ assets/ audio/ entregas/ _intermediarios/` + `BRIEFING.md COPY.md ENTREGA.md`). Fechar projeto: `skills/bob-videos/fechar_projeto.py`. Perfis: `skills/bob-videos/sincronizar_perfis.py`. Nomes: minúsculo, hífen, sem acento; projeto `AAAA-MM-DD_peca`; final `CLIENTE_PECA_versao.mp4`.
+### Mapa da central (atualizado em 29/10/2026)
+A raiz tem três tipos de pasta. Para saber onde algo vive, ache o tipo primeiro.
+
+| Tipo | Pastas | Regra |
+|---|---|---|
+| **CLIENTE** (tudo de um cliente, uma pasta só) | `clientes/<cliente>/` | `PERFIL.md`, `marca/`, `kit/`, `referencias/`, `sons/`, `fonte/` (material bruto que o cliente mandou), `vozes/`, `projetos/AAAA-MM-DD_<peca>/{entregas, assets, fonte, BRIEFING.md, ENTREGA.md}`. Clientes: motofacil, bnb-connect, carol-staggemeier, intus-hub, ctg-sentinela, servitec, abs-motos, rancho-taura, monaco, martin |
+| **MOTOR** (código que gera vídeo; não editar à mão sem motivo) | `motor-hyperframes/`, `BOB-ANIMACOES/`, `broll-colagem/`, `get-brolls/`, `engenharia-reversa-video/`, `ferramentas/`, `estudos/onetake/`, `publicar/` (site online) | Skills e scripts apontam para estes nomes. Não renomear |
+| **BIBLIOTECA** (material reutilizável, sem cliente) | `biblioteca-motion/`, `catalogo/`, `referencias-motion/`, `sons/` (curado), `SONS E FEITOS/` (acervo bruto), `MUSICAS PARA USAR/` | Aprovado entra aqui via `indexar.py`; o catálogo é gerado por `catalogo/gerar.py` (publica no GitHub privado ao terminar) |
+| **SKILLS** | `skills/bob-videos` (entrada), `skills/video-edit-reels`, `skills/video-motion-hf` | Perfis dos clientes: fonte em `clientes/<cliente>/PERFIL.md`, copiar com `skills/bob-videos/sincronizar_perfis.py <cliente>` |
+| **Apoio** | `projetos-motion/` (área de trabalho temporária da skill de motion; só ficam `exemplo-card-vpe` e `dossie-teste`), `auditoria/`, `docs-pipeline-bob/` (especificação do pipeline do Bob, não executa aqui), `_quarentena/` (a apagar depois de conferir) | |
+
+**Regra de fechamento:** depois da aprovação, apagar versões e intermediários, guardar só o final em `clientes/<cliente>/projetos/.../entregas/` e gravar as melhorias no `PERFIL.md`. Material bruto de cliente fica em `C:\ARQUIVOS\JOBS E EMPREGOS\<cliente>` ou em `clientes/<cliente>/fonte/`. Nunca criar pasta de cliente fora de `clientes/`.
+
 | Pasta | O que guarda |
 |---|---|
 | `skills/video-edit-reels/` | Cópia da skill de edição (fonte oficial em `~/.claude/skills/video-edit-reels`, sincronizar com `scripts/sincronizar.py`) |
@@ -40,11 +52,10 @@ Regra: **edição corta e monta; motion só acabamento.** Nunca o contrário.
 | `motor-hyperframes/` | Motor HyperFrames instalado (Node, versão fixada). Não editar à mão |
 | `BOB-ANIMACOES/` | Subdivisão de animação ilustrada em código: motor `skill-animate/`, peças em `pieces/`, estilos nossos em `styles/`, `SKILL.md` próprio |
 | `ferramentas/` | `separacao-objetos/` (SAM 2: recorta qualquer objeto na GPU, para texto atrás de produto/trailer) e `comparador/` (antes e depois com cortina, para aprovação). Ver `ferramentas/LEIA-ME.md` |
-| `projetos-motion/` | Um projeto de motion por pasta: `<cliente>-<peca>/` |
+| `projetos-motion/` | Área de trabalho temporária da skill video-motion-hf. Projetos de cliente fechados vão para `clientes/<cliente>/projetos/`. Fica só `exemplo-card-vpe` (modelo de card, usado pelo kit do Moto Fácil) e `dossie-teste` (base dos scripts do estilo 03-dossie-mural) |
 | `biblioteca-motion/` | **Biblioteca visual (prioridade):** `pecas/` aprovadas, `estilos/` (406 cards), `marcas/` (cores por cliente), `legendas/`, `transicoes/`. Regras em `GUIA.md`, índice em `CATALOGO.md` |
 | `get-brolls/` | Coleta de B-roll |
 | `sons/` | Biblioteca de sons CURADA (usados x não usados, níveis) · `SONS E FEITOS/` = acervo bruto (zips de efeitos e músicas sem direitos): tirar daqui, testar, e só o aprovado vai para `sons/` |
-| `vem-pra-europa/`, `video01bnb/`, `reels01/`, `carol/` | Entregas e testes por cliente |
 | `estudos/` | Material SÓ de estudo (licença não comercial): `onetake/` (modalidade ONE TAKE) |
 | `skills/bob-videos/` | **Porta de entrada**: portão de briefing (pra quem, tipo, formato, estilo, gancho, roteiro, plano de cenas) + gates de saída + `BRIEFING-MODELO.md`. Fonte oficial; instalar com `sincronizar.py` |
 | `catalogo/` | **Biblioteca (catálogo visual)**: abas Começar (briefing em formulário) e Fluxos e gates + de tudo (testes nossos, 392 blocos HyperFrames, 406 cards, 50 estilos de animação, 35 legendas, transições). Atualizar: `python catalogo/gerar.py` (`--atualizar` relê o registro online). Abrir: `python ferramentas/comparador/servir.py . 8770` → http://localhost:8770/catalogo/index.html |

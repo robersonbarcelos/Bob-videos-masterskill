@@ -108,20 +108,20 @@ Sons extras aprovados: rise antes da virada, glitch no flash, ding mais alto no 
 - **Card de destaque compacto:** só palavras-chave (ex.: "uma das primeiras" em Dancing Script 80 (antes Gabriola 92) azul #2E8FB3 + "COANFITRIÃS AIRBNB · BRASIL" Montserrat 30), cartão branco pequeno centralizado no topo (y=120). NÃO usar card grande com frase inteira (ocupa a cena).
 - **Citação:** UMA linha, aspas coladas no texto ("Você não perde o controle de nada"), Montserrat 44 branca com sombra, palavra-chave em faixa azul #2E8FB3 (azul solto some na parede clara), palavra a palavra no ritmo da fala, y=190.
 - Fonte das peças: `BOB-videos/biblioteca-motion/cards/bnb-destaque-e-citacao/index.html`.
-- Legenda atrás da pessoa (gancho): 3 variações testadas (ink, loud, keynote) em `projetos-motion/bnb-legendas/`; escolha pendente.
+- Legenda atrás da pessoa (gancho): 3 variações testadas (ink, loud, keynote) em `clientes/bnb-connect/projetos/2026-10-10_teste-legendas/`; escolha pendente.
 
 ## Voz de narração (aprovada em 16/10/2026)
-**PADRÃO / TOP 1: `Glauce acolhedora`** (a própria Glauce preferiu esta). Amostra de referência do resultado: `BOB-videos/testes-voz/glauce-clonagem/testes/Glauce_acolhedora-pausa_blocos.mp3`. Usar sempre que o vídeo precisar de narração na voz dela; `Glauce completa` é a 2ª opção e as BNB Voz 1/2/3 ficam para quando não for falar como a Glauce.
+**PADRÃO / TOP 1: `Glauce acolhedora`** (a própria Glauce preferiu esta). Amostra de referência do resultado: `BOB-videos/clientes/bnb-connect/vozes/glauce-clonagem/testes/Glauce_acolhedora-pausa_blocos.mp3`. Usar sempre que o vídeo precisar de narração na voz dela; `Glauce completa` é a 2ª opção e as BNB Voz 1/2/3 ficam para quando não for falar como a Glauce.
 Usar quando o vídeo pedir narração que não foi gravada pela Glauce (gate GV do orquestrador bob-videos).
 | Voz | Motor | Como chamar | Amostra aprovada |
 |---|---|---|---|
-| **BNB Voz 1** · feminina adulta, tom grave | VoiceStudio (grátis, local) | `python ferramentas/voicestudio/narrar.py texto.txt saida.wav --voz "BNB Voz 1"` | `BOB-videos/testes-voz/bnb-5-coisas/I3_voicestudio_br_adulta_grave_NATURAL.wav` |
+| **BNB Voz 1** · feminina adulta, tom grave | VoiceStudio (grátis, local) | `python ferramentas/voicestudio/narrar.py texto.txt saida.wav --voz "BNB Voz 1"` | `BOB-videos/clientes/bnb-connect/vozes/amostras-bnb-5-coisas/I3_voicestudio_br_adulta_grave_NATURAL.wav` |
 | **BNB Voz 2** · feminina jovem, tom médio | VoiceStudio | `--voz "BNB Voz 2"` | `.../J3_voicestudio_br_jovem_media_NATURAL.wav` |
 | **BNB Voz 3** · feminina adulta, tom grave, pt-BR | VoiceStudio | `--voz "BNB Voz 3"` | `.../K3_voicestudio_ptBR_adulta_grave_NATURAL.wav` |
 | Alternativas pagas | ElevenLabs | vozes Ana, Livia, Marianne adicionadas à conta como "(BNB teste)" | `.../F_elevenlabs_ana.mp3`, `G_..._livia.mp3`, `H_..._marianne.mp3` |
 Receitas e perfis: `BOB-videos/ferramentas/voicestudio/vozes.json` (os 3 também estão salvos como perfis dentro do VoiceStudio).
 **Modelagem do texto para a voz:** seguir `BOB-videos/ferramentas/voicestudio/ESTILO-MODELAGEM.md` (texto inteiro numa chamada; lista com ponto final em cada item; linha em branco entre blocos; velocidade 0.92; nunca cortar e colar silêncio).
-**Voz clonada da Glauce (APROVADA em 16/10/2026; autorização confirmada pelo usuário):** `Glauce acolhedora` e `Glauce completa` (perfis no VoiceStudio "BNB Glauce · acolhedora-pausa" e "· completa-pausa"). Chamar: `python ferramentas/voicestudio/narrar.py texto.txt saida.mp3 --voz "Glauce acolhedora"` (gera por bloco com respiro, velocidade 0.88; entrega em MP3). Amostras aprovadas: `BOB-videos/testes-voz/glauce-clonagem/testes/Glauce_*-pausa_blocos.mp3`. Narrar em nome da Glauce só o que ela aprovaria dizer; registrar no BRIEFING.
+**Voz clonada da Glauce (APROVADA em 16/10/2026; autorização confirmada pelo usuário):** `Glauce acolhedora` e `Glauce completa` (perfis no VoiceStudio "BNB Glauce · acolhedora-pausa" e "· completa-pausa"). Chamar: `python ferramentas/voicestudio/narrar.py texto.txt saida.mp3 --voz "Glauce acolhedora"` (gera por bloco com respiro, velocidade 0.88; entrega em MP3). Amostras aprovadas: `BOB-videos/clientes/bnb-connect/vozes/glauce-clonagem/testes/Glauce_*-pausa_blocos.mp3`. Narrar em nome da Glauce só o que ela aprovaria dizer; registrar no BRIEFING.
 
 ## ESTRUTURA CANÔNICA (29/10/2026) · fonte oficial = BOB-videos/clientes/bnb-connect/PERFIL.md
 `marca/` (exemplos de marcação) · `kit/` (scripts, legenda_tipografica.py, sfx, fonts, assets_cards) · `referencias/` · `projetos/AAAA-MM-DD_peca/{entregas, _intermediarios}`. Finais: 2026-10-08_reels01/entregas/REELS01_v15.mp4 · 2026-10-20_se-eu-fosse/entregas/BNB_SE_EU_FOSSE_v11.mp4 · 2026-10-21_selos/entregas/BNB_SELOS_v5.mp4.

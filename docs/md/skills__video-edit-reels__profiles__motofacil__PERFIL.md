@@ -1,7 +1,7 @@
 # Perfil de vídeo · MOTO FÁCIL (Sertãozinho/SP · venda e locação de motos)
-Aprovado em 12/10/2026 no 1º vídeo: Honda Biz 125 EX (BOB-videos/motofacil/MOTOFACIL_BIZ_B_higher_v2.mp4 + versões A e C).
+Aprovado em 12/10/2026 no 1º vídeo: Honda Biz 125 EX (arquivo antigo; ver projetos/2026-10-12_biz-a).
 Projeto: C:\ARQUIVOS\JOBS E EMPREGOS\MOTO FACIL\BIZ · scripts/biz.py (montagem completa) + scripts/beats.py (ritmo da trilha).
-Marca: skill motofacil + Master-social-design-system/clients/motofacil. Referências de edição: BOB-videos/Moto Facil - Referencias.
+Marca: skill motofacil + Master-social-design-system/clients/motofacil. Referências de edição: clientes/motofacil/referencias/.
 
 ## 1. Regras fixas (confirmadas pelo usuário)
 - **WhatsApp: SEMPRE (16) 99773-8090** (o 99147-1592 do brand-spec é antigo).
@@ -55,7 +55,7 @@ Script de referência: scripts/modelo_moto_v4.py (bloco "3) encerramento"). Dura
 
 ## 8. Como fazer o próximo modelo de moto
 1. Copiar **scripts/modelo_moto_v4.py** (versão atual; biz.py é a v1), trocar SRC (vídeo da moto), TAKES (tempos dos detalhes), textos do modelo/ficha.
-2. `python biz.py <trilha> <nome>` → sai em BOB-videos/motofacil.
+2. Hoje o caminho é o kit novo: `kit/overlay_build.py` + `kit/titan_kit.py` (seção de 28/10); `scripts/` guarda os vídeos antigos.
 3. Exemplos visuais aprovados: assets/exemplos/quadro_*.jpg.
 
 ## Ajuste fixo do encerramento (13/10/2026)
@@ -78,7 +78,7 @@ Script de referência: scripts/modelo_moto_v4.py (bloco "3) encerramento"). Dura
 - Trilha: trocar de faixa a cada vídeo (não repetir a anterior). Usar a que o usuário indicar; a queda da música deve cair no fim do gancho (T0 = batida mais próxima de queda - 6 batidas).
 
 ## Padrão de arquivos
-Rascunhos v1, v2: <pasta do job>\SAIDA. Aprovado: cópia em BOB-videos\motofacil\. Scripts em profiles\motofacil\scripts\ e quadros em assets\exemplos\. Sempre dar o caminho completo ao entregar.
+(Substituído em 28/10/2026: ver ESTRUTURA CANÔNICA e REGRA DE FECHAMENTO no fim deste perfil. Não existe mais SAIDA no job nem pasta BOB-videos\motofacil.)
 
 ## Ganchos (variar a cada vídeo; usuário pediu mudança de efeito)
 | Gancho | Estado |
@@ -108,9 +108,6 @@ Rascunhos v1, v2: <pasta do job>\SAIDA. Aprovado: cópia em BOB-videos\motofacil
 - BUG evitado: tween com fromTo de opacity:1 num elemento oculto precisa `immediateRender:false` (o anel verde do clique ficou o vídeo todo na v2).
 - Vídeo aprovado: `clientes/motofacil/projetos/2026-10-28_titan-fan-2012-51k/entregas/`; quadros em `assets/exemplos/`.
 
-## REGRA DE FECHAMENTO (28/10/2026)
-Depois de aprovado: apagar as versões anteriores (v1, v2...) da SAIDA do job e ficar só a última; conferir o que melhorou nesta rodada e gravar no PERFIL; entregar ao usuário o caminho exato das pastas onde ficou salvo.
-
 ## ESTRUTURA CANÔNICA (28/10/2026) · fonte oficial deste perfil = BOB-videos/clientes/motofacil/PERFIL.md
 Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 - `PERFIL.md` (este) · `marca/` (logo, whatsapp, ícones, quadros-exemplo, capa C3) · `sons/` (ignição) · `kit/` (motor vivo: overlay_build.py, titan_kit.py, build.py, icons.py, kit.css, beats.py, fonts) · `scripts/` (scripts dos vídeos antigos) · `referencias/` (referências, cards, músicas) · `projetos/AAAA-MM-DD_peca/` (`entregas/` só o final aprovado, `assets/`, `BRIEFING.md`, `ENTREGA.md`, `_intermediarios/` só durante a produção).
@@ -122,3 +119,22 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 2. Final em `projetos/<data>_<peca>/entregas/` (única cópia). Sem cópia em outra pasta.
 3. Melhorias da rodada entram no PERFIL e em `kit/` (um lugar só).
 4. Rodar `sincronizar_perfis.py motofacil` e entregar ao usuário o caminho exato.
+
+## ATUALIZAÇÃO 02/11/2026: KIT PARAMETRIZADO + BIZ 125 ES 2008 (aprovado v2)
+- O kit agora lê um `projeto.json` por vídeo (guardado na pasta do projeto): textos (l1/l2/l3, ano, km, selo 3 e ícone, frase final), takes, cut_beats, queda, gancho_ss, src, ampla. Sem o json, o comportamento é o da Titan.
+- Rodar: `cd kit; python overlay_build.py <batida> <projeto.json>` → `python ../../../skills/video-motion-hf/scripts/hf.py render overlay --format webm` → `python titan_kit.py "<musica.mp3>" <nome> renders/overlay_*.webm <projeto.json>`. Apagar `kit/renders/overlay_*.webm` ao fechar.
+- Ícone novo `raio` (partida elétrica). Selo ORIGINAL só quando o cliente disser que é original.
+- Trilha lenta (~93 BPM, frostime-adrenaline): cortes de 4 batidas, queda ~17 s. Trilha ~130 BPM: 6 batidas. Não repetir faixa do vídeo anterior.
+- CAPA: a janela é larga (966x506) e o bruto é vertical. Gerar a imagem da janela 1932x1012 com a moto inteira (crop vertical da moto escalado à altura toda) sobre fundo desfocado do próprio quadro, moto centralizada. Receita ffmpeg no projeto Biz (`assets/ampla_biz_larga.jpg`). Nunca usar o quadro vertical direto: corta a moto.
+- Card jpeg do cliente = só fonte de dados, nunca aparece no vídeo.
+- Vídeo aprovado: `clientes/motofacil/projetos/2026-11-02_biz-125-es-2008/entregas/MOTOFACIL_BIZ_125_ES_2008.mp4`.
+
+## REGRA TRAVADA (04/11/2026): CAPA SEMPRE COM A MOTO INTEIRA E CENTRALIZADA
+- Na capa C3 (janela do frame 0) a moto aparece INTEIRA e CENTRADA na janela, com folga dos dois lados. Nunca deixar a moto encostada num lado, cortada ou pequena.
+- Se o cliente mandar uma foto da moto de lado, usar a foto na capa (melhor que quadro de vídeo). Montar a imagem 1932x1012 com o recorte da moto à altura toda, centrada, sobre fundo desfocado do próprio quadro (receita ffmpeg no projeto 2026-11-04_biz-125-ex-2014, assets/ampla_biz_ex.jpg).
+- Vídeo-base horizontal (854x480): projeto.json com "paisagem": true; takes [ss, "ampla"|"detalhe"|"giro", cx]. "giro" = trecho gravado com o celular girado (transpose=1), tela cheia.
+
+## 04/11/2026 (2): PADRÃO DE CAPA PARADA + painel ligado
+- **Capa C3 fica 2,4 s parada** (chave `capa_hold`, padrão 2,4) antes de fazer fade para o gancho; o gancho passou a 8 batidas (`gancho_beats`, padrão 8) e todas as entradas do gancho (NOVIDADE, título, selos ANO/KM, tics) deslocam por `OFF = capa_hold - 0.7`. Vale para todo vídeo novo da Moto Fácil. Pedido do Diego: "dados da capa precisam de mais tempo".
+- **Take de painel**: usar o trecho em que a moto está ligada e o hodômetro aparece (painel estável, luzes acesas), nunca só a aproximação do painel.
+- Ícone novo `alarme` (sino) em `kit/icons.py`.

@@ -1,7 +1,7 @@
 # Perfil de vídeo · INTUS HUB (Diego Spanevello)
 Consolidado em 15/10/2026 a partir dos vídeos aprovados (MOTION CARROSSEL ACHEI v3/v4, v5 em aprovação).
 Pasta do cliente (marca, voz, regras de copy): `Master-social-design-system/clients/intus-hub/` · Marca CSS: `BOB-videos/biblioteca-motion/marcas/intus-hub.css`
-Projeto de referência: `BOB-videos/projetos-motion/intus-vibe-trading-hud/` (fonte/montar.py, modelo.html, logo_intus.svg, som.py)
+Projeto de referência: `BOB-videos/clientes/intus-hub/projetos/2026-10-10_vibe-trading-hud/` (fonte/montar.py, modelo.html, logo_intus.svg, som.py)
 
 ## 1. Ideia geral
 Perfil do Diego no Instagram: descoberta de ferramentas de IA/cripto ("Achei..."), tom de quem testou e mostra, sem promessa. Formato principal: **MOTION CARROSSEL ACHEI** (Reel motion narrado, sem filmagem). Vídeo gravado do Diego: seguir o padrão geral da skill até haver perfil próprio aprovado.

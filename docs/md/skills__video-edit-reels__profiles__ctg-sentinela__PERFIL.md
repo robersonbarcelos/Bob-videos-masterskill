@@ -35,7 +35,7 @@ Vídeo aprovado: **FESTXIRU_agradecimento_v3_g1_emocao.mp4** (54,6 s, 1080x1920,
 - Papel envelhecido #F2ECD8 é dos carrosséis (Memórias / Tradição Explicada), não foi usado em vídeo.
 
 ## 4b. Linha TBT "Recortes da nossa história" (aprovado 29/10/2026 no TBT ENART 2008 v4)
-Vídeo aprovado: **TBT_ENART_2008_9x16_v4.mp4** (52,4 s, 1080x1920, 30 q/s). Projeto: clientes/ctg-sentinela/projetos/2026-10-29_tbt-enart-2008 (código reaproveitável em fonte/quadros.py e fonte/montar.py; para um TBT novo, copiar a pasta fonte/ e trocar VIDEO, TRECHOS, GANCHO e o subtítulo).
+Vídeo-modelo: **TBT_ENART_2008_9x16_v4.mp4** (52,4 s, 1080x1920, 30 q/s). Feitos e aprovados com o mesmo modelo (29/10/2026): ENART 2008, Chula 2001, FEGART 1988, Luiz André ENART 2024, Pau de Fita 2001; verticais: JuvENART 2025, 21 de abril 2025 (projetos/2026-10-29_tbt-*).
 Quando usar: vídeo antigo do CTG (apresentação de invernada, ENART, rodeio, festa) ou montagem de fotos/vídeos de época. Postar como #TBT.
 
 **Visual**
@@ -54,12 +54,37 @@ Quando usar: vídeo antigo do CTG (apresentação de invernada, ENART, rodeio, f
 
 **Áudio**
 - O áudio original do vídeo antigo tem prioridade. Música de fundo só em TBT de montagem de fotos/vídeos.
-- **Vinheta de silêncio (aprovada 29/10)**: capa e final nunca ficam mudos. Usar uma das 2 vinhetas de marca/vinhetas-tbt/ (tbt_violao_nostalgico, tbt_milonga_patio), alternando entre os TBTs (ordem: ENART 2008 violão, Chula 2001 milonga, FEGART 1988 violão, Luiz André 2024 milonga, Pau de Fita 2001 violão; o próximo é a milonga). Entrada baixa (I=-20) que some antes da fala, com um respiro curto; no final o original some primeiro e o violão entra com o MESMO trecho da capa (nunca o fim da faixa). Nunca tocar música por cima da música da dança. Receita completa no LEIA-ME.md da pasta.
+- **Vinheta de silêncio (aprovada 29/10)**: capa e final nunca ficam mudos. Usar uma das 2 vinhetas de marca/vinhetas-tbt/ (tbt_violao_nostalgico, tbt_milonga_patio), alternando entre os TBTs (ordem: ENART 2008 violão, Chula 2001 milonga, FEGART 1988 violão, Luiz André 2024 milonga, Pau de Fita 2001 violão, JuvENART 2025 milonga, 21 de abril 2025 violão; o próximo é a milonga). Entrada baixa (I=-20) que some antes da fala, com um respiro curto; no final o original some primeiro e o violão entra com o MESMO trecho da capa (nunca o fim da faixa). Nunca tocar música por cima da música da dança. Receita completa no LEIA-ME.md da pasta.
 - **Novas variações de vinheta**: mesma linha (violão acústico nostálgico dedilhado ou milonga suave com violão, calmo, sem bateria), só banco com licença comercial clara. Nunca música gaúcha comercial.
+
+**Layout vertical (vídeo original 9:16, aprovado 30/10/2026 · variação C)**
+- Título compacto: "RECORTES DA" 62 / "NOSSA" 112 / "HISTÓRIA" 112, centrado em x=390, topo y=130; subtítulo Mont até 26 px (máx. 720 px).
+- Foto em pé: janela 640x1138, borda 22, cantoneiras 64, inclinação -2,5°, centralizada com 40 px para a esquerda, topo = base do subtítulo + 48 px (não encostar no subtítulo).
+- Gancho 3 linhas 64/96/136; final "#TBTNOCTG" + "COMPARTILHE COM / SEUS AMIGOS" em 2 linhas.
+- Pouso contido (y -14, escala 1,025) e sem zoom no final: na foto alta o movimento do horizontal cobria o subtítulo.
+- Código: projetos/2026-10-29_tbt-juvenart-2025/fonte (quadros.titulo_v). Montagem já editada com clipes deitados mostra tarja preta dentro da moldura (aceito no 21 de abril).
+
+**Processo de produção (cada TBT novo, ~15 min de máquina)**
+1. **Fonte**: vídeo em bases/tbts/ + .txt com a legenda original do post (traz o contexto, nomes, colocação, música). Ler o .txt antes de tudo.
+2. **Análise**: folha de quadros (1 a cada 4-10 s), cropdetect + checagem do quadro recortado (tirar o título queimado e barras de patrocinador; vídeos 480x854 do acervo usam crop=480:352:0:252; vídeo de celular 720x1280 do ENART 2024 usou crop=720:528:0:308), Whisper para achar locutor/cantores na abertura.
+3. **Proposta antes de montar (parar e aprovar)**: prévia das capas + gancho + abertura sem corte + trechos de 6 s com minutagem + vinheta da vez. O gancho final é sempre o do usuário (ele reescreve; manter as palavras dele, só tirar travessão).
+4. **Projeto**: copiar fonte/quadros.py e fonte/montar.py do último TBT para projetos/AAAA-MM-DD_tbt-<evento>/ e trocar só: SUB e GANCHO (quadros.py, ajustam o tamanho sozinhos para caber), VIDEO, CROP, TRECHOS e VINHETA (montar.py).
+5. **Comandos**: `python fonte/montar.py prep` → `html` → `hf.py check` + `snapshot` → `hf.py render fonte/hf -o _intermediarios/render.mp4 --fps 30 --quality delivery --video-frame-format png` → `python fonte/montar.py mix` (vinheta + nível do original em ~-14,5 LUFS automático) → entregas/TBT_<EVENTO>_9x16_v1.mp4.
+6. **Trechos**: abertura inteira (locutor, cantores ou entrada com música: é o "apresentando o CTG"), depois 3 a 5 trechos de 6 s escolhidos pela folha (closes de solo/casal, formação cheia, final). Vídeo curto (≤ 35 s) entra inteiro, sem trocas.
+7. **Fechamento na aprovação**: fechar_projeto.py, apagar _intermediarios e a cópia da sessão (só fica o final + fonte/), mover vídeo e .txt de origem para bases/tbts/feitos/ (e apontar VIDEO para feitos/), anotar a vinheta usada na ordem acima.
+8. **Legenda**: 2 ideias no chat; a escolhida (o usuário costuma editar) vai para `entregas/legenda_<nome do vídeo sem .mp4>.txt`, ao lado do MP4.
+
+**Gancho (exemplos aprovados)**: "SENTINELA DA QUERÊNCIA / 8° COLOCADO NO / ENART DE 2008" · "TEM #TBT DE / CHULA DO SENTINELA / DE 2001" · "A PRIMEIRA PARTICIPAÇÃO DO / SENTINELA NO FEGART EM 1988 / 3° LUGAR" · "TEM #TBT DO / LUIZ ANDRÉ @luizdedee / NO ENART 2024" · "PAU DE FITA DO SENTINELA / ESPETÁCULO DANÇA RIO GRANDE / NO ANO DE 2001". Pessoa citada: nome + @ do Instagram.
+
+**Lições do processo**
+- Volume do acervo varia muito (Chula saiu -11,6 LUFS sem ajuste): o mix nivela o original sozinho, nunca pular.
+- Vinheta no final: usar o mesmo trecho da capa; o fim da faixa soa "desafinado" e música sobre a dança vira interferência (reprovado na v3/v4 do ENART).
+- Nem todo vídeo tem locutor: no espetáculo Dança Rio Grande os cantores abrem; no FEGART a entrada com a música faz esse papel.
+- Câmera fixa de quadra (FEGART) faz o look.py acusar plano final longo: limite da gravação, aceito.
 
 **Gates específicos**: conferir com Whisper que a fala do locutor está inteira; look.py G2/G3 (respiro final 0,6 a 1,4 s); continuidade.py acusa "troca" nos cruzamentos e o quadro final é longo por natureza do formato (aceito).
 
-**Legenda do post**: abre com "Hoje é dia de #TBTnoCTG" + "Separamos..." (o que é o vídeo); "tu", tom de memória e orgulho, cita o evento e o ano, termina em convite para marcar quem estava lá. Sem travessão.
+**Legenda do post**: abre com "Hoje é dia de #TBTnoCTG 📸" + "Separamos..." (o que é o vídeo, evento e ano, colocação se houver; contexto da legenda original como figuras/músicas/personagens); fecha com convite curto ("Manda esse vídeo pra quem estava lá e mata a saudade junto" / "pra quem também é fã de chula" / "Marca aqui quem..."); 2 hashtags (#SentinelaDaQuerência + evento). O usuário prefere legendas enxutas: cortar descrição floreada. "tu", sem travessão.
 
 ## 5. Pendências conhecidas
 - Pedir os vídeos originais do celular (WhatsApp derruba a resolução).
