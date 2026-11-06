@@ -27,3 +27,7 @@ Palco central que se transforma a cada frase (UI simulada: prompt, cards, gráfi
 ## 7. Gancho e CTA
 - Capa/gancho com tom de descoberta ("Achei", "Encontrei", "Esse repo"), headline = 1 ideia; subtítulo em trio (número + credibilidade + acesso).
 - CTA: cartão do perfil real @diego.spanevello com cursor clicando em Seguir + "comenta PALAVRA que eu te mando o link na DM".
+
+## Formatos aprovados do perfil (04/11/2026)
+- **MOTION CARROSSEL ACHEI**: `PERFIL-VIDEO-ACHEI.md` (estilos 04/05 da biblioteca).
+- **DOSSIÊ INTUS** (storytelling de caso real, narrador VOZ NARRACAO DOSSIE1): `PERFIL-VIDEO-DOSSIE.md`. Modelo: `projetos/2026-11-04_dossie-vaga-dos-sonhos/` (fonte/dossie.py + fonte/som_v3.py FINAL B). Estilo na biblioteca: `biblioteca-motion/estilos/06-dossie-intus/`. Legenda aprovada do #01 em `projetos/2026-11-04_dossie-vaga-dos-sonhos/LEGENDA.md`.

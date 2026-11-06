@@ -138,3 +138,6 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 - **Capa C3 fica 2,4 s parada** (chave `capa_hold`, padrão 2,4) antes de fazer fade para o gancho; o gancho passou a 8 batidas (`gancho_beats`, padrão 8) e todas as entradas do gancho (NOVIDADE, título, selos ANO/KM, tics) deslocam por `OFF = capa_hold - 0.7`. Vale para todo vídeo novo da Moto Fácil. Pedido do Diego: "dados da capa precisam de mais tempo".
 - **Take de painel**: usar o trecho em que a moto está ligada e o hodômetro aparece (painel estável, luzes acesas), nunca só a aproximação do painel.
 - Ícone novo `alarme` (sino) em `kit/icons.py`.
+
+## 05/11/2026: Titan CG 150 JOB KS 2008 aprovada
+- km decimal: `"km":"82.7"` vira "82,7 MIL KM" (contador e capa). Ícone novo `bomba` (gasolina). Música alexguz-heavy-machine-indie já usada.

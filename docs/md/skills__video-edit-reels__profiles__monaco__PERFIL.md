@@ -1,0 +1,16 @@
+# Perfil de vídeo · MÔNACO (central BOB-videos)
+Ponteiro para os perfis reais, que estão em `skills/video-edit-reels/profiles/`:
+- **Mapa mestre:** `profiles/LEIA-ME-MONACO-LABELLE.md` (regras globais, perfis, estado dos eventos). Ler primeiro.
+- **Portfólio (evento, 30 a 40 s):** `profiles/monaco-labelle-portfolio/PERFIL.md` + `MARCA-MONACO.md`.
+- **Reels (storytelling 22 a 40 s):** `profiles/reels-monaco/PERFIL.md`.
+- **Logos:** `clientes/monaco/marca/logos/` (cópia de `profiles/_LOGOS-MONACO-LABELLE/monaco/`). Tokens: `marca/cores.css`.
+- **Dossiê de marca e copy:** `SKILLS/Master-social-design-system/clients/monaco-banheiros/` (production-rules.md, brand-spec.md).
+
+## Regras que não se discutem
+Sem narração. Sem data do evento na capa. Sem travessão. "Luxo" no máximo 2 vezes por peça. Nunca "banheiro químico" no título nem no CTA. Música licenciada em Reels. Capa de Reel = card 4:5 recuado (moldura x 72 a 1008, y 335 a 1585) sobre a mesma cena desfocada, em 9:16. CTA final = cartão do portfólio Mônaco (marinho, moldura dourada, WhatsApp (11) 97628-4782, banheirosmonaco.com.br).
+Voz: "nós", sofisticado, tranquilo, hospitalidade de hotel; verbos cuidar, receber, montar, surpreender.
+
+## Projetos aprovados (Reels)
+- `projetos/2026-10-29_reel-adzep-pitstop/entregas/MONACO_REEL_ADZEP_v3.mp4` (Adzep, pit stop de luxo).
+- `projetos/2026-10-29_reel-coopama-silos/entregas/MONACO_REEL_COOPAMA_v2.mp4` (Coopama, no campo com qualidade Mônaco).
+- Motor e padrão: `skills/video-edit-reels/profiles/reels-monaco/PERFIL.md` e `scripts/hyperframes/`; scripts comuns em `projetos/_comum/`.
