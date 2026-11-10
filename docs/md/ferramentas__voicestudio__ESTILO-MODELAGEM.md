@@ -33,6 +33,18 @@ O clone copia o ritmo da referência: se a pessoa fala rápido, ele atropela a p
    e não há corte dentro da fala. O `narrar.py` faz isso sozinho para vozes com `"modo": "perfil"`.
 3. `speed` **0.88** e `num_step` **48** (mais passos = dicção mais limpa).
 4. Texto modelado como na regra principal (lista com ponto final, linha em branco entre blocos).
+5. **A referência TERMINA em fim de frase, com silêncio (obrigatório, 08/11/2026 · motion do rodeio CTG):** nunca recortar a
+   referência no meio da fala. Se a pessoa continua falando depois do corte, o clone aprende que "a voz continua" e solta um
+   "ah" curto no fim de TODA frase gerada (aconteceu com o locutor do CTG, referência terminando em "promoção já consagrada";
+   corte e troca de semente só atenuaram, trocar a referência resolveu). Como fazer:
+   - escolher um trecho que acabe em ponto final com pausa real depois (`silencedetect` no vocal; se veio de vídeo com música,
+     separar antes com Demucs do VoiceStudio: `python -m demucs --two-stems=vocals`);
+   - acrescentar 0,45 s de silêncio no fim (`apad=pad_dur=0.45`) e conferir o `ref_text` com o Whisper;
+   - antes da narração inteira, gerar 3 ou 4 frases curtas e medir o fim: nenhuma voz pode voltar depois da última palavra.
+6. **Corte de cada frase pelo SOM, não pelo horário do Whisper:** o Whisper marca o fim da última palavra cedo e corta o "s"
+   final ("mil reai"). Cortar quando a energia cai de verdade, mantendo chiado, e descartar vogal solta depois de uma queda.
+   Implementação pronta: `clientes/ctg-sentinela/projetos/2026-11-06_motion-rodeio/fonte/narrar.py` (função `recorte`) +
+   `varredura.py` (folha com o fim de cada frase).
 
 ## Entrega
 Formato padrão: **MP3** (`saida.mp3`): abre em qualquer celular e vai pelo WhatsApp. `.ogg` = mensagem de voz do WhatsApp;

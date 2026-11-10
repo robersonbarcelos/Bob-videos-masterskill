@@ -135,6 +135,7 @@ Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** 
 | Ritmo e respiro | **modelagem do texto** (`ferramentas/voicestudio/ESTILO-MODELAGEM.md`): texto inteiro numa chamada, lista com ponto final, linha em branco entre blocos, velocidade 0.92. No ElevenLabs também dá `<break time="0.6s"/>`. **Nunca cortar e colar silêncio** (troca a voz e deixa emenda) | - |
 | Dublagem para outro idioma (só áudio) | ElevenLabs ou VoiceStudio + legenda no idioma novo + copy-qa | - |
 Conferência obrigatória: transcrever a narração com o Whisper (texto inteiro, sem repetição nem falta). Clonagem de voz de pessoa real só com autorização.
+**Clonagem: a referência termina em fim de frase com 0,45 s de silêncio**, nunca cortada no meio da fala (senão o clone solta um "ah" no fim de toda frase; caso CTG 08/11/2026). Testar o fim de 3 ou 4 frases antes da narração inteira e cortar cada frase pelo som, não pelo horário do Whisper. Detalhes em `ferramentas/voicestudio/ESTILO-MODELAGEM.md` (itens 5 e 6).
 Registrar no BRIEFING.md: voz escolhida, motor, idioma(s), autorização de clonagem.
 
 ## GB · Gate do B-roll (obrigatório quando o plano tem B-roll)

@@ -141,3 +141,12 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 
 ## 05/11/2026: Titan CG 150 JOB KS 2008 aprovada
 - km decimal: `"km":"82.7"` vira "82,7 MIL KM" (contador e capa). Ícone novo `bomba` (gasolina). Música alexguz-heavy-machine-indie já usada.
+
+## 09/11/2026: Twister 250 preta 2020 aprovada
+- Música alexguz-discovery-western já usada. Sem dado para o 3º selo: usar cilindrada (250 CC, ícone raio). km 51.880 arredondado para 51,9.
+
+## 09/11/2026: Elite 125 automática 2020 aprovada
+- Música alexguz-bikersx27-stories já usada; só azianmaddoxx (150 BPM) resta sem uso na pasta mais rock.
+
+## 09/11/2026: Titan Fan 160 2017 aprovada
+- Música azianmaddoxx (150 BPM): usar cut_beats 7, gancho_beats 14 e fim_beats 14 (novo parâmetro do kit, padrão 8). Pasta mais rock esgotada: todas as faixas já usadas.

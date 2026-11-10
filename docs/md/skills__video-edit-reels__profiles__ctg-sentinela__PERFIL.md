@@ -86,6 +86,15 @@ Quando usar: vídeo antigo do CTG (apresentação de invernada, ENART, rodeio, f
 
 **Legenda do post**: abre com "Hoje é dia de #TBTnoCTG 📸" + "Separamos..." (o que é o vídeo, evento e ano, colocação se houver; contexto da legenda original como figuras/músicas/personagens); fecha com convite curto ("Manda esse vídeo pra quem estava lá e mata a saudade junto" / "pra quem também é fã de chula" / "Marca aqui quem..."); 2 hashtags (#SentinelaDaQuerência + evento). O usuário prefere legendas enxutas: cortar descrição floreada. "tu", sem travessão.
 
+## Voz de narração (aprovada 07/11/2026)
+Vozes CLONADAS no VoiceStudio a partir de 2 vídeos de referência (locutor gaúcho), clonagem autorizada pelo usuário em 06/11/2026. Regra: soar inspirada, não idêntica ao original.
+- **CTG Locutor ênfase** (B1a): chamada de rodeio, frases curtas com exclamação, velocidade 1.08.
+- **CTG Locutor grave** (B1b): ritmo calmo, 1 semitom abaixo (tom aplicado depois de gerar).
+- **CTG Locutor animado ênfase** (B2a): a mais rápida e energética.
+Uso: `python ferramentas/voicestudio/narrar.py texto.txt saida.mp3 --voz "CTG Locutor ênfase"` (tom da "grave" aplicar à parte). Gerar UMA FRASE POR VEZ e conferir cada frase com Whisper (clonagem às vezes acrescenta palavra no começo, ex. "oito, dias..."); escrever números por extenso.
+- **Defeito resolvido (08/11/2026):** as referências locutor-1/2 terminavam no meio da fala e o clone deixava um "ah" curto no fim de cada frase. A voz "CTG Locutor ênfase" agora usa a referência **locutor-3** (frase completa "Não pode perder. Eu espero vocês para um baita show nesse dia dezoito no Parque Internacional." + 0,45 s de silêncio), aprovada no motion do rodeio v4. **Regra para qualquer clonagem nova:** referência sempre em fim de frase com silêncio no final, nunca cortada no meio da fala. Narração: gerar frase por frase e cortar pelo som (fonte/narrar.py do projeto 2026-11-06_motion-rodeio, com varredura.py).
+Arquivos: clientes/ctg-sentinela/vozes/clonagem/ (referencias/ com a voz separada da música via Demucs, aprovadas/ com as amostras, clonar.py e variar.py).
+
 ## 5. Pendências conhecidas
 - Pedir os vídeos originais do celular (WhatsApp derruba a resolução).
 - Modelo 3 "Polaroids do Sentinela" foi testado (montar.py) e ficou como alternativa para álbum de evento.
