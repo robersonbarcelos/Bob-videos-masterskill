@@ -56,3 +56,7 @@ Arte do Adzep ("O PIT STOP DE LUXO / DO TRACK DAY") ajustada à mão sobre o res
 Diferenças em relação aos JSONs de 29/10 (Moldura com fade): moldura minha x 46 a 1034, y 331 a 1589 (988x1258), mais larga e mais alta; só o símbolo (sem o nome); fonte Cinzel; véu marinho mais escuro. Os JSONs devem ser atualizados a esta medida depois que o Diego mandar a comparação com o resultado do GPT.
 
 - **JSONs com o recuo do Diego (30/10/2026, versão final):** o desenho do JSON original ficou igual; só mudaram as medidas para o encaixe (card x 108 a 970, y 383 a 1585; moldura na borda do card; textos a partir de x 176; na Bordas a tipografia acompanhou o card 80% menor). Lição: o GPT ignorou coordenadas em pixel soltas e deixou o card crescer (moldura x 42 a 1039, y 243 a 1789); por isso o recuo também aparece em frase na instrução, em pixel e em porcentagem. Gerador: `scripts/gerar_json_capas_v3.py`.
+
+
+## Templates de capa (JSON)
+Índice completo em `templates/LEIA-ME-CAPAS.md`: 9:16 com recuo 4:5 (bordas e moldura fade) e YouTube 16:9 (Gaviões e Festa junina, bordas e moldura fade).

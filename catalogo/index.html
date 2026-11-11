@@ -84,11 +84,12 @@ const ABAS = [
   ['nossos', 'Nossos testes', S.nossos.length, 'Vídeos que produzimos aqui com as ferramentas da central. É o nível real de entrega hoje.'],
   ['registro', 'Blocos prontos HyperFrames', S.registro.length, 'Blocos e componentes prontos do motor de motion: passe o mouse para ver a prévia em movimento (vem da internet). Um bloco vira peça nossa trocando textos e cores pela marca do cliente.'],
   ['cards', 'Cards da biblioteca', S.cards.length, 'Cards com textos e cores editáveis (2 estilos). Clique em "ver animado" para tocar o card. Os de apoio viram overlay 9:16 com card_reels.py; os de tela cheia precisam de versão vertical.'],
-  ['animacao', 'Estilos de animação', S.animacao.length, 'Estilos de animação ilustrada em código (BOB-ANIMAÇÕES): opuscar = cinema, 3D, infográfico; animate = curto e multi-formato.'],
+  ['animacao', 'Estilos de animação', S.animacao.length, 'Estilos de animação ilustrada em código (BOB-ANIMAÇÕES): opuscar = cinema, 3D, infográfico; animate = curto e multi-formato; pixelfx = efeitos em pixel art (retrô/gamer); huashu-motion = modelos de filme de lançamento de produto.'],
   ['legendas', 'Estilos de legenda', S.legendas.length, 'Identidades de legenda do motor (legenda atrás da pessoa e variações). As marcadas como testadas têm vídeo na aba Nossos testes.'],
   ['inspiracoes', 'Inspirações', S.inspiracoes.length, '703 vídeos de motion feitos por IA (Claude Opus 5.5) com o prompt usado pelo criador. Filtre por tipo e tecnologia; clique na imagem para ver o vídeo e em "post" para o original. Escolha um e eu reproduzo com as nossas ferramentas.'],
   ['curvas', 'Curvas medidas', S.curvas.length, 'As 12 curvas de animação medidas em 53 trechos de motion profissional (motionmaxxing). Use pelo nome em curvas.js. Linha tracejada = chegada ao destino (100%).'],
   ['jogadas', 'Jogadas por cena', S.jogadas.length, 'Regras decodificadas de filmes profissionais, por momento (gancho, prova, virada, CTA) e conteúdo. Consulta por cena: biblioteca-motion/jogadas/consultar.py. Texto original em inglês; regras decodificadas por modelo, os números medidos valem mais.'],
+  ['movimentos', 'Movimentos, enquadramento e transições', S.movimentos.length, 'Dicionário de NOMES de movimento (motion-prompt, MIT, traduzido para pt-BR): movimentos de motion, movimentos de câmera, enquadramentos, transições, efeitos de site e looks de foto. Cada card traz o que é e o pedido pronto para copiar. Usado no G7: primeiro o vocabulário nosso (dinâmicas do Arsenal, jogadas, curvas, transições), estes nomes completam o movimento dentro da cena.'],
   ['transicoes', 'Transições', S.transicoes.length, 'Famílias de transição com código de referência, mais as aprovadas entre takes.'],
 ];
 let aba = location.hash.slice(1) || 'comecar', filtro = null, limite = 60;
@@ -195,7 +196,7 @@ function render(){
     h += chips(Object.entries(tipos)) + `<div class="grid">${L.slice(0, limite).map(c => `<div class="it"><div class="media" data-card="../${esc(c.arquivo)}"><div class="sem">${esc(c.tipo)}<br>${esc(c.variante)}</div></div><div class="body"><div class="t">${esc(c.variante || c.id)}</div><div class="d">${esc(c.estilo.replace(/^\d+-/,''))} · ${esc(c.nivel)}</div><div class="d">Textos editáveis: ${esc(c.slots.join(', ') || '-')}</div><button class="btn ver">ver animado</button></div></div>`).join('')}</div>` + mais(L.length);
   }
   if (aba === 'animacao') {
-    const mot = [['opuscar', S.animacao.filter(a => a.motor === 'opuscar').length], ['animate', S.animacao.filter(a => a.motor === 'animate').length]];
+    const mot = [...new Set(S.animacao.map(a => a.motor))].map(m => [m, S.animacao.filter(a => a.motor === m).length]);
     const L = S.animacao.filter(a => has(a) && (!filtro || a.motor === filtro));
     h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags"><span class="tg acc">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
   }
@@ -209,6 +210,11 @@ function render(){
     const cnt = {}; S.inspiracoes.forEach(x => { cnt[x.cat] = (cnt[x.cat] || 0) + 1; x.tec.forEach(t => { const k = TEC[t] || t; cnt[k] = (cnt[k] || 0) + 1; }); });
     const L = S.inspiracoes.filter(x => has(x) && (!filtro || x.cat === filtro || x.tec.map(t => TEC[t] || t).includes(filtro)));
     h += chips(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 16)) + `<div class="grid">${L.slice(0, limite).map(x => `<div class="it"><a class="media" href="${esc(x.ver || x.post)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img)}" alt=""></a><div class="body"><div class="t">@${esc(x.a)}</div><div class="d">${esc(x.p).slice(0, 220)}${x.p.length > 220 ? '…' : ''}</div><div class="tags"><span class="tg acc">${esc(x.cat)}</span>${x.tec.slice(0, 3).map(t => `<span class="tg">${esc(TEC[t] || t)}</span>`).join('')}<a class="tg" href="${esc(x.post)}" target="_blank" rel="noopener">post</a></div></div></div>`).join('')}</div>` + mais(L.length);
+  }
+  if (aba === 'movimentos') {
+    const gs = [...new Set(S.movimentos.map(m => m.grupo))].map(g => [g, S.movimentos.filter(m => m.grupo === g).length]);
+    const L = S.movimentos.filter(m => has(m) && (!filtro || m.grupo === filtro));
+    h += chips(gs) + `<div class="grid">${L.map(m => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(m.img)}" alt=""></div><div class="body"><div class="t">${esc(m.nome)}</div><div class="d">${esc(m.sig)}</div><div class="d" style="margin-top:6px"><b>Como pedir:</b> ${esc(m.ped)}</div><div class="tags"><span class="tg acc">${esc(m.grupo)}</span><span class="tg">${esc(m.cat)}</span><span class="tg">#${esc(m.id)}</span></div></div></div>`).join('')}</div>`;
   }
   if (aba === 'curvas') {
     h += `<div class="chips">${S.regras_curvas.map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div>`;

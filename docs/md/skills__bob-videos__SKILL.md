@@ -45,7 +45,7 @@ Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vende
 | E · B-roll de colagem (metáfora de 5 s) | `broll-colagem/LEIA-ME.md` (IA, pago) | 3 portões próprios (metáfora → imagem → vídeo) |
 | F · Vídeo gerado por IA (Seedance, Omni, Flow) | **video-engine-gate** (gravado → takes + prompts Omni: `motion-takes`; personagem fixo entre cenas: `motion-scenes`) | gates da skill |
 | G · Cortar vídeo longo em Shorts | **shorts** → acabamento A/B | |
-| I · **Lançamento de site ou produto** (15-25 s, interface real, música no ritmo) | **video-motion-hf** receita 8 | plano + tom aprovados, legibilidade 0,3 s/palavra, continuidade, capa no quadro 0, texto do post |
+| I · **Lançamento de site ou produto** (15-25 s, interface real, música no ritmo) | **video-motion-hf** receita 8 (+ modelos e método huashu-motion no G3) | plano + tom aprovados, trilha com marcas por cena, legibilidade 0,3 s/palavra, continuidade, capa no quadro 0, texto do post |
 | H · ONE TAKE (estudo, NÃO publica) | receita 7 | só quando o usuário escrever "ONE TAKE" |
 
 Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, explicação com apresentador, demonstração narrada, short-drama): ler o roteiro do formato em `biblioteca-motion/referencia-hypit/formatos/` antes do plano de cenas.
@@ -78,7 +78,8 @@ Sem essa lista, o G3 não está feito.
 Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usuário olhando o HTML. Abas por rota:
 - Edição: perfil do cliente + aba **Legendas** + **Peças**.
 - Motion: abas **Nossos testes** (formatos aprovados), **Cards**, **Blocos HyperFrames**, **Curvas**, **Jogadas**, **Transições**.
-- Animação: aba **Animação** (estilos dos 4 motores) e **Inspirações** (703 vídeos com prompt).
+- Animação: aba **Animação** (estilos dos motores) e **Inspirações** (703 vídeos com prompt). Estética retrô/gamer: filtro **pixelfx** na aba Animação (244 efeitos em pixel art, `BOB-ANIMACOES/pixelfx`, render `node tools/render.mjs <id> --gif`).
+- **Lançamento de produto (rota I):** além das abas de Motion, mostrar o filtro **huashu-motion** na aba Animação (12 modelos: keynote-ui, ui-space, object-3d, kinetic-type, finance-chart, vox-collage...). Oferecer o modo dele como uma das 3 opções: 3 direções propostas a partir do produto, trilha escrita como partitura com marcas por cena (corte cai na batida), e revisão no editor de apontar no quadro (`BOB-ANIMACOES/huashu-motion/skills/huashu-motion/SKILL.md`). O render final continua no HyperFrames.
 Se o usuário trouxer referência: **`python ferramentas/ler-referencia/ler_referencia.py <video> <projeto>/referencia`** (grade legendada, cortes, eventos, ritmo, paleta, ficha ANALISE.md) + `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
 
 ## G4 · Gancho de 3 segundos (obrigatório)
@@ -118,6 +119,7 @@ Antes de escrever qualquer código de cena: para **cada cena**, 2 ou 3 ideias de
 (o que aparece · dado real usado · câmera · palavra que dispara · som do arsenal · referência da biblioteca), marcar a recomendada
 e pontuar no checklist das 10 alavancas (profundidade, dado real como herói, objeto certo, um herói por momento, ação na palavra,
 câmera viva, hierarquia, camadas de vida, som casado, respiro da fala 3,0-3,4 pal/s). PARAR e pedir aprovação.
+**Vocabulário de movimento (obrigatório):** cada ideia de motion nomeia o movimento, nesta ordem de prioridade: (1) o que já é nosso: dinâmica do Arsenal ONE TAKE para a passagem (`arsenal-one-take/DINAMICAS.md`, 11: Transformar, Abrir do sujeito, Atravessar, Câmera operador, Chicote, Cursor causa, Aperto, Dividir/juntar, Chegar/sair, Digitar, Respirar), ID da jogada (`jogadas/consultar.py`), curva (`curvas/CURVAS.md`) e transição (`transicoes/referencia/`); (2) o dicionário motion-prompt, para o movimento DENTRO da cena que nossa biblioteca não nomeia (aba **Movimentos, enquadramento e transições** da biblioteca, 192 nomes em pt-BR, `BOB-ANIMACOES/motion-prompt-ptbr.json`: mask reveal, stagger, pop-in, whip pan, dolly zoom...), sempre com duração e intensidade no formato do "Como pedir" (ex.: "Chicote para a cena 3 + mask reveal de baixo, 0,6 s, linha a linha, curva pousoSuave"). Cena sem nenhum nome de movimento = cena parada; reescrever.
 
 ## G8 · Quadros-chave antes do render (obrigatório)
 `hf.py snapshot` (ou folha do motor) com 1 quadro por cena, já com personagem/legenda compostos, em uma folha. PARAR e pedir aprovação.

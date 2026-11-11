@@ -14,3 +14,7 @@ Voz: "nós", sofisticado, tranquilo, hospitalidade de hotel; verbos cuidar, rece
 - `projetos/2026-10-29_reel-adzep-pitstop/entregas/MONACO_REEL_ADZEP_v3.mp4` (Adzep, pit stop de luxo).
 - `projetos/2026-10-29_reel-coopama-silos/entregas/MONACO_REEL_COOPAMA_v2.mp4` (Coopama, no campo com qualidade Mônaco).
 - Motor e padrão: `skills/video-edit-reels/profiles/reels-monaco/PERFIL.md` e `scripts/hyperframes/`; scripts comuns em `projetos/_comum/`.
+
+
+## Templates de capa (JSON)
+Modelos de capa da Mônaco (9:16 com recuo 4:5, estilos Bordas e Moldura fade; YouTube 16:9 Gaviões e Festa junina nos dois estilos) indexados em `skills/video-edit-reels/profiles/reels-monaco/templates/LEIA-ME-CAPAS.md` e em `Master-social-design-system/clients/monaco-banheiros/monaco/templates/`.

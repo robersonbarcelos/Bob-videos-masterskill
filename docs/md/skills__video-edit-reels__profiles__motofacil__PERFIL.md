@@ -150,3 +150,15 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 
 ## 09/11/2026: Titan Fan 160 2017 aprovada
 - Música azianmaddoxx (150 BPM): usar cut_beats 7, gancho_beats 14 e fim_beats 14 (novo parâmetro do kit, padrão 8). Pasta mais rock esgotada: todas as faixas já usadas.
+
+## 11/11/2026: TEMA CLARO + LOGO NOVA (padrão do template)
+- Capa C3 e fecho (logo + barra WhatsApp) agora em fundo claro: off-white #F6F2EC com pontilhado, cantos vermelho #B0121C com filete ouro #C9A84C (referência: posts estáticos Novidade/Veja todos os detalhes). Título: HONDA preto, modelo vermelho #C0161F. Selos e faixas ENTRADA/36X seguem pretos/vermelho+ouro.
+- Logo nova (fundo claro, PNG transparente): `marca/logo_motofacil_claro.png` (capa 350 px no canto direito; fecho com desenho animado). A logo antiga (.jpeg) só no tema escuro.
+- Chave `"tema": "claro"` (padrão) ou `"escuro"` no projeto.json. Backups do kit pré-tema: `kit/overlay_build.bak.py`, `kit/titan_kit.bak.py`.
+- Testado com os dados da Twister (prévia descartada). Ainda não aplicado em nenhum vídeo final.
+
+## 11/11/2026: Elite 125 prata 2025/2025 aprovada (1º vídeo no tema claro)
+- Template claro aprovado em uso. Música damhall-biker-trail reaproveitada (pasta mais rock esgotada). Selo 3 = NA GARANTIA (ícone orig). Foto do cliente pode vir em .jfif: converter com ffmpeg.
+
+## 11/11/2026: TEMPLATE CLARO SALVO (congelado)
+- Snapshot em `kit/templates/tema_claro/` (overlay_build, titan_kit, icons, kit.css, logo clara, projeto_exemplo.json, LEIA-ME.md). É o padrão de todo vídeo novo Moto Fácil (`"tema":"claro"`); `"escuro"` só se o Diego pedir.
