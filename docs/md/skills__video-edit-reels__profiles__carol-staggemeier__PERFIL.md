@@ -38,3 +38,16 @@ Ritmo editorial calmo (Kinfolk): cortes limpos, respiração natural, B-roll com
 
 ## ESTRUTURA CANÔNICA (29/10/2026) · fonte oficial = BOB-videos/clientes/carol-staggemeier/PERFIL.md
 `marca/` (assets, fonts) · `kit/` (scripts, projeto_referencia.yaml) · `projetos/2026-10-10_drop04/entregas/CAROL_DROP04_FINAL.mp4`. `profiles/carol-staggemeier/` guarda só o PERFIL.md (sincronizar_perfis.py carol-staggemeier).
+
+## 7. Formato ANIMAÇÃO POP-UP (aprovado 11/11/2026 · "Fada madrinha")
+Projeto: `clientes/carol-staggemeier/projetos/2026-11-11_fada-madrinha` · Peça: `BOB-ANIMACOES/pieces/carol-fada-madrinha` (opuscar, estilo Paper Pop-up Book).
+- **Quando usar:** vídeo sem filmagem, com fotos que o Diego manda (poses da Carol, roupas em flat lay, manequins, tecidos). Piada ou conto, expectativa × realidade; a Carol emenda a parte real depois.
+- **Cenário:** livro pop-up com o nome dela na capa, fundo Verde Floresta, painel de arcos em Salva, chão Linho, mesa de linho com objetos de ateliê em papel (fita métrica, tesoura, carretéis, botões), estrelas de papel penduradas.
+- **Logo:** `marca/logo.jpg` sem alteração, como letreiro em cima da vitrine.
+- **Fotos:** viram cartões de papel com borda clara. Carol em um cartão por pose (troca com estalo). Roupas vestem a manequim como boneca de papel, alinhadas pelo centro do tronco medido em cada manequim.
+- **Texto na tela:** Halant 600 Verde Floresta em placa Linho pendurada por fios; palavra-chave com faixa Salva.
+- **Música:** quando vier com letra, transcrever com faster-whisper e prender cada ação à palavra (aqui: cada "bu" = uma roupa pronta). Entregar sempre também a versão sem música.
+- **Som:** só papel (cartas do `sons/cc0-kenney/casino`), baixo. Sem sino.
+- **Gates que o Diego pediu neste formato:** roteiro e gancho aprovados, plano visual por cena, quadros-chave em folha (duas rodadas), só então animar.
+- **Lições:** separar o pano da mesa (contorno manual; separação por cor falha com madeira e bege) para ele sumir quando vira fita; tirar as fibras grandes do papel em parede e mesa; encher os planos abertos com letreiro, estrelas e objetos, porque o livro é mais largo que alto.
+

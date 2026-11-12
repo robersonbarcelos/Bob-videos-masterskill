@@ -59,3 +59,17 @@ Tom de especialista confiável: navy e amarelo, sem cara de "joguinho". Duas ver
 - **Setas animadas:** escondidas (opacity 0) até começarem a desenhar (linha de comprimento zero com ponta redonda vira ponto amarelo parado). Seta nunca por cima da máquina: passa acima do cesto.
 - **Título do comparativo:** "PLATAFORMA ARTICULADA OU TESOURA?" (com a palavra PLATAFORMA, na tela e na fala).
 - **Voz regravada:** para reaproveitar a animação, `skills/bob-videos/ferramentas/reencaixar_voz.py` casa palavra a palavra a voz antiga com a nova e gera o mapa de tempo (ver `projetos/2026-10-23_comparativo/fonte-scripts/aplica_v2.py`).
+
+## Campanha de impacto (Black Friday, aprovada 11/11/2026: montagem B "tipografia bruta")
+- Projeto modelo: `projetos/2026-11-11_black-friday/fonte-b` (HyperFrames) + `fonte-som.py` (mix). Formato 9:16, 15 s, sem narração.
+- **Copy:** alternar exclamação e informação, sem repetir as expressões ("ESTÁ CHEGANDO!" → BLACK FRIDAY + logo + card da data → "FALTA / POUCO!" → "PROMOÇÕES / IMPERDÍVEIS!" → selo 10X → AGUARDE + logo). Campanha de expectativa termina em AGUARDE, sem telefone.
+- **Trilha:** gerada no ElevenLabs Music no clima das referências (B1 trailer: braams, relógio, impactos). Faixas prontas do acervo foram reprovadas para esta campanha.
+- **Sincronia:** toda entrada de texto cai num golpe medido da trilha (librosa onsets/beats). Cada entrada, passagem e impacto tem efeito real do arsenal (golpe seco, swoosh, glitch, metal, caixa registradora, boom).
+- **Tempo de tela mínimo:** frase de 2 palavras >= 1,3 s parada; card da data >= 2 s; nada de troca a cada 0,5 s.
+- **Tipografia:** Anton limpa (NUNCA granulado/textura de desgaste: reprovado), branco-osso e amarelo Servitec com brilho; frases empilhadas em linhas separadas e centralizadas, entrelinha >= 1,08 (1,25 quando houver acento/Ç).
+- **Logo:** placa branca com aro navy + filete amarelo + sombra (sem adesivo chapado), 440 px no topo; na cena principal a logo substitui a faixa "SERVITEC", sem logo duplicada no topo.
+- **Data:** card próprio amarelo, "23 A 27" grande em navy + tarja "DE NOVEMBRO".
+- **Selo 10X:** usar `marca/selo_10x_metalico.png` (selo do Diego recortado, aprovado 11/11/2026) como imagem, com brilho mascarado pelo próprio PNG. Recorte de selo sobre card claro: medir a borda do metal pela saturação (sombra do card é cinza quente), octógono simétrico; mostrar a prova dos 4 cantos antes de aplicar.
+- **Efeitos de câmera/passagem:** `marca/fx_impacto.js` (tremida no impacto, zoom com desfoque, empurrão com rastro, faixa de luz, glitch RGB, flash branco cheio).
+- Montagem A "loja no escuro" também aprovada (v4): takes reais com foco de luz (camada de escuridão nunca menor que a tela: escala mínima .4, senão vira quadrado preto), mesma regra de logo abaixo de BLACK FRIDAY + card da data.
+- **Versão telão de LED (aprovada 12/11/2026):** 1920x1080, 30 s, MUDO (sem faixa de áudio). Mesma lógica da peça, o dobro do tempo de leitura, entradas com mais movimento (escala + desfoque + tremida forte) porque não há batida. Layout horizontal: título de um lado e cards do outro. Fechamento com blocos empilhados no acabamento do card da data: telefone (amarelo, Anton grande numa linha) e endereço (navy com borda amarela), ícones da marca (nunca emoji), sem linha de rodapé. Modelo em `projetos/2026-11-11_black-friday/fonte-telao`.
