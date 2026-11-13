@@ -12,6 +12,7 @@ Atualizado em 15/10/2026.
 | Cortar um vídeo LONGO (live, podcast, aula) em vários Shorts | **shorts** (skill global, Remotion) · depois acabamento com video-edit-reels/video-motion-hf | `~/.claude/skills/shorts` |
 | Vídeo GERADO por IA (Seedance/Higgsfield, Gemini Omni, Google Flow) | **video-engine-gate** → skills de `SKILLS/SKILLS-DE-VIDEOS` | fora desta central |
 | Legenda atrás da pessoa, cards animados, overlays, motion | **video-motion-hf** | `skills/video-motion-hf/` |
+| **Talking Head Effects**: efeito que segue o rosto de quem fala (palavra atrás da cabeça, gráfico de vidro, checklist, punch-in, caixa de comentário, órbita de reels) | gate **GT** da bob-videos + motor `fx.py` (51 efeitos) | `ferramentas/talking-head-effects/` + regras em `biblioteca-motion/talking-head-effects/GUIA.md` |
 | Vídeo sem filmagem (explainer, motion de anúncio, notícia animada) | **video-motion-hf** receita 4 | idem |
 | Carrossel "Achei..." da Intus virando Reel narrado pelo Diego | **MOTION CARROSSEL ACHEI** (video-motion-hf receita 4) | modelo em `clientes/intus-hub/projetos/2026-10-10_vibe-trading-hud/` |
 | Vitrine no ritmo da música | **video-motion-hf** receita 6 | idem |
@@ -51,14 +52,14 @@ A raiz tem três tipos de pasta. Para saber onde algo vive, ache o tipo primeiro
 | `skills/video-motion-hf/` | Skill de motion: `SKILL.md`, `receitas/`, `scripts/`, `referencia-hyperframes/` (14 skills originais, só leitura) |
 | `motor-hyperframes/` | Motor HyperFrames instalado (Node, versão fixada). Não editar à mão |
 | `BOB-ANIMACOES/` | Subdivisão de animação ilustrada em código: motor `skill-animate/`, peças em `pieces/`, estilos nossos em `styles/`, `SKILL.md` próprio |
-| `ferramentas/` | `separacao-objetos/` (SAM 2: recorta qualquer objeto na GPU, para texto atrás de produto/trailer) e `comparador/` (antes e depois com cortina, para aprovação). Ver `ferramentas/LEIA-ME.md` |
+| `ferramentas/` | `separacao-objetos/` (SAM 2: recorta qualquer objeto na GPU, para texto atrás de produto/trailer), `comparador/` (antes e depois com cortina, para aprovação) e `talking-head-effects/` (51 efeitos que seguem o rosto de quem fala, .venv próprio). Ver `ferramentas/LEIA-ME.md` |
 | `projetos-motion/` | Área de trabalho temporária da skill video-motion-hf. Projetos de cliente fechados vão para `clientes/<cliente>/projetos/`. Fica só `exemplo-card-vpe` (modelo de card, usado pelo kit do Moto Fácil) e `dossie-teste` (base dos scripts do estilo 03-dossie-mural) |
 | `biblioteca-motion/` | **Biblioteca visual (prioridade):** `pecas/` aprovadas, `estilos/` (406 cards), `marcas/` (cores por cliente), `legendas/`, `transicoes/`. Regras em `GUIA.md`, índice em `CATALOGO.md` |
 | `get-brolls/` | Coleta de B-roll |
 | `sons/` | Biblioteca de sons CURADA (usados x não usados, níveis) · `SONS E FEITOS/` = acervo bruto (zips de efeitos e músicas sem direitos): tirar daqui, testar, e só o aprovado vai para `sons/` |
 | `estudos/` | Material SÓ de estudo (licença não comercial): `onetake/` (modalidade ONE TAKE) |
 | `skills/bob-videos/` | **Porta de entrada**: portão de briefing (pra quem, tipo, formato, estilo, gancho, roteiro, plano de cenas) + gates de saída + `BRIEFING-MODELO.md`. Fonte oficial; instalar com `sincronizar.py` |
-| `catalogo/` | **Biblioteca (catálogo visual)**: abas Começar (briefing em formulário) e Fluxos e gates + de tudo (testes nossos, 392 blocos HyperFrames, 406 cards, 50 estilos de animação, 35 legendas, transições). Atualizar: `python catalogo/gerar.py` (`--atualizar` relê o registro online). Abrir: `python ferramentas/comparador/servir.py . 8770` → http://localhost:8770/catalogo/index.html |
+| `catalogo/` | **Biblioteca (catálogo visual)**: 5 seções (reorganizada 13/11/2026): Começar (briefing + rotas e gates) · Nosso (estilos aprovados, peças aprovadas, clientes, testes) · Peças para o vídeo (legendas, Talking Head Effects, cards e blocos, transições, sons) · Animação (estilos por motor, inspirações) · Como mover (curvas, jogadas, dicionário de movimentos). Cada item com selo de origem. Atualizar: `python catalogo/gerar.py` (`--atualizar` relê o registro online). Abrir: `python ferramentas/comparador/servir.py . 8770` → http://localhost:8770/catalogo/index.html |
 | `auditoria/` | `auditar.py` (testes automáticos de toda a central) + relatório + backups das descrições alteradas |
 
 ## 4. Perfis de cliente

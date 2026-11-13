@@ -20,6 +20,10 @@
   .navin { max-width:1500px; margin:0 auto; padding:10px 24px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .tab { background:var(--chip); color:var(--tx); border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; font:inherit; font-size:14px; }
   .tab.on { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  .secs { display:flex; flex-wrap:wrap; gap:6px; width:100%; }
+  .sec { background:transparent; color:var(--mut); border:0; border-bottom:2px solid transparent; padding:6px 10px; cursor:pointer; font:inherit; font-size:15px; font-weight:600; }
+  .sec.on { color:var(--tx); border-bottom-color:var(--acc); }
+  .tg.est { background:color-mix(in srgb,#e5484d 22%,transparent); color:#e5484d; }
   #busca { margin-left:auto; min-width:220px; flex:0 1 320px; background:var(--panel); color:var(--tx); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font:inherit; }
   main { max-width:1500px; margin:0 auto; padding:18px 24px 60px; }
   .intro { color:var(--mut); margin:0 0 14px; max-width:980px; }
@@ -65,38 +69,41 @@
 <header>
   <h1>Biblioteca BOB-videos</h1><div class="sub"><a href="../docs/index.html" style="color:var(--acc2)">Documentação completa: skills, gates, receitas, perfis</a></div>
   <div class="sub" id="sub"></div>
-  <div class="stats" id="stats"></div>
 </header>
-<nav><div class="navin" id="tabs"><input id="busca" placeholder="Buscar (ex.: número, gráfico, chat, 3d, mapa)"></div></nav>
+<nav><div class="navin"><div class="secs" id="secs"></div><div id="tabs" style="display:flex;flex-wrap:wrap;gap:8px"></div><input id="busca" placeholder="Buscar (ex.: número, gráfico, chat, 3d, mapa)"></div></nav>
 <main id="main"></main>
 <script src="dados.js"></script>
 <script>
 const D = window.DADOS, S = D.secoes, $ = s => document.querySelector(s);
 const TAG = { 'motion-primitive':'movimento base','showcase':'vitrine','transition':'transição','typography':'tipografia','overlay':'overlay','video-primitive':'vídeo','reveal':'revelação','carousel':'carrossel','images':'imagens','3d':'3D','gallery':'galeria','shader':'shader','captions':'legenda','product-demo':'demo de produto','background':'fundo','effect':'efeito','caption-style':'estilo de legenda','data':'dados/números','camera':'câmera','text':'texto','webgl':'WebGL','mock-ui':'tela simulada','vertical':'vertical 9:16','title-card':'título','social':'social','handwritten':'manuscrito','lower-third':'lower-third','chart':'gráfico','map':'mapa','logo':'logo','ai':'IA','chat':'chat','app':'app','counter':'contador','kinetic':'cinético','glitch':'glitch','particles':'partículas' };
 const tr = t => TAG[t] || t;
+// Reorganização 13/11/2026: 5 seções, cada item num lugar só, selo de origem em tudo
+const SECOES = [['comecar', 'Começar'], ['nosso', 'Nosso (usar primeiro)'], ['pecasv', 'Peças para o vídeo'], ['anim', 'Animação'], ['mover', 'Como mover']];
+const SL = S.legendas_perfil || [], TM = S.transicoes_mov || [];
 const ABAS = [
-  ['comecar', 'Começar um vídeo', 7, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo da central passa por G0 a G6 antes de produzir. O estilo (G3) é escolhido nas abas desta biblioteca.'],
-  ['clientes', 'Clientes', S.clientes.length, 'Perfil de vídeo salvo de cada cliente: estilo, filtro de cor, fontes com amostra, cores, assets, sons, scripts e vídeos aprovados. É o que o G0 lê antes de produzir. Fonte: skills/video-edit-reels/profiles/<cliente>/PERFIL.md (rode python catalogo/gerar.py para atualizar).'],
-  ['sons', 'Sons', S.sons.length, 'Arsenal de efeitos sonoros para os vídeos: whooshes de transição, brilho de luz, pops, cliques e sinos. Os do arsenal são efeitos reais escolhidos do pacote SONS E FEITOS (swoosh, slow motion, rise, glitch); a prévia tem +10 dB só para audição, o .wav já está no nível de uso. Filtre por categoria. Para gerar de novo: python sons/arsenal/importar_arsenal.py. Grupo CC0: 260 efeitos de domínio público (interface, impacto, 32 teclas, cartas e fichas) com timbre e uso sugerido.'],
-  ['fluxos', 'Fluxos e gates', S.fluxos.rotas.length, 'As rotas da central: qual skill roda, quais abas da biblioteca usar e quais gates aprovam o vídeo. Abaixo, os gates de saída e as 11 dinâmicas do Arsenal ONE TAKE (entram em todo motion).'],
-  ['componentes', 'Componentes (referência)', S.componentes.length, 'Componentes prontos de outro sistema (Hypit), para inspiração: legenda karaokê em caixa, adesivo de comentário, emoji em entrevista, placar de ranking, texto com máscara. Para usar num vídeo, recriamos no nosso HyperFrames com a marca do cliente. Formatos de vídeo com roteiro: ' + S.formatos.map(f => f.nome).join(' · ') + '.'],
-  ['aprovados', 'Estilos aprovados', S.aprovados.length, 'Modelos completos que o G3 oferece para produzir um vídeo novo (estrutura + peças + gerador). É diferente de Nossos testes, que são provas e experimentos. Os marcados ESTUDO não se publicam.'],
-  ['nossos', 'Nossos testes', S.nossos.length, 'Vídeos que produzimos aqui com as ferramentas da central. É o nível real de entrega hoje.'],
-  ['registro', 'Blocos prontos HyperFrames', S.registro.length, 'Blocos e componentes prontos do motor de motion: passe o mouse para ver a prévia em movimento (vem da internet). Um bloco vira peça nossa trocando textos e cores pela marca do cliente.'],
-  ['cards', 'Cards da biblioteca', S.cards.length, 'Cards com textos e cores editáveis (2 estilos). Clique em "ver animado" para tocar o card. Os de apoio viram overlay 9:16 com card_reels.py; os de tela cheia precisam de versão vertical.'],
-  ['animacao', 'Estilos de animação', S.animacao.length, 'Estilos de animação ilustrada em código (BOB-ANIMAÇÕES): opuscar = cinema, 3D, infográfico; animate = curto e multi-formato; pixelfx = efeitos em pixel art (retrô/gamer); huashu-motion = modelos de filme de lançamento de produto.'],
-  ['legendas', 'Estilos de legenda', S.legendas.length, 'Identidades de legenda do motor (legenda atrás da pessoa e variações). As marcadas como testadas têm vídeo na aba Nossos testes.'],
-  ['inspiracoes', 'Inspirações', S.inspiracoes.length, '703 vídeos de motion feitos por IA (Claude Opus 5.5) com o prompt usado pelo criador. Filtre por tipo e tecnologia; clique na imagem para ver o vídeo e em "post" para o original. Escolha um e eu reproduzo com as nossas ferramentas.'],
-  ['curvas', 'Curvas medidas', S.curvas.length, 'As 12 curvas de animação medidas em 53 trechos de motion profissional (motionmaxxing). Use pelo nome em curvas.js. Linha tracejada = chegada ao destino (100%).'],
-  ['jogadas', 'Jogadas por cena', S.jogadas.length, 'Regras decodificadas de filmes profissionais, por momento (gancho, prova, virada, CTA) e conteúdo. Consulta por cena: biblioteca-motion/jogadas/consultar.py. Texto original em inglês; regras decodificadas por modelo, os números medidos valem mais.'],
-  ['movimentos', 'Movimentos, enquadramento e transições', S.movimentos.length, 'Dicionário de NOMES de movimento (motion-prompt, MIT, traduzido para pt-BR): movimentos de motion, movimentos de câmera, enquadramentos, transições, efeitos de site e looks de foto. Cada card traz o que é e o pedido pronto para copiar. Usado no G7: primeiro o vocabulário nosso (dinâmicas do Arsenal, jogadas, curvas, transições), estes nomes completam o movimento dentro da cena.'],
-  ['transicoes', 'Transições', S.transicoes.length, 'Famílias de transição com código de referência, mais as aprovadas entre takes.'],
+  ['comecar', 'Começar um vídeo', 9, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo passa por G0 a G8 antes de produzir. Abaixo do formulário: as rotas (qual skill e quais abas usar), portões, gates de saída e o Arsenal ONE TAKE.', 'comecar'],
+  ['aprovados', 'Estilos aprovados', S.aprovados.length, 'Modelos completos de vídeo (estrutura + peças + gerador) que o G3 oferece para produzir um vídeo novo. Os marcados Estudo não se publicam.', 'nosso'],
+  ['pecas', 'Peças aprovadas', S.pecas.length, 'Peças prontas e aprovadas para reusar: lower-third de apresentação (padrão), botão CTA LINK NA BIO, cards da BNB, kit Moto Fácil. Usar antes de desenhar qualquer coisa nova.', 'nosso'],
+  ['clientes', 'Clientes', [...new Set(S.clientes.flatMap(c => c.grupos || [c.slug]))].length, 'Perfil de vídeo de cada cliente: estilo, filtro de cor, fontes, cores, assets, sons, scripts e vídeos. É o que o G0 lê. Clientes com mais de um perfil (Mônaco, LA BELLE) mostram os perfis dentro do cartão.', 'nosso'],
+  ['nossos', 'Testes', S.nossos.length, 'Provas e experimentos feitos aqui com as ferramentas da central. O selo diz se já foi aprovado em cliente, se é só teste, demo de motor ou estudo.', 'nosso'],
+  ['legendas', 'Legendas', S.legendas.length + SL.length, 'Legendas de perfil (vídeo inteiro, uma por cliente) e identidades de legenda atrás da pessoa (trechos curtos: gancho e frase-chave).', 'pecasv'],
+  ['talking', 'Talking Head Effects', (S.talking || []).length, 'Efeitos para vídeo com pessoa falando para a câmera: seguem o rosto e passam atrás da cabeça. Rotas A e B, depois do corte. A frase escolhe o efeito (prova = número, opinião = palavra atrás da cabeça, lista = estrutura, virada = câmera), um efeito por frase, com a cor e os números do cliente. Regras e gate GT: biblioteca-motion/talking-head-effects/GUIA.md. "Ajuste" indica interface em inglês ou de outra marca a corrigir antes de entrega.', 'pecasv'],
+  ['cards', 'Cards e blocos', S.cards.length + S.registro.length + S.componentes.length, 'Tudo o que entra por cima ou no lugar do vídeo, separado por origem: Cards da nossa biblioteca (textos e cores editáveis), Blocos prontos do HyperFrames (prévia online) e Componentes Hypit (só referência: recriamos no HyperFrames com a marca do cliente).', 'pecasv'],
+  ['transicoes', 'Transições', 4 + S.transicoes.length + TM.length, 'Transições aprovadas entre takes, famílias de transição de motion com código e o dicionário de transições com o pedido pronto.', 'pecasv'],
+  ['sons', 'Sons', S.sons.length, 'Efeitos sonoros: arsenal (efeitos reais escolhidos do SONS E FEITOS), aprovados em vídeo e CC0 de uso comercial livre. Filtre por categoria.', 'pecasv'],
+  ['animacao', 'Estilos por motor', S.animacao.length, 'Estilos de animação ilustrada em código (BOB-ANIMAÇÕES), filtrados por motor: opuscar = cinema, 3D, infográfico; animate = curto e multi-formato; pixelfx = pixel art; huashu-motion = lançamento de produto; mg-styles-15 = estilos de motion; hand-drawn = desenho à mão; colagem = rota E (IA paga); personagens = molde.', 'anim'],
+  ['inspiracoes', 'Inspirações', S.inspiracoes.length, '703 vídeos de motion feitos por IA com o prompt usado pelo criador (referência externa). Filtre por tipo e tecnologia; clique na imagem para ver o vídeo.', 'anim'],
+  ['curvas', 'Curvas medidas', S.curvas.length, 'As 12 curvas de animação medidas em motion profissional (motionmaxxing). Use pelo nome em curvas.js. Linha tracejada = chegada ao destino (100%).', 'mover'],
+  ['jogadas', 'Jogadas por cena', S.jogadas.length, 'Regras decodificadas de filmes profissionais, por momento (gancho, prova, virada, CTA) e conteúdo. Consulta por cena: biblioteca-motion/jogadas/consultar.py.', 'mover'],
+  ['movimentos', 'Dicionário de movimentos', S.movimentos.length, 'Nomes de movimento com o pedido pronto (motion-prompt, traduzido): movimentos de motion, de câmera e enquadramentos. "Site e interface" serve à rota I (lançamento de produto). Transições estão na aba Transições.', 'mover'],
 ];
+const VELHAS = { fluxos: ['comecar'], registro: ['cards', 'registro'], componentes: ['cards', 'componentes'] };
+const selo = s => s ? `<span class="tg ${/^Aprovado/.test(s) ? 'ok' : /^(Estudo|Molde)/.test(s) ? 'est' : 'acc'}">${esc(s)}</span>` : '';
+let sub = 'cards', grupoCli = null;
 let aba = location.hash.slice(1) || 'comecar', filtro = null, limite = 60;
+if (VELHAS[aba]) { [aba, sub] = [VELHAS[aba][0], VELHAS[aba][1] || sub]; }
+if (!ABAS.find(a => a[0] === aba)) aba = 'comecar';
 $('#sub').textContent = `Central de vídeo: comece pela aba Começar · tudo o que a central sabe fazer em edição, motion e animação · gerado em ${D.gerado}`;
-$('#stats').innerHTML = ABAS.map(a => `<div class="stat"><b>${a[2]}</b><span>${a[1]}</span></div>`).join('');
-$('#tabs').insertAdjacentHTML('afterbegin', ABAS.map(a => `<button class="tab" data-a="${a[0]}">${a[1]}</button>`).join(''));
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => { aba = b.dataset.a; filtro = null; limite = 60; location.hash = aba; render(); });
 $('#busca').oninput = () => { limite = 60; render(); };
 const q = () => $('#busca').value.trim().toLowerCase();
 const has = (o) => !q() || JSON.stringify(o).toLowerCase().includes(q());
@@ -104,7 +111,15 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 
 function hoverVideo(el){ const v = el.querySelector('video'); if(!v) return; el.onmouseenter = () => { if(!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }; el.onmouseleave = () => v.pause(); }
 function chips(lista){ return `<div class="chips">${lista.map(([k,n]) => `<span class="chip ${filtro===k?'on':''}" data-f="${esc(k)}">${esc(k)} <span style="opacity:.6">${n}</span></span>`).join('')}</div>`; }
-function bindChips(){ document.querySelectorAll('.chip').forEach(c => c.onclick = () => { filtro = filtro === c.dataset.f ? null : c.dataset.f; limite = 60; render(); }); }
+function bindChips(){ document.querySelectorAll('.chip').forEach(c => c.onclick = () => { if (c.dataset.g) grupoCli = c.dataset.g; if (c.dataset.sub) { sub = c.dataset.sub; filtro = null; } else if (c.dataset.fix) filtro = c.dataset.f; else filtro = filtro === c.dataset.f ? null : c.dataset.f; limite = 60; render(); }); }
+function nav(){
+  const sec = (ABAS.find(a => a[0] === aba) || ABAS[0])[4];
+  $('#secs').innerHTML = SECOES.map(s => `<button class="sec ${s[0] === sec ? 'on' : ''}" data-s="${s[0]}">${esc(s[1])}</button>`).join('');
+  $('#tabs').innerHTML = ABAS.filter(a => a[4] === sec).map(a => `<button class="tab ${a[0] === aba ? 'on' : ''}" data-a="${a[0]}">${esc(a[1])} <span style="opacity:.6">${a[2]}</span></button>`).join('');
+  document.querySelectorAll('.sec').forEach(b => b.onclick = () => { aba = ABAS.find(a => a[4] === b.dataset.s)[0]; filtro = null; limite = 60; location.hash = aba; render(); });
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { aba = b.dataset.a; filtro = null; limite = 60; location.hash = aba; render(); });
+}
+
 function mais(total){ return total > limite ? `<button class="btn mais" id="mais">Mostrar mais (${total - limite} restantes)</button>` : ''; }
 
 function ligarAbas(){
@@ -120,8 +135,13 @@ function ligarAbas(){
   g('copiar').onclick = () => { g('saida').select(); try { navigator.clipboard.writeText(g('saida').value); } catch (e) { document.execCommand('copy'); } g('copiar').textContent = 'Copiado'; };
 }
 function render(){
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.a === aba));
+  nav();
   const A = ABAS.find(a => a[0] === aba); let h = `<p class="intro">${A[3]}</p>`;
+  if (aba === 'cards') {
+    const V = [['cards', 'Cards da biblioteca (nossos, editáveis)', S.cards.length], ['registro', 'Blocos prontos HyperFrames (referência)', S.registro.length], ['componentes', 'Componentes Hypit (referência)', S.componentes.length]];
+    h += `<div class="chips">${V.map(v => `<span class="chip ${sub === v[0] ? 'on' : ''}" data-sub="${v[0]}">${esc(v[1])} <span style="opacity:.6">${v[2]}</span></span>`).join('')}</div>`;
+    if (sub === 'componentes') h += `<p class="intro">Formatos de vídeo com roteiro (referência Hypit): ${S.formatos.map(f => esc(f.nome)).join(' · ')}.</p>`;
+  }
   if (aba === 'comecar') {
     const F = S.fluxos, op = a => a.map(x => `<option>${esc(x)}</option>`).join('');
     h += `<div class="form">
@@ -134,7 +154,8 @@ function render(){
       <div class="fq"><label><span class="g">G6</span>Observações</label><textarea id="f6" placeholder="prazo, o que não pode, referências"></textarea></div>
     </div><textarea id="saida" readonly></textarea><button class="btn" id="copiar" style="margin-top:8px">Copiar briefing</button>`;
   }
-  if (aba === 'fluxos') {
+  if (aba === 'comecar') {
+    h += `<h2 style="margin:30px 0 10px">Rotas: qual skill roda e onde escolher o estilo</h2>`;
     const F = S.fluxos;
     h += `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${F.rotas.filter(has).map(r => `<div class="rota"><h3><span class="k">${r.id}</span> · ${esc(r.nome)}</h3><div class="d"><b>Skill:</b> ${esc(r.skill)}</div><div class="d"><b>Abas para escolher o estilo:</b> ${r.abas.map(a => `<span class="lnk" data-go="${a}">${esc((ABAS.find(x => x[0] === a) || [a, a])[1])}</span>`).join(' · ')}</div><div class="tags" style="margin-top:8px">${r.gates.map(g => `<span class="tg acc">${esc(g)}</span>`).join('')}</div></div>`).join('')}</div>`;
     h += `<h3 style="margin:26px 0 8px">Clientes: o que já existe (G0)</h3><div class="wrap"><table><tr><th>Cliente</th><th>Master (voz, marca, copy)</th><th>Perfil de VÍDEO</th><th>Marca CSS (motion)</th></tr>${F.cobertura.map(c => `<tr><td><b>${esc(c.c)}</b></td><td>${c.m ? '<span class="tg ok">sim</span>' : '-'}</td><td>${c.v ? '<span class="tg ok">pronto</span>' : '<span class="tg">criar no 1º vídeo</span>'}</td><td>${c.k ? '<span class="tg ok">sim</span>' : '-'}</td></tr>`).join('')}</table></div>`;
@@ -160,7 +181,11 @@ function render(){
         out += li ? '<li>' + x + '</li>' : (x.trim() ? '<p>' + x + '</p>' : ''); }); return out + (ul ? '</ul>' : ''); };
     const sel = filtro || (S.clientes.find(x => x.slug === 'bnb-connect') || S.clientes[0]).slug, c = S.clientes.find(x => x.slug === sel) || S.clientes[0];
     const bloco = (tit, corpo) => corpo ? `<div class="rota" style="margin-bottom:14px"><h3>${tit}</h3>${corpo}</div>` : '';
-    h += `<div class="chips">${S.clientes.map(x => `<span class="chip ${x.slug === c.slug ? 'on' : ''}" data-f="${esc(x.slug)}">${esc(x.slug)}</span>`).join('')}</div>`;
+    const GR = {}; S.clientes.forEach(x => (x.grupos || [x.slug]).forEach(g => (GR[g] = GR[g] || []).push(x)));
+    let gAt = Object.keys(GR).find(g => GR[g].some(x => x.slug === c.slug));
+    if (grupoCli && GR[grupoCli] && GR[grupoCli].some(x => x.slug === c.slug)) gAt = grupoCli;
+    h += `<div class="chips">${Object.entries(GR).map(([g, L]) => `<span class="chip ${g === gAt ? 'on' : ''}" data-fix="1" data-g="${esc(g)}" data-f="${esc((L.find(x => x.perfil === 'perfil principal') || L[0]).slug)}">${esc(g)}${L.length > 1 ? ` <span style="opacity:.6">${L.length} perfis</span>` : ''}</span>`).join('')}</div>`;
+    if (GR[gAt].length > 1) h += `<div class="chips" style="margin-top:-8px">Perfis: ${GR[gAt].map(x => `<span class="chip ${x.slug === c.slug ? 'on' : ''}" data-fix="1" data-f="${esc(x.slug)}">${esc(x.perfil || x.slug)}</span>`).join('')}</div>`;
     h += `<h2 style="margin:18px 0 6px">${esc(c.nome)}</h2><div class="tags" style="margin-bottom:10px"><span class="tg ok">perfil de vídeo</span>${c.master ? '<span class="tg ok">master (voz, marca, copy)</span>' : '<span class="tg">sem master</span>'}${c.marca ? '<span class="tg ok">marca CSS (motion)</span>' : '<span class="tg">sem marca CSS</span>'}<span class="tg">${esc(c.pasta)}</span></div><p class="intro">${esc(c.intro)}</p>`;
     h += bloco('Cores', c.cores.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap">${c.cores.map(k => `<div style="text-align:center;font-size:12px"><div style="width:64px;height:64px;border-radius:10px;border:1px solid var(--line);background:${esc(k)}"></div>${esc(k)}</div>`).join('')}</div>` : '');
     h += bloco('Filtro de cor (ffmpeg)', c.filtros.map(f => `<pre style="white-space:pre-wrap;word-break:break-all;margin:6px 0"><code>${esc(f)}</code></pre>`).join(''));
@@ -171,7 +196,7 @@ function render(){
     h += bloco('Scripts do perfil', c.scripts.length ? `<div class="tags">${c.scripts.map(x => `<span class="tg">${esc(x)}</span>`).join('')}</div>` : '');
     h += `<h3 style="margin:24px 0 8px">PERFIL.md completo</h3>` + c.secoes.map((x, i) => `<details style="margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px"${i < 2 ? ' open' : ''}><summary style="cursor:pointer;font-weight:600">${esc(x.t)}</summary><div class="d" style="margin-top:8px">${mdh(x.md)}</div></details>`).join('');
   }
-  if (aba === 'componentes') {
+  if (aba === 'cards' && sub === 'componentes') {
     const L = S.componentes.filter(has);
     h += `<div class="grid vert">${L.map(c => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(c.img)}" alt=""></div><div class="body"><div class="t">${esc(c.nome)} <span class="d">· ${esc(c.arq)}</span></div><div class="d">${esc(c.desc)}</div><div class="tags"><span class="tg acc">referência Hypit</span><span class="tg">${esc(c.pasta)}</span></div></div></div>`).join('')}</div>`;
   }
@@ -179,18 +204,22 @@ function render(){
     const L = S.aprovados.filter(has);
     h += `<div class="grid vert">${L.map(x => `<div class="it"><div class="media"><video src="../${esc(x.video)}#t=1.5" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="t">${esc(x.nome)}</div><div class="d">${esc(x.desc)}</div><div class="d" style="margin-top:6px"><b>Como usar:</b> ${esc(x.uso)}</div><div class="tags">${x.publicavel ? '<span class="tg ok">aprovado</span>' : '<span class="tg" style="background:#5a1a22;color:#ffb3bd">ESTUDO · não publicar</span>'}</div></div></div>`).join('')}</div>`;
   }
+  if (aba === 'pecas') {
+    const L = S.pecas.filter(has);
+    h += `<div class="grid">${L.map(p => `<div class="it"><div class="media">${p.video ? `<video src="../${esc(p.video)}" muted loop autoplay playsinline preload="auto" style="background:repeating-conic-gradient(#222 0 25%,#333 0 50%) 0 0/24px 24px"></video>` : p.img ? `<img loading="lazy" src="../${esc(p.img)}" alt="">` : `<div class="sem">sem prévia na pasta<br>${esc(p.tipo)}</div>`}</div><div class="body"><div class="t">${esc(p.nome)}</div><div class="d"><b>Cliente:</b> ${esc(p.cliente)} · ${esc(p.formato)}</div>${p.uso ? `<div class="d"><b>Como usar:</b> ${esc(p.uso)}</div>` : ''}<div class="tags">${selo(p.selo)}<span class="tg">${esc(p.tipo)}</span><span class="tg">${esc(p.pasta)}</span></div></div></div>`).join('')}</div>`;
+  }
   if (aba === 'nossos') {
     const L = S.nossos.filter(has);
-    h += `<div class="grid vert">${L.map(x => `<div class="it"><div class="media"><video src="../${esc(x.video)}#t=1.5" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="t">${esc(x.nome)}</div><div class="d">${esc(x.desc)}</div><div class="tags"><span class="tg ${x.status==='aprovado'?'ok':'acc'}">${esc(x.status)}</span><span class="tg">${esc(x.tipo)}</span><span class="tg">${esc(x.cliente)}</span></div></div></div>`).join('')}</div>`;
-    h += `<p class="intro" style="margin-top:22px">Peças aprovadas na biblioteca: ${S.pecas.map(p => `<b>${esc(p.nome)}</b> (${esc(p.cliente)})`).join(' · ')}</p>`;
+    h += `<div class="grid vert">${L.map(x => `<div class="it"><div class="media"><video src="../${esc(x.video)}#t=1.5" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="t">${esc(x.nome)}</div><div class="d">${esc(x.desc)}</div><div class="tags">${selo(x.selo)}<span class="tg">${esc(x.tipo)}</span><span class="tg">${esc(x.cliente)}</span></div></div></div>`).join('')}</div>`;
+    h += `<p class="intro" style="margin-top:22px">Peças prontas para reusar: aba <span class="lnk" data-go="pecas">Peças aprovadas</span>. Modelos completos: aba <span class="lnk" data-go="aprovados">Estilos aprovados</span>.</p>`;
   }
-  if (aba === 'registro') {
+  if (aba === 'cards' && sub === 'registro') {
     const cont = {}; S.registro.forEach(x => x.tags.forEach(t => cont[tr(t)] = (cont[tr(t)]||0)+1));
     const top = Object.entries(cont).sort((a,b) => b[1]-a[1]).slice(0, 34);
     const L = S.registro.filter(x => has(x) && (!filtro || x.tags.map(tr).includes(filtro))).sort((a,b) => (!!b.video - !!a.video));
     h += chips(top) + `<div class="grid">${L.slice(0, limite).map(x => `<div class="it"><div class="media">${x.poster ? `<img loading="lazy" src="${esc(x.poster)}" alt="">` : `<div class="sem">sem prévia online · ${esc(x.tipo === 'component' ? 'componente' : 'bloco')}</div>`}${x.video ? `<video muted loop playsinline preload="none" data-src="${esc(x.video)}" style="position:absolute;inset:0"></video>` : ''}</div><div class="body"><div class="t">${esc(x.titulo)}</div><div class="d">${esc(x.desc).slice(0, 170)}</div><div class="tags"><span class="tg acc">${x.tipo === 'component' ? 'componente' : 'bloco'}</span>${x.dim ? `<span class="tg">${esc(x.dim)}</span>` : ''}${x.tags.slice(0, 4).map(t => `<span class="tg">${esc(tr(t))}</span>`).join('')}</div></div></div>`).join('')}</div>` + mais(L.length);
   }
-  if (aba === 'cards') {
+  if (aba === 'cards' && sub === 'cards') {
     const tipos = {}; S.cards.forEach(c => { const k = `${c.estilo.replace(/^\d+-/,'')} · ${c.tipo}`; tipos[k] = (tipos[k]||0)+1; });
     const L = S.cards.filter(c => has(c) && (!filtro || `${c.estilo.replace(/^\d+-/,'')} · ${c.tipo}` === filtro));
     h += chips(Object.entries(tipos)) + `<div class="grid">${L.slice(0, limite).map(c => `<div class="it"><div class="media" data-card="../${esc(c.arquivo)}"><div class="sem">${esc(c.tipo)}<br>${esc(c.variante)}</div></div><div class="body"><div class="t">${esc(c.variante || c.id)}</div><div class="d">${esc(c.estilo.replace(/^\d+-/,''))} · ${esc(c.nivel)}</div><div class="d">Textos editáveis: ${esc(c.slots.join(', ') || '-')}</div><button class="btn ver">ver animado</button></div></div>`).join('')}</div>` + mais(L.length);
@@ -198,10 +227,18 @@ function render(){
   if (aba === 'animacao') {
     const mot = [...new Set(S.animacao.map(a => a.motor))].map(m => [m, S.animacao.filter(a => a.motor === m).length]);
     const L = S.animacao.filter(a => has(a) && (!filtro || a.motor === filtro));
-    h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags"><span class="tg acc">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
+    h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags">${selo(a.selo)}<span class="tg">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
+  }
+  if (aba === 'talking') {
+    const T = S.talking || [];
+    const gr = [...new Set(T.map(a => a.grupo))].map(g => [g, T.filter(a => a.grupo === g).length]);
+    const L = T.filter(a => has(a) && (!filtro || a.grupo === filtro)).sort((a, b) => (b.status.startsWith('testado') - a.status.startsWith('testado')));
+    if (S.talking_teste && !filtro && !q()) h += `<div class="grid vert" style="margin-bottom:18px"><div class="it"><div class="media"><video src="../${esc(S.talking_teste)}#t=1.4" controls muted preload="metadata" playsinline></video></div><div class="body"><div class="t">Teste de referência · gancho BNB</div><div class="d">5 efeitos em 8 s com a cor #6BB8D4: palavra de fundo, gráfico de vidro, punch-in, lista, caixa de comentário. Render em 88 s.</div><div class="tags"><span class="tg ok">testado nosso</span></div></div></div></div>`;
+    h += chips(gr) + `<div class="grid vert">${L.map(a => `<div class="it"><div class="media">${a.img ? `<img loading="lazy" src="../${esc(a.img)}" alt="">` : `<div class="sem">sem prévia<br>${esc(a.fx)}</div>`}</div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div>${a.opcoes ? `<div class="d" style="margin-top:6px"><b>Opções:</b> ${esc(a.opcoes)}</div>` : ''}${a.ajuste ? `<div class="d" style="margin-top:6px"><b>Ajuste:</b> ${esc(a.ajuste)}</div>` : ''}<div class="tags"><span class="tg ${a.status.startsWith('testado') ? 'ok' : 'acc'}">${esc(a.status)}</span><span class="tg">${esc(a.fx)}</span><span class="tg">${esc(a.grupo)}</span></div></div></div>`).join('')}</div>`;
   }
   if (aba === 'legendas') {
     const L = S.legendas.filter(has);
+    h += `<h3 style="margin:4px 0 8px">Legendas de perfil (vídeo inteiro, via video-edit-reels)</h3><div class="wrap" style="margin-bottom:22px"><table><tr><th>Estilo</th><th>Visual</th><th>Cliente</th><th>Onde</th></tr>${SL.filter(has).map(l => `<tr><td><b>${esc(l.nome)}</b> <span class="tg ok">aprovado nosso</span></td><td>${esc(l.visual)}</td><td>${esc(l.cliente)}</td><td><code>${esc(l.onde)}</code></td></tr>`).join('')}</table></div><h3 style="margin:0 0 8px">Legenda atrás da pessoa (gancho e frase-chave, via video-motion-hf receita 1)</h3>`;
     h += `<div class="wrap"><table><tr><th>Estilo</th><th>Superfície</th><th>Voz</th><th>Quando usar</th><th>Cena</th></tr>${L.map(l => `<tr><td><b>${esc(l.nome)}</b>${l.testado ? ' <span class="tg ok">testado</span>' : ''}</td><td>${esc(l.superficie)}</td><td>${esc(l.voz)}</td><td>${esc(l.quando)}</td><td>${esc(l.cena)}</td></tr>`).join('')}</table></div>`;
   }
 
@@ -236,8 +273,9 @@ function render(){
   }
   if (aba === 'transicoes') {
     h += `<div class="wrap"><table><tr><th>Aprovadas entre takes</th><th>Cliente</th></tr><tr><td>Dissolução 0,3 s sem som</td><td>BNB CONNECT</td></tr><tr><td>Fadeblack 0,4 s</td><td>VEM PRA EUROPA</td></tr><tr><td>Dissolução 0,4 s</td><td>CAROL</td></tr><tr><td>Corte seco dentro da fala</td><td>todos</td></tr></table></div>
-      <p class="intro" style="margin-top:18px">Famílias de transição de motion com código (biblioteca-motion/transicoes/referencia). Prévias em movimento: aba Blocos prontos, filtro "transição" (${S.registro.filter(x => x.tags.includes('transition')).length} itens).</p>
+      <p class="intro" style="margin-top:18px">Famílias de transição de motion com código (biblioteca-motion/transicoes/referencia). Prévias em movimento: aba Cards e blocos, vista Blocos prontos HyperFrames, filtro "transição" (${S.registro.filter(x => x.tags.includes('transition')).length} itens).</p>
       <div class="chips">${S.transicoes.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+    h += `<h3 style="margin:24px 0 8px">Dicionário de transições (nome + pedido pronto)</h3><div class="grid">${TM.filter(has).map(m => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(m.img)}" alt=""></div><div class="body"><div class="t">${esc(m.nome)}</div><div class="d">${esc(m.sig)}</div><div class="d" style="margin-top:6px"><b>Como pedir:</b> ${esc(m.ped)}</div><div class="tags"><span class="tg">${esc(m.cat)}</span><span class="tg">#${esc(m.id)}</span></div></div></div>`).join('')}</div>`;
   }
   $('#main').innerHTML = h; bindChips(); ligarAbas();
   document.querySelectorAll('.it').forEach(hoverVideo);
@@ -260,6 +298,7 @@ function render(){
     };
   });
 }
+window.onhashchange = () => { const h = location.hash.slice(1); if (h && h !== aba) { aba = VELHAS[h] ? VELHAS[h][0] : h; if (VELHAS[h] && VELHAS[h][1]) sub = VELHAS[h][1]; if (!ABAS.find(a => a[0] === aba)) aba = 'comecar'; filtro = null; render(); } };
 render();
 </script>
 </body>

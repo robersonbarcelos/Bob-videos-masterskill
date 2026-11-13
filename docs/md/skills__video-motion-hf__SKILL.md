@@ -29,6 +29,7 @@ Motor: `BOB-videos/motor-hyperframes` (CLI 0.8.145 fixado). Projetos: `BOB-video
 | Música mais presente sem brigar com a voz | `receitas/5-musica-carve.md` | em validação |
 | Vitrine, produto, imóvel no ritmo da música | `receitas/6-ritmo-batida.md` | peça independente |
 | **Arsenal ONE TAKE** (sempre disponível, comercial ok): transformar, atravessar, câmera operador, dividir/juntar, cursor causa + gate `scripts/continuidade.py` | `biblioteca-motion/arsenal-one-take/DINAMICAS.md` | camada em qualquer motion |
+| **Talking Head Effects**: efeito pronto que segue o rosto de quem fala (palavra de fundo, gráfico de vidro, checklist, punch-in, comentário, órbita). Não é HyperFrames: motor Python próprio. Efeito que o motor não tem (3D, marca muito específica) se recria aqui pela receita 2 ou 3 | `ferramentas/talking-head-effects/LEIA-ME-CENTRAL.md` + gate GT em `biblioteca-motion/talking-head-effects/GUIA.md` | depois do `reels.py render`, trecho sem legenda queimada |
 | **Lançamento de site ou produto** (15-25 s, interface real, tons, batidas, capa no quadro 0, texto do post) | `receitas/8-lancamento.md` | peça independente |
 | **ONE TAKE**: plano-sequência, cada cena nasce da anterior, câmera operador (estudo, sem publicação) | `receitas/7-one-take.md` | peça independente |
 

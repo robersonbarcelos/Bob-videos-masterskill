@@ -26,6 +26,11 @@ Link/arquivo: · copy-qa-sms: ok · fact-check: ok
 | tempo | fala | aparece | dinâmica (o que carrega) | peça | som |
 |---|---|---|---|---|---|
 
+## GT · Talking Head Effects (só vídeo com pessoa falando para a câmera)
+| tempo | frase | efeito | na palavra | o espectador passa a acreditar que | dado real | ênfase |
+|---|---|---|---|---|---|---|
+Cor de destaque do perfil: · Efeitos com ajuste pendente (interface em inglês): · Quadros de conferência aprovados em:
+
 ## GV · Voz e dublagem
 Voz: gravada / ElevenLabs Diego / VoiceStudio / outro · Idioma(s): · Dublagem: não / só áudio · Autorização de clonagem: 
 
@@ -33,7 +38,7 @@ Voz: gravada / ElevenLabs Diego / VoiceStudio / outro · Idioma(s): · Dublagem:
 `PLANO-BROLL.md` · voce: · banco: · ambos: · produzido: · BRIEF do get-brolls gerado: s/n · clipes aprovados:
 
 ## Gates de saída
-- [ ] reels.py qa  - [ ] verificar_som  - [ ] música 2 mixes  - [ ] continuidade ≥ 0,75  - [ ] look.py  - [ ] hf.py check  - [ ] copy-qa na tela  - [ ] comparador (cliente)
+- [ ] reels.py qa  - [ ] verificar_som  - [ ] música 2 mixes  - [ ] continuidade ≥ 0,75  - [ ] look.py  - [ ] hf.py check  - [ ] copy-qa na tela  - [ ] comparador (cliente)  - [ ] GT: rosto livre, zonas do Reels, marca e dado real
 
 ## Consultado na biblioteca (G3, obrigatório)
 - Peças/estilos aprovados que servem: 

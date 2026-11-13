@@ -13,6 +13,15 @@ Base: object-separation do Barty-Bart/motion-graphics (MIT), adaptado para Windo
 - **Regras:** começar por ~20 quadros; vídeo com fps constante; objeto precisa aparecer no quadro inicial; se a máscara "vazar", adicionar ponto 0 no que vazou.
 - **Teste aprovado de referência:** `teste-monaco/texto_atras_da_tenda.mp4` (MÔNACO no céu atrás da tenda, câmera em movimento).
 
+## talking-head-effects/ · 51 efeitos sobre pessoa falando (absorvido 12/11/2026)
+Base: claude-video-effects de Vibha Ramprakash (MIT). Segue o rosto (YuNet) e recorta a pessoa (MediaPipe) para pôr palavra, card ou reels atrás da cabeça.
+- **Para quê:** vídeo com fala para a câmera (BNB, Carol, Servitec, Intus): palavra de fundo, gráfico de vidro com número subindo, checklist, punch-in, holofote, caixa de comentário, órbita de reels.
+- **Ambiente isolado:** `.venv` desta pasta (Python 3.13 + numpy, opencv, pillow, mediapipe). Apagar `.venv` remove tudo.
+- **Uso:** `PYTHONUTF8=1 .venv/Scripts/python scripts/fx.py --plan plano.json base.mp4 check.png --still 1.4,3.6` (conferência) e depois o mesmo com `saida.mp4` (render). Detalhe em `talking-head-effects/LEIA-ME-CENTRAL.md`.
+- **Velocidade medida:** 8 s de vídeo 1080x1920 com 5 efeitos = 88 s.
+- **Regras e gate GT:** `biblioteca-motion/talking-head-effects/GUIA.md` (qual efeito para qual frase, zonas do Reels, marca do cliente). Lista em `biblioteca-motion/talking-head-effects/efeitos.json`, vitrine na aba Talking Head Effects.
+- **Teste de referência:** `talking-head-effects/teste-bnb/teste_bnb_5_efeitos.mp4` (gancho da BNB, cor #6BB8D4).
+
 ## comparador/ · antes e depois para aprovação
 Base: compare.html do Barty-Bart (MIT), traduzido.
 - `python gerar.py <antes.mp4> <depois.mp4> <pasta> ["rótulo antes"] ["rótulo depois"] --titulo "..." --sub "..." --marcas '[[ini,fim,"nome","descrição"],...]'`

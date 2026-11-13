@@ -39,7 +39,7 @@ Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vende
 | Tipo | Rota | Gates próprios |
 |---|---|---|
 | A · Edição de vídeo gravado | **video-edit-reels** | erros/takes, legenda, plano de B-roll, música 2 mixes, `reels.py qa` |
-| B · Edição + motion (cards, legenda atrás, overlays) | video-edit-reels → **video-motion-hf** | A + 3 variações de motion + `hf.py check` |
+| B · Edição + motion (cards, legenda atrás, overlays, **Talking Head Effects**) | video-edit-reels → **video-motion-hf** e/ou `ferramentas/talking-head-effects` | A + 3 variações de motion + `hf.py check` + **gate GT** quando houver efeito sobre a pessoa |
 | C · Motion do zero (sem filmagem): MOTION CARROSSEL ACHEI, explainer, anúncio, notícia | **video-motion-hf** (receita 4) | voz, legenda, `look.py`, **continuidade.py ≥ 0,75**, música 2 mixes |
 | D · Animação ilustrada / personagem | **bob-animacoes** (animate · opuscar · hand-drawn · personagens) | folha de quadros, trilha, `verificar_som` |
 | E · B-roll de colagem (metáfora de 5 s) | `broll-colagem/LEIA-ME.md` (IA, pago) | 3 portões próprios (metáfora → imagem → vídeo) |
@@ -75,11 +75,11 @@ jogadas (`python biblioteca-motion/jogadas/consultar.py --momento <hook|proof|tu
 cards do `02-vidro-escuro`/`01-papel-explicativo` · `arsenal-one-take/DINAMICAS.md` · `curvas/CURVAS.md` · sons (`sons/arsenal/arsenal.json`, `sons/cc0-kenney/`).
 Sem essa lista, o G3 não está feito.
 **Sempre** abrir a biblioteca HTML para o usuário (servidor 8770 + navegador na aba indicada pela rota, ou `SendUserFile` do `catalogo/index.html` se o navegador não estiver disponível) e só então sugerir.
-Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usuário olhando o HTML. Abas por rota:
-- Edição: perfil do cliente + aba **Legendas** + **Peças**.
-- Motion: abas **Nossos testes** (formatos aprovados), **Cards**, **Blocos HyperFrames**, **Curvas**, **Jogadas**, **Transições**.
-- Animação: aba **Animação** (estilos dos motores) e **Inspirações** (703 vídeos com prompt). Estética retrô/gamer: filtro **pixelfx** na aba Animação (244 efeitos em pixel art, `BOB-ANIMACOES/pixelfx`, render `node tools/render.mjs <id> --gif`).
-- **Lançamento de produto (rota I):** além das abas de Motion, mostrar o filtro **huashu-motion** na aba Animação (12 modelos: keynote-ui, ui-space, object-3d, kinetic-type, finance-chart, vox-collage...). Oferecer o modo dele como uma das 3 opções: 3 direções propostas a partir do produto, trilha escrita como partitura com marcas por cena (corte cai na batida), e revisão no editor de apontar no quadro (`BOB-ANIMACOES/huashu-motion/skills/huashu-motion/SKILL.md`). O render final continua no HyperFrames.
+Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usuário olhando o HTML. A biblioteca tem 5 seções (reorganizada 13/11/2026): **Começar** (formulário + rotas e gates) · **Nosso** (Estilos aprovados, Peças aprovadas, Clientes, Testes) · **Peças para o vídeo** (Legendas, Talking Head Effects, Cards e blocos, Transições, Sons) · **Animação** (Estilos por motor, Inspirações) · **Como mover** (Curvas, Jogadas, Dicionário de movimentos). Cada item tem selo de origem (aprovado nosso, testado nosso, referência externa, estudo): referência externa nunca vai para cliente sem virar peça nossa. Abas por rota (sempre olhar **Nosso** primeiro):
+- Edição: perfil do cliente (aba **Clientes**) + **Peças aprovadas** + **Legendas** (perfis e legenda atrás da pessoa). Vídeo com pessoa falando para a câmera: mostrar também a aba **Talking Head Effects** (51 efeitos que seguem o rosto; os "testado nosso" primeiro) e seguir o gate GT.
+- Motion: **Estilos aprovados**, **Peças aprovadas**, **Cards e blocos** (vistas: Cards da biblioteca, Blocos HyperFrames, Componentes Hypit), **Transições**, e na seção Como mover **Curvas**, **Jogadas** e **Dicionário de movimentos**.
+- Animação: aba **Estilos por motor** (filtro por motor) e **Inspirações** (703 vídeos com prompt). Estética retrô/gamer: filtro **pixelfx** na aba Estilos por motor (244 efeitos em pixel art, `BOB-ANIMACOES/pixelfx`, render `node tools/render.mjs <id> --gif`).
+- **Lançamento de produto (rota I):** além das abas de Motion, mostrar o filtro **huashu-motion** na aba Estilos por motor e o grupo **Site e interface (rota I)** do Dicionário de movimentos (12 modelos: keynote-ui, ui-space, object-3d, kinetic-type, finance-chart, vox-collage...). Oferecer o modo dele como uma das 3 opções: 3 direções propostas a partir do produto, trilha escrita como partitura com marcas por cena (corte cai na batida), e revisão no editor de apontar no quadro (`BOB-ANIMACOES/huashu-motion/skills/huashu-motion/SKILL.md`). O render final continua no HyperFrames.
 Se o usuário trouxer referência: **`python ferramentas/ler-referencia/ler_referencia.py <video> <projeto>/referencia`** (grade legendada, cortes, eventos, ritmo, paleta, ficha ANALISE.md) + `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
 
 ## G4 · Gancho de 3 segundos (obrigatório)
@@ -113,6 +113,7 @@ Para edição: mapa cena → take + plano de B-roll por minutagem. **B-roll de b
 10. **Nunca dissolve simples entre dois layouts cheios:** o antigo sai, depois o novo entra (ou passa pelo fundo).
 11. **Capa:** melhor quadro parado gravado como quadro 0 do MP4 (miniatura certa em toda plataforma).
 12. Música com batidas: `scripts/batidas.py`; momentos principais nos pontos fortes. Efeitos CC0 em `sons/cc0-kenney/`.
+13. **Pessoa falando para a câmera:** cada efeito sobre ela tem a frase que o justifica e o que o espectador passa a acreditar; um efeito por frase; nada cobre o rosto nem cai nas zonas proibidas do Reels (gate GT).
 
 ## G7 · Plano visual por escrito (motion, animação, lançamento: obrigatório)
 Antes de escrever qualquer código de cena: para **cada cena**, 2 ou 3 ideias de motion no modelo de `GATE-MOTION-QUALIDADE.md`
@@ -124,6 +125,16 @@ câmera viva, hierarquia, camadas de vida, som casado, respiro da fala 3,0-3,4 p
 ## G8 · Quadros-chave antes do render (obrigatório)
 `hf.py snapshot` (ou folha do motor) com 1 quadro por cena, já com personagem/legenda compostos, em uma folha. PARAR e pedir aprovação.
 Só depois: render completo, som e gates de saída.
+
+## GT · Gate Talking Head Effects (obrigatório quando o vídeo tem pessoa falando para a câmera e vai levar efeito)
+Efeitos que seguem o rosto e passam atrás da cabeça (palavra de fundo, gráfico de vidro, checklist, punch-in, caixa de comentário, órbita de reels). Motor: `ferramentas/talking-head-effects/` (51 efeitos, uso em `LEIA-ME-CENTRAL.md`). Regras completas: `biblioteca-motion/talking-head-effects/GUIA.md`. Vitrine: aba **Talking Head Effects**. Vale nas rotas A e B; não vale em vitrine sem pessoa, portfólio nem motion do zero.
+1. **Plano de efeitos** junto do G6, uma linha por efeito: `tempo · frase · efeito · na palavra · o espectador passa a acreditar que ___ · dado real · evento de ênfase`. Um efeito por frase no máximo; linha sem "passa a acreditar" = efeito sai. Tipo de frase define o efeito: prova pede número, opinião pede palavra atrás da cabeça, lista pede estrutura, virada pede câmera.
+2. **Teste da ideia genérica:** tampar o nome do cliente; se qualquer criador usaria o mesmo efeito na mesma frase, trocar a ideia.
+3. **Tempo:** o efeito pousa 2 quadros antes da palavra ser ouvida; um evento de ênfase por efeito; punch-in sutil 1 → 1,06 a 1,08 em 5 quadros; zoom nunca passa de 2x; nada parado, sem flash.
+4. **Zonas do Reels (1080x1920):** nada em y 0 a 250, y 1536 a 1920 nem x > 940 entre y 864 e 1536; herói entre y 400 e 1300; nunca cobrir o rosto (card abaixo do queixo ou ao lado, texto alto vai atrás da cabeça).
+5. **Marca:** `color` do PERFIL.md, texto PT-BR com copy-qa, número real do cliente. Efeito com interface em inglês ou de outra marca (campo `ajuste` em `efeitos.json`) só vai para entrega depois de ajustado.
+6. **Ordem:** quadros de conferência (`fx.py --still`) do efeito mais difícil primeiro, sozinho → PARAR → folha com todos (vale como G8) → PARAR → render → som do arsenal e legenda do perfil (o motor não põe) → auto-revisão do GUIA §6 → gates de saída.
+Registrar no BRIEFING.md (seção GT). Efeito aprovado: seção "Motion" do PERFIL.md do cliente e status "testado nosso" em `efeitos.json`.
 
 ## GV · Gate de voz e dublagem (obrigatório)
 Pergunta: **o vídeo precisa de voz que não foi gravada, ou de outro idioma?** Antes, olhar a seção "Voz de narração" do PERFIL.md do cliente: se já tem voz aprovada, usar a dele.
@@ -170,6 +181,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 | Look (vazio, deriva, final parado) | `skills/video-motion-hf/scripts/look.py` | motion |
 | Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
 | Copy na tela | `copy-qa-sms` | todos |
+| Talking Head Effects: rosto livre, zonas do Reels, marca do cliente, dado real | folha de `fx.py --still` + auto-revisão de `biblioteca-motion/talking-head-effects/GUIA.md` §6 | vídeo com efeito sobre a pessoa |
 | Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
 Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final salvo** (ENTREGA-MODELO.md §3b). Toda entrega segue `ENTREGA-MODELO.md` (vídeo dentro da conversa: copiar para a pasta da sessão, `SendUserFile` em render, título `vN`, "O que mudou", o que foi e não foi conferido).
 
