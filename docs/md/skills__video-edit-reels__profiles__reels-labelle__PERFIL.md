@@ -26,6 +26,28 @@ eel.py` (Python + PIL + ffmpeg). Os primeiros 3,8 s são a própria capa padrão
 ## CTA das legendas de post (decisão do Diego, 27/10/2026)
 A legenda fecha com o mesmo CTA do último cartão dos vídeos LA BELLE: "Um banheiro, como o banheiro da sua casa, pelo tempo que você precisar." + "Atendemos todo o Brasil" + WhatsApp (11) 95223-2817 + banheiroslabelle.com.br.
 
+## TikTok / Reels / Shorts: Bertolotti e FIERGS (aprovados em 05/11/2026)
+Projetos em `BOB-videos/clientes/labelle/projetos/2026-11-05_tiktok-bertolotti` (26,8 s, estilo 2 tipográfico rápido) e `2026-11-05_tiktok-fiergs` (33,9 s, estilo 1 capa padrão). Motor: `fonte/reel.py` (`python -X utf8 reel.py rest|fiergs [still]`), um só arquivo, mesmo para os dois estilos. Música gerada pela API do ElevenLabs (`/v1/music`, instrumental, chave em BOB-videos/.env): `rest_B` e `fiergs_C`, normalizadas (loudnorm -14) e baixadas 1,5 dB no fim (o AAC voltava a 0 dB).
+- **Gancho sempre sobre card fosco** (vidro desfocado + tom petróleo, borda dourada fina): pedido do Diego nos dois vídeos, função `frost()`.
+- **Legenda descreve o que a imagem mostra** e a LA BELLE nunca aparece como "os sanitários do evento": usar "LA BELLE: opção de banheiro com conforto" (o totem de sanitários é da marca do evento).
+- **Citar sempre local e nome:** restaurante "Armazém Bertolotti · Extrema MG"; FIERGS abre na fachada, mostra a entrada com o nome do evento (55ª Convenção Nacional Unimed), pílula fixa "FIERGS · PORTO ALEGRE" ao lado da logo e rota SP → POA com contador até 1.100 km.
+- **Evitar:** trailer Mônaco e marca Mônaco, selo Tripadvisor, rostos de criadoras, legendas queimadas de terceiros, data do celular nas fotos (cortar o rodapé).
+- **Margem TikTok:** legendas acima de y 1506; logo no padrão (base y 1640).
+
+## Porte dividida em 2 vídeos: Escada e Içamento (aprovados em 06/11/2026)
+O cliente pediu para desmembrar o reel "Subiu pela escada. Desceu pelo ar." em dois posts independentes, **sem dizer que foi o mesmo evento** (evita a dúvida "por que não desceu pela escada?"; o motivo real, não divulgar: alguém do evento achou a escada perigosa e pagou pelo içamento). Projetos em `BOB-videos/clientes/labelle/projetos/2026-11-06_tiktok-porte-escada` (35,2 s) e `..._tiktok-porte-icamento` (27,1 s); motor `fonte/reel.py` (modos `escada` e `icamento`, mesma base do FIERGS). Músicas da pasta `MUSICAS PARA USAR/mais rock`: escada = alexguz-heavy-machine-indie, içamento = damhall-biker-trail.
+- **Ganchos aprovados:** escada "Precisa de um banheiro e o acesso é só por escada? Nós levamos até você."; içamento "Prédio, sacada ou terraço? Nós içamos o banheiro até você." (içamento tratado como chegada e saída, não só desmobilização).
+- **Regra de separação:** nenhum trecho repetido; fora do içamento a laje, o painel de cubos e as cabines com LED; fora da escada a fachada de vidro, o terraço com guincho e o caminhão; a calçada com paleteira (`23.13.30`, `17.19.03`) fica fora dos dois; sem datas, sem Metria 624.
+- **Material-chave:** a subida de verdade está em `ok 11\...2026-10-24 at 17.19.02.mp4` (208 s, equipe com o módulo no vão da escada). O içamento visto de cima está em `OK 09\...23.13.32 (2).mp4`. O reel misto antigo (`LABELLE_REEL_PORTE_v2`) foi substituído por esses dois.
+- **Pendente:** o cliente vai mandar outro vídeo de içamento; se mostrar um módulo subindo, o "até você" do gancho fica honesto.
+
+## YouTube horizontal: Rei Charles, dois aniversários (aprovado em 08/11/2026)
+Primeiro vídeo 16:9 (1920x1080, 1 min 40 s) da LA BELLE. Projeto `BOB-videos/clientes/labelle/projetos/2026-11-07_youtube-rei-charles`, motor `fonte/youtube.py` (Python + PIL + ffmpeg, modo `still` gera a folha de quadros). Conceito: curiosidade primeiro (matéria da CNN Brasil), virada em dois golpes ("Tá, mas onde a LA BELLE entra nessa história?" e "E a LA BELLE esteve presente"), evento no consulado britânico em SP no final. Sem narração; música realeza_A gerada no ElevenLabs (90 s, estendida por acrossfade).
+- **Texto em blocos de 3 a 4 linhas** (30 a 50 palavras) em card fosco no rodapé, linhas entrando por ordem de leitura; frases soltas não contextualizam. Gancho e virada em card fosco central.
+- **Só mídia livre**, sem pedir autorização: Wikimedia OGL e CC BY (evitar CC BY-SA e fotos com outras figuras fora de contexto, como o Biden) e Pixabay. Créditos NÃO vão no cartão final: vão na descrição (`CREDITOS_PARA_DESCRICAO.md`). YouTube de terceiros só com autorização.
+- **Discrição do cliente:** não citar o cônsul nem a residência; dizer "consulado britânico em São Paulo". Cortar as legendas queimadas do vídeo do cliente (20 a 28% do topo). Sem içamento nesse vídeo.
+- **Fato:** usar a versão da CNN (aniversário real em 14 de novembro, oficial em junho por causa do clima, tradição atribuída a George II em 1748); a explicação "quando nasce e quando é coroado" do áudio do cliente não confere.
+
 
 ## YouTube INSTITUCIONAL 16:9 (aprovado em 10/11/2026, V4, 1 min 11 s)
 Projeto `clientes/labelle/projetos/2026-11-10_youtube-institucional` (final em `entregas/LABELLE_INSTITUCIONAL_V4.mp4`). Vídeo que apresenta a empresa para quem não conhece, ordem: marca, conceito, módulo, modelos, versões, acesso, eventos, contato. **Exceção ao "sem narração": este formato TEM narração** (pedido do Diego).

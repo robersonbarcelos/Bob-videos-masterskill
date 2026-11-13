@@ -1,6 +1,6 @@
 ---
 name: bob-animacoes
-description: "Rota da central BOB-videos: o pedido de vídeo entra pelo orquestrador bob-videos (briefing G0-G6) e chega aqui já com BRIEFING.md; se chamada direto, rodar antes os portões da bob-videos. BOB-ANIMAÇÕES: animações ILUSTRADAS desenhadas em código (canvas/WebGL), sem filmagem: explainer, 'história de X', lista, missão, notícia animada, filme curto. Dois motores: animate (7 estilos: pixel, isométrico, papel, nanquim, risografia, esboço, matemática) e opuscar (43 estilos de cinema: HD-2D 3D, infográfico isométrico, pixel RPG, keynote escura, dataviz, quadro branco, produto em vidro 3D, aquarela, anime 80, xilogravura...), ou num estilo novo criado a partir de referências. Trilha sonora gerada em código, narração opcional sincronizada palavra a palavra, exporta 9:16, 1:1, 4:5 e 16:9 da mesma peça. Usar quando pedirem animação ilustrada, desenho animado explicativo, vídeo da Intus HUB AI News em pixel/isométrico, ou vídeo sem pessoa com cara de ilustração. NÃO é para editar filmagem (video-edit-reels) nem para cards/motion sobre vídeo gravado (video-motion-hf)."
+description: "Rota da central BOB-videos: o pedido de vídeo entra pelo orquestrador bob-videos (briefing G0-G6) e chega aqui já com BRIEFING.md; se chamada direto, rodar antes os portões da bob-videos. BOB-ANIMAÇÕES: animações ILUSTRADAS desenhadas em código (canvas/WebGL), sem filmagem: explainer, 'história de X', lista, missão, notícia animada, filme curto. Dois motores: animate (7 estilos: pixel, isométrico, papel, nanquim, risografia, esboço, matemática) e opuscar (66 estilos de cinema, atualizado 10/11/2026: HD-2D 3D, infográfico isométrico, pixel RPG, keynote escura, dataviz, quadro branco, produto em vidro 3D, aquarela, anime 80, xilogravura...), ou num estilo novo criado a partir de referências. Trilha sonora gerada em código, narração opcional sincronizada palavra a palavra, exporta 9:16, 1:1, 4:5 e 16:9 da mesma peça. Usar quando pedirem animação ilustrada, desenho animado explicativo, vídeo da Intus HUB AI News em pixel/isométrico, ou vídeo sem pessoa com cara de ilustração. NÃO é para editar filmagem (video-edit-reels) nem para cards/motion sobre vídeo gravado (video-motion-hf)."
 metadata:
   version: 1.0.0
 ---
@@ -22,7 +22,7 @@ Incidente 16/10/2026: 3 testes feitos "à mão" em canvas/three.js, fora dos mot
 | Pedido | Motor | Por quê |
 |---|---|---|
 | Peça curta (até ~30 s), estilos simples, vários formatos (9:16, 1:1, 16:9) da mesma peça | **animate** (`skill-animate/`) | fluxo com gates e exportação multi-formato prontos |
-| Qualidade de cinema, 3D, infográfico, filme de 30 s a vários minutos, narração e trilha elaboradas | **opuscar** (`opuscar/`) | 43 estilos com guia de direção cada; render mais rápido que tempo real |
+| Qualidade de cinema, 3D, infográfico, filme de 30 s a vários minutos, narração e trilha elaboradas | **opuscar** (`opuscar/`) | 66 estilos com guia de direção cada (novos em 10/11/2026: visual-investigation, briefing-board, caption-news, news-package, countdown, satellite-briefing, circuit-board, data-physical, desktop-flythrough, kino-montage e outros); render mais rápido que tempo real |
 | Desenho à mão (nanquim, lápis, risografia, serigrafia), personagem com poses, **rabiscos animados sobre FOTO REAL de produto/objeto do cliente** | **hand-drawn** (`hand-drawn/`) | doodle sobre foto testado com o trailer da Mônaco (`pieces/monaco-doodle`) |
 | Intus HUB AI News | opuscar `hd-2d` (pixel em diorama 3D) ou `iso-infographic` como base do estilo Intus | mais próximos do pixel art isométrico aprovado |
 
@@ -33,7 +33,8 @@ Incidente 16/10/2026: 3 testes feitos "à mão" em canvas/three.js, fora dos mot
 | `pieces/<cliente>-<peca>/` | cada animação (piece.json, src/, renders/) |
 | `styles/` | estilos NOSSOS criados a partir de referências (ex.: `intus-pixel-isometrico`) |
 | `node_modules/` | Playwright 1.58.0 (usa o Chromium já instalado no PC, sem download) |
-| `opuscar/` | motor 2 (github.com/lemomo-ai/lemo-opuscar, MIT): `styles/<estilo>/STYLE.md` (guia), `DIRECTOR.md`, `TECHNIQUE.md`, `core/` (render, áudio, TTS) |
+| `opuscar/` | motor 2 (github.com/lemomo-ai/lemo-opuscar, MIT): `styles/<estilo>/STYLE.md` (guia), `DIRECTOR.md`, `TECHNIQUE.md`, `core/` (render, áudio, TTS). Atualizar com `git pull --ff-only` + `pip install -r requirements.txt` + `npm install` |
+| `mg-styles-15/` | referência (github.com/Vincentwei1021/mg-styles-15, MIT): 15 estilos de motion (pixel art, HUD cyberpunk, synthwave/VHS, variety captions 9:16, sticker explainer, liquid, bauhaus...), cada um com filme de 10 s (`videos/`), prompt (`prompts/`, em chinês), código (`demos/`, contrato `window.renderAt(t)`) e `rubric.md` (régua de avaliação por IA). Usar como referência e ponto de partida, renderizando no contrato do opuscar |
 | `testes-opuscar/` | renders de teste (infográfico isométrico, HD-2D) |
 
 ## opuscar no Windows (testado 10/10/2026, roda nativo, SEM WSL)

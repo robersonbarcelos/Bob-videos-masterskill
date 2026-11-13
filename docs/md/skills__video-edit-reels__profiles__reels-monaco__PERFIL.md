@@ -57,6 +57,24 @@ Diferenças em relação aos JSONs de 29/10 (Moldura com fade): moldura minha x 
 
 - **JSONs com o recuo do Diego (30/10/2026, versão final):** o desenho do JSON original ficou igual; só mudaram as medidas para o encaixe (card x 108 a 970, y 383 a 1585; moldura na borda do card; textos a partir de x 176; na Bordas a tipografia acompanhou o card 80% menor). Lição: o GPT ignorou coordenadas em pixel soltas e deixou o card crescer (moldura x 42 a 1039, y 243 a 1789); por isso o recuo também aparece em frase na instrução, em pixel e em porcentagem. Gerador: `scripts/gerar_json_capas_v3.py`.
 
+## Reels Halloween (aprovado em 08/11/2026)
+Festa de Halloween em condomínio em Alphaville (cliente pediu: não escrever "Tamboré 2", é grife). Projeto `BOB-videos/clientes/monaco/projetos/2026-11-08_reel-halloween` (38,3 s, `entregas/MONACO_REEL_HALLOWEEN_v1.mp4`). Mesmo motor do Adzep/Coopama: `fonte/spec_halloween.py` + `cfg_halloween.py` + `montar_base.py` (cortes secos) + `gerar_overlay_halloween.py` (cópia do gerar_overlay com relâmpago e morcegos) + render HyperFrames em WebM + overlay (re-encodar com crf 20: o padrão crf 17 gera 165 MB).
+- **Gancho:** "Num Halloween, o terror fica na festa. Com a Mônaco, o banheiro não assusta ninguém." (versão do Diego; "festa" no lugar de "decoração"). Capa = **vídeo de stock livre** (Pixabay 183481) para contextualizar o Halloween, e só depois os materiais da festa.
+- **Transições de assinatura:** relâmpago branco no corte para o trailer; morcegos (SVG) cruzando a tela antes do cartão final. Palavra gigante HALLOWEEN a 124 px (150 px encostava na moldura).
+- **Música:** halloween_A (ElevenLabs, instrumental, ~110 bpm), sem alinhar cortes à batida.
+- **Material:** vídeos de celular 474x850 (sem interior de banheiro); a placa do trailer aparece legível na cena final; foto dos esqueletos vira clipe com zoom lento (`preparar.py`).
+- **Capas JSON** (recuo 4:5, só na capa em imagem): `fonte/CAPA_REELS_MONACO_HALLOWEEN_1_bordas.json` e `_2_moldura_fade.json`, adaptadas dos templates Coopama; ainda não testadas no GPT.
+
+## YouTube 16:9 Mônaco (aprovados em 10/11/2026: Gaviões 57 anos e Festa junina)
+- Motor: `clientes/monaco/projetos/2026-11-09_youtube-*/fonte/yt_monaco.py` + `spec_*.py` (painéis triplo/duplo para clipes verticais, blocos foscos com texto revelado, música com ducking sobre som ambiente, cartão final padrão, logo desde a capa).
+- Gaviões: corte forte inicial, capa com o gancho, drone + palco, trailer, fotos, volta da emoção. Música El Equipo Del Norte com ambiente da torcida nos trechos de impacto.
+- Festa junina: intro com stock (Pixabay/Freepik FP49), gancho em 3 batidas, roça x rua, tela final com os dois trailers. Freepik pede crédito na descrição.
+- Regras: clipe `22.39.36` da pasta da fazenda é do Bertolotti (não usar); o trailer da roça só aparece nos 3 s iniciais de `22.54.55 (1)`; sem close de crianças; sem data do evento.
+- Capas YouTube 1280x720: azul #100C43 e dourado #FFBD59, Cinzel, faixa útil de 64 px, nada sob o relógio do canto inferior direito.
+
+## TikTok 9:16 Mônaco: agro e locais difíceis (aprovados 10/11/2026)
+Motor `clientes/monaco/projetos/2026-11-10_tiktok-agro/fonte/tt_monaco.py` + `spec_*.py` (moldura dourada, clipes sobre fundo desfocado, loudnorm em 2 passos). Regras do Diego: card grande SÓ no gancho (até ~1,9 s); legendas compactas de 1 linha no terço inferior sem cobrir a cena; diversificar takes (2 a 2,5 s cada, nunca repetir o mesmo plano 2 a 3 vezes); mostrar bastidores (leilão rolando, pessoas da Coopama, interior do banheiro: geral, pia, kit); som ambiente vazando com a música abaixando; cortar silêncio inicial da música. Chapada: "LENÇÓIS · CHAPADA DIAMANTINA, BA", nunca citar Globo nem filmar vans com logo. Finais: `MONACO_TIKTOK_AGRO_V2.mp4` (música country A ElevenLabs), `MONACO_TIKTOK_LUGARES_DIFICEIS_V2.mp4` (frostime-adrenaline, ss 1.85).
+
 
 ## Templates de capa (JSON)
 Índice completo em `templates/LEIA-ME-CAPAS.md`: 9:16 com recuo 4:5 (bordas e moldura fade) e YouTube 16:9 (Gaviões e Festa junina, bordas e moldura fade).
