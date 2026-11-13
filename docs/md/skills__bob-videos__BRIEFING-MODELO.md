@@ -11,16 +11,24 @@ Rota/skill:
 ## G2 · Formato
 Proporção: · Duração: · Plataforma: · Narração: · Legenda: · CTA: · Prazo:
 
+## GN · Narrativa (bob-storytelling)
+Pergunta dramática: ·
+3 ângulos finalistas (teste de previsão): 1. · 2. · 3. · Escolhido:
+Formato N: · Tipo de virada (antes → depois):
+Esqueleto (% de tempo por bloco):
+Pesquisa em camadas (o quê · como · por quê · o que custou · detalhe humano, com fonte):
+Teste de retenção: __/20 · bob-copy-qa: ok/pendente · Legenda do post (bob-legenda):
+
 ## G3 · Estilo (da biblioteca)
 Opção escolhida (aba + item): · Referência externa (mecanismo copiado):
 
 ## G4 · Gancho (3 s)
 | # | Padrão | Fala | Texto na tela | 1º segundo (imagem/som) | Onde paga |
 |---|---|---|---|---|---|
-Escolhido: · copy-qa-sms: ok/pendente
+Escolhido: · bob-copy-qa: ok/pendente
 
 ## G5 · Roteiro
-Link/arquivo: · copy-qa-sms: ok · fact-check: ok
+Link/arquivo: · bob-copy-qa: ok · fact-check: ok
 
 ## G6 · Plano de cenas
 | tempo | fala | aparece | dinâmica (o que carrega) | peça | som |

@@ -59,14 +59,24 @@ legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o p
 **Skills de copy conectadas (quem faz o quê):**
 | Parte | Skill | Observação |
 |---|---|---|
-| Ângulo / framework narrativo | `narrative-framework-sms` | 5 frameworks; roda quando o ângulo está em aberto |
-| Gancho 3 s | `hook-writer-sms` + `protocolo-viral` | 11 padrões + contraste/contradição/loop de curiosidade |
-| Roteiro (fala, cenas, CTA falado) | `video-script-sms` | estrutura de Reel/Short/VSL |
-| Texto na tela e legenda queimada | regras do perfil de vídeo + `copy-qa-sms` | palavra-chave em destaque, sem travessão |
+| Ângulo / framework narrativo | `bob-angulos` | 5 frameworks; roda quando o ângulo está em aberto |
+| Gancho 3 s | `bob-gancho` + `bob-viral` | 11 padrões + contraste/contradição/loop de curiosidade |
+| Roteiro (fala, cenas, CTA falado) | `bob-roteiro` | estrutura de Reel/Short/VSL |
+| Texto na tela e legenda queimada | regras do perfil de vídeo + `bob-copy-qa` | palavra-chave em destaque, sem travessão |
 | CTA | perfil de vídeo + `production-rules.md` do cliente | ex.: Intus "comenta PALAVRA", BNB WhatsApp, Moto Fácil telefone fixo |
-| Legenda do post (caption) | `caption-writer-sms` | entregue junto com o vídeo |
-| Referência de outro criador | `reference-analyzer-sms` · `ref-video-concepts` | copiar mecanismo, nunca a copy |
-| Gate final de toda copy | **`copy-qa-sms`** | obrigatório, sempre |
+| Legenda do post (caption) | `bob-legenda` | entregue junto com o vídeo |
+| Referência de outro criador | `bob-referencia` · `ref-video-concepts` | copiar mecanismo, nunca a copy |
+| Gate final de toda copy | **`bob-copy-qa`** | obrigatório, sempre |
+
+## GN · Narrativa: como contar a história (obrigatório antes do G3)
+**Acionar a skill `bob-storytelling` pelo Skill tool** (fases F1-F7: pesquisa, funil de ângulos, formato e virada, gancho, roteiro com tempos, teste de retenção + bob-copy-qa, legenda). Ela chama as skills de narrativa da central (`skills/narrativa/`: bob-angulos, bob-viral, bob-gancho, bob-roteiro, bob-copy-qa, bob-legenda, bob-referencia) e usa os métodos em `skills/narrativa/bob-storytelling/referencias/`. Resumo:
+Antes de escolher qualquer estilo visual, decidir junto com o usuário COMO a história será contada. Abrir a aba **Narrativa (antes do estilo) → Formatos de narrativa** da biblioteca (dados em `biblioteca-narrativa/formatos-narrativos.json`).
+1. **Pergunta dramática** que o vídeo inteiro responde (1 frase).
+2. **Funil de ângulos** (cinecode): 10 ângulos → 3 finalistas → teste de previsão (se o fim é adivinhável, cai). Gerar os ângulos com `bob-angulos` (pela bob-storytelling).
+3. **Formato narrativo** N1 a N11 + **tipo de virada** (reversão, revelação, transformação, limiar, espelho, contraste), escrita como antes/depois.
+4. **Pesquisa em camadas** por marco: o quê, como, por quê, o que custou, detalhe humano (mínimo 3 com fonte; tabela de checagem).
+5. Apresentar ao usuário: pergunta + 3 ângulos + formato + virada + esqueleto com % de tempo. Só seguir com aprovação.
+O formato aprovado define a lista de estilos que o G3 oferece (campo "Estilos que combinam"). Gancho (G4) e roteiro (G5) seguem o esqueleto aprovado aqui. Método completo: `skills/narrativa/bob-storytelling/SKILL.md`.
 
 ## G3 · Estilo (escolher NA biblioteca: obrigatório abrir o HTML)
 **Prova de consulta (obrigatória, registrar no BRIEFING.md em "Consultado na biblioteca"):** antes de propor qualquer estilo ou cena, listar o que foi olhado e o que serve:
@@ -80,18 +90,18 @@ Sugerir 3 opções (nome do item + aba + motivo), mas a escolha final é do usu�
 - Motion: **Estilos aprovados**, **Peças aprovadas**, **Cards e blocos** (vistas: Cards da biblioteca, Blocos HyperFrames, Componentes Hypit), **Transições**, e na seção Como mover **Curvas**, **Jogadas** e **Dicionário de movimentos**.
 - Animação: aba **Estilos por motor** (filtro por motor) e **Inspirações** (703 vídeos com prompt). Estética retrô/gamer: filtro **pixelfx** na aba Estilos por motor (244 efeitos em pixel art, `BOB-ANIMACOES/pixelfx`, render `node tools/render.mjs <id> --gif`).
 - **Lançamento de produto (rota I):** além das abas de Motion, mostrar o filtro **huashu-motion** na aba Estilos por motor e o grupo **Site e interface (rota I)** do Dicionário de movimentos (12 modelos: keynote-ui, ui-space, object-3d, kinetic-type, finance-chart, vox-collage...). Oferecer o modo dele como uma das 3 opções: 3 direções propostas a partir do produto, trilha escrita como partitura com marcas por cena (corte cai na batida), e revisão no editor de apontar no quadro (`BOB-ANIMACOES/huashu-motion/skills/huashu-motion/SKILL.md`). O render final continua no HyperFrames.
-Se o usuário trouxer referência: **`python ferramentas/ler-referencia/ler_referencia.py <video> <projeto>/referencia`** (grade legendada, cortes, eventos, ritmo, paleta, ficha ANALISE.md) + `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `reference-analyzer-sms` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
+Se o usuário trouxer referência: **`python ferramentas/ler-referencia/ler_referencia.py <video> <projeto>/referencia`** (grade legendada, cortes, eventos, ritmo, paleta, ficha ANALISE.md) + `video-perception` → `ref-video-concepts` (2 a 3 conceitos com identidade própria, nunca cópia) → `bob-referencia` (mecanismo da copy) + `skills/video-edit-reels/references/analise-referencia.md` (cortes, quadros, transições).
 
-## G4 · Gancho de 3 segundos (obrigatório)
+## G4 · Gancho de 3 segundos (conferir o que o GN entregou)
 Pergunta-mestra: **"Nos 3 primeiros segundos a pessoa está convencida a ver até o fim? Onde o vídeo paga essa promessa?"**
-1. Ângulo em aberto → `narrative-framework-sms` (Value-Stack, Problem-Proof, Hack List, Rant Callout, Demo Walkthrough).
-2. Gerar 5 a 7 ganchos com `hook-writer-sms` (11 padrões: Contrarian, Question, Story Opener, Statistic, List Preview, Bold Claim, Empathy, Before/After, Confession, Authority Steal, Future Shock) e cruzar com `protocolo-viral` (contraste, contradição, simbolismo emprestado, loop de curiosidade).
-3. Cada gancho de vídeo tem **3 camadas**: o que se FALA · o que está ESCRITO na tela · o que se VÊ/OUVE no 1º segundo (movimento, som, imagem que quebra o scroll). Marcar o recomendado e o momento em que o vídeo paga.
-4. Intus "Achei": seguir `feedback_hook_structure` e `feedback_carousel_repo_pattern` (tom de descoberta, subtítulo em trio).
-5. `copy-qa-sms` em todos antes de mostrar. Usuário escolhe 1 (ou 2 para teste A/B).
+O gancho é escrito no GN (bob-storytelling F4: `bob-viral` para o 1º frame + `bob-gancho` para a fala). Aqui só se confere e aprova; não gerar de novo com outra skill.
+1. Cada gancho tem **3 camadas**: o que se FALA · o que está ESCRITO na tela · o que se VÊ/OUVE no 1º segundo. Marcar o recomendado e o momento em que o vídeo paga.
+2. Intus "Achei": seguir `feedback_hook_structure` e `feedback_carousel_repo_pattern` (tom de descoberta, subtítulo em trio).
+3. `bob-copy-qa` aprovado em todos. Usuário escolhe 1 (ou 2 para teste A/B). Se nenhum servir, voltar ao GN F4.
+Sem GN (vídeo curto sem história, ex.: vitrine de produto): rodar `bob-gancho` + `bob-viral` direto.
 
-## G5 · Roteiro e copy
-`video-script-sms` (ou o roteiro do usuário) + `caption-writer-sms` (legenda do post) → **`copy-qa-sms` obrigatório** em fala, texto na tela, legenda e CTA (sem travessão, sem padrão de IA).
+## G5 · Roteiro e copy (conferir o que o GN entregou)
+Roteiro com tempos (bob-storytelling F5 → `bob-roteiro`), teste de retenção ≥ 16/20 e `bob-copy-qa` (F6), legenda do post (F7 → `bob-legenda`). Aqui só se confere: fala, texto na tela, legenda e CTA com **`bob-copy-qa` aprovado** (sem travessão, sem padrão de IA). Roteiro trazido pelo usuário: passa direto pela `bob-copy-qa`.
 Afirmações sobre produto/ferramenta: conferir na fonte (fact-check) antes de gravar voz. Preço/telefone/nome: conferir na memória do cliente.
 
 ## G6 · Plano de cenas (aprovar antes de produzir)
@@ -180,7 +190,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 | Continuidade (anti-PPT) ≥ 0,75 | `skills/video-motion-hf/scripts/continuidade.py <video>` | motion/animação com 2+ cenas |
 | Look (vazio, deriva, final parado) | `skills/video-motion-hf/scripts/look.py` | motion |
 | Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
-| Copy na tela | `copy-qa-sms` | todos |
+| Copy na tela | `bob-copy-qa` | todos |
 | Talking Head Effects: rosto livre, zonas do Reels, marca do cliente, dado real | folha de `fx.py --still` + auto-revisão de `biblioteca-motion/talking-head-effects/GUIA.md` §6 | vídeo com efeito sobre a pessoa |
 | Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
 Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final salvo** (ENTREGA-MODELO.md §3b). Toda entrega segue `ENTREGA-MODELO.md` (vídeo dentro da conversa: copiar para a pasta da sessão, `SendUserFile` em render, título `vN`, "O que mudou", o que foi e não foi conferido).

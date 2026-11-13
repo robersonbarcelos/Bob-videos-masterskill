@@ -78,10 +78,12 @@ const D = window.DADOS, S = D.secoes, $ = s => document.querySelector(s);
 const TAG = { 'motion-primitive':'movimento base','showcase':'vitrine','transition':'transição','typography':'tipografia','overlay':'overlay','video-primitive':'vídeo','reveal':'revelação','carousel':'carrossel','images':'imagens','3d':'3D','gallery':'galeria','shader':'shader','captions':'legenda','product-demo':'demo de produto','background':'fundo','effect':'efeito','caption-style':'estilo de legenda','data':'dados/números','camera':'câmera','text':'texto','webgl':'WebGL','mock-ui':'tela simulada','vertical':'vertical 9:16','title-card':'título','social':'social','handwritten':'manuscrito','lower-third':'lower-third','chart':'gráfico','map':'mapa','logo':'logo','ai':'IA','chat':'chat','app':'app','counter':'contador','kinetic':'cinético','glitch':'glitch','particles':'partículas' };
 const tr = t => TAG[t] || t;
 // Reorganização 13/11/2026: 5 seções, cada item num lugar só, selo de origem em tudo
-const SECOES = [['comecar', 'Começar'], ['nosso', 'Nosso (usar primeiro)'], ['pecasv', 'Peças para o vídeo'], ['anim', 'Animação'], ['mover', 'Como mover']];
+const SECOES = [['comecar', 'Começar'], ['narr', 'Narrativa (antes do estilo)'], ['nosso', 'Nosso (usar primeiro)'], ['pecasv', 'Peças para o vídeo'], ['anim', 'Animação'], ['mover', 'Como mover']];
 const SL = S.legendas_perfil || [], TM = S.transicoes_mov || [];
 const ABAS = [
   ['comecar', 'Começar um vídeo', 9, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo passa por G0 a G8 antes de produzir. Abaixo do formulário: as rotas (qual skill e quais abas usar), portões, gates de saída e o Arsenal ONE TAKE.', 'comecar'],
+  ['narrativas', 'Formatos de narrativa', (S.narrativas || []).length, 'Gate GN: decidir COMO contar a história antes de escolher o estilo visual. Responda a pergunta dramática, passe 10 ângulos pelo teste de previsão, escolha 1 formato e 1 tipo de virada. Cada formato indica os estilos visuais que combinam (o G3 abre só esses).', 'narr'],
+  ['viradas', 'Tipos de virada', (S.viradas || []).length, 'Os 6 tipos de virada (cinecode). Todo vídeo curto tem 1; escreva como antes/depois.', 'narr'],
   ['aprovados', 'Estilos aprovados', S.aprovados.length, 'Modelos completos de vídeo (estrutura + peças + gerador) que o G3 oferece para produzir um vídeo novo. Os marcados Estudo não se publicam.', 'nosso'],
   ['pecas', 'Peças aprovadas', S.pecas.length, 'Peças prontas e aprovadas para reusar: lower-third de apresentação (padrão), botão CTA LINK NA BIO, cards da BNB, kit Moto Fácil. Usar antes de desenhar qualquer coisa nova.', 'nosso'],
   ['clientes', 'Clientes', [...new Set(S.clientes.flatMap(c => c.grupos || [c.slug]))].length, 'Perfil de vídeo de cada cliente: estilo, filtro de cor, fontes, cores, assets, sons, scripts e vídeos. É o que o G0 lê. Clientes com mais de um perfil (Mônaco, LA BELLE) mostram os perfis dentro do cartão.', 'nosso'],
@@ -247,6 +249,15 @@ function render(){
     const cnt = {}; S.inspiracoes.forEach(x => { cnt[x.cat] = (cnt[x.cat] || 0) + 1; x.tec.forEach(t => { const k = TEC[t] || t; cnt[k] = (cnt[k] || 0) + 1; }); });
     const L = S.inspiracoes.filter(x => has(x) && (!filtro || x.cat === filtro || x.tec.map(t => TEC[t] || t).includes(filtro)));
     h += chips(Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 16)) + `<div class="grid">${L.slice(0, limite).map(x => `<div class="it"><a class="media" href="${esc(x.ver || x.post)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.img)}" alt=""></a><div class="body"><div class="t">@${esc(x.a)}</div><div class="d">${esc(x.p).slice(0, 220)}${x.p.length > 220 ? '…' : ''}</div><div class="tags"><span class="tg acc">${esc(x.cat)}</span>${x.tec.slice(0, 3).map(t => `<span class="tg">${esc(TEC[t] || t)}</span>`).join('')}<a class="tg" href="${esc(x.post)}" target="_blank" rel="noopener">post</a></div></div></div>`).join('')}</div>` + mais(L.length);
+  }
+  if (aba === 'narrativas') {
+    h += `<div class="chips">${(S.regras_narrativa || []).map(r => `<span class="chip">${esc(r)}</span>`).join('')}</div>`;
+    const fs = [...new Set(S.narrativas.map(n => n.familia))].map(f => [f, S.narrativas.filter(n => n.familia === f).length]);
+    const L = S.narrativas.filter(n => has(n) && (!filtro || n.familia === filtro));
+    h += chips(fs) + `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">${L.map(n => `<div class="it"><div class="body"><div class="t">${esc(n.id)} · ${esc(n.nome)}</div><div class="d"><b>Quando:</b> ${esc(n.quando)}</div><ol class="d" style="margin:6px 0 6px 18px;padding:0">${n.esqueleto.map(e => `<li>${esc(e)}</li>`).join('')}</ol><div class="d"><b>Regra:</b> ${esc(n.regra)}</div><div class="d"><b>Exemplo:</b> ${esc(n.exemplo)}</div><div class="d"><b>Estilos que combinam:</b> ${n.estilos.map(esc).join(' · ')}</div><div class="tags"><span class="tg acc">${esc(n.duracao)}</span><span class="tg">virada: ${esc(n.virada)}</span><span class="tg">${esc(n.origem)}</span></div></div></div>`).join('')}</div>`;
+  }
+  if (aba === 'viradas') {
+    h += `<div class="wrap"><table><tr><th>Virada</th><th>O que acontece</th><th>Exemplo de frase</th></tr>${S.viradas.map(v => `<tr><td><b>${esc(v.nome)}</b></td><td>${esc(v.o_que)}</td><td>${esc(v.frase)}</td></tr>`).join('')}</table></div>`;
   }
   if (aba === 'movimentos') {
     const gs = [...new Set(S.movimentos.map(m => m.grupo))].map(g => [g, S.movimentos.filter(m => m.grupo === g).length]);

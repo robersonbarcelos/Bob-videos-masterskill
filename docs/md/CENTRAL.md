@@ -21,7 +21,7 @@ Atualizado em 15/10/2026.
 | B-roll de COLAGEM de papel (frase de 5 s vira metáfora que se monta peça por peça; vídeo gerado por IA, pago) | `broll-colagem/LEIA-ME.md` (motor gbro) | `broll-colagem/` |
 | PERSONAGEM animado (mascote, personagem humanizado da Intus) | **bob-animacoes** motor 4 | `BOB-ANIMACOES/personagens/` |
 | Animação ILUSTRADA (pixel, isométrico, papel, nanquim, risografia, esboço, matemática), explainer, "história de X", Intus HUB AI News em vídeo | **bob-animacoes** | `BOB-ANIMACOES/` |
-| Roteiro | video-script-sms + copy-qa-sms | skills globais |
+| Roteiro | gate GN: bob-storytelling → bob-roteiro + bob-copy-qa | `skills/narrativa/` |
 
 ## 2. Ordem de produção de um Reel com acabamento premium
 ```
@@ -66,7 +66,7 @@ A raiz tem três tipos de pasta. Para saber onde algo vive, ache o tipo primeiro
 Ficam em `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e valem para edição **e** motion. Quando um estilo de motion for aprovado, adicionar a seção "Motion" no PERFIL.md do cliente (cores, fontes, posição, identidade de legenda, peças da biblioteca).
 
 ## 5. Regras que valem para tudo
-- Nunca publicar. Copy pública sem travessão (copy-qa-sms).
+- Nunca publicar. Copy pública sem travessão (bob-copy-qa).
 - Aprovação humana: mapa de takes, legenda, plano de B-roll, cada peça de motion.
 - 3 variações quando o usuário não souber escolher; testar nos primeiros ~30 s.
 - Aprovação com cliente: comparador antes/depois (`ferramentas/comparador`).
@@ -78,3 +78,8 @@ Ficam em `skills/video-edit-reels/profiles/<cliente>/PERFIL.md` e valem para edi
 
 ## Regra de fechamento (28/10/2026)
 Uma pasta por cliente em `clientes/<cliente>/`. Ao aprovar: apagar versões, SAIDA, renders de teste e pastas temporárias; manter só o final em `projetos/<data>_<peca>/entregas/`; gravar melhorias no PERFIL e no `kit/`; rodar `sincronizar_perfis.py`; entregar o caminho exato. Proposta geral: PROPOSTA-REORGANIZACAO.md.
+
+## Storytelling (13/11/2026)
+- `skills/narrativa/`: central de skills de narrativa de vídeo (forks de VÍDEO do Master, 13/11/2026, evoluir aqui): bob-storytelling (gate GN, orquestra as demais), bob-angulos (narrative-framework), bob-viral (protocolo-viral), bob-gancho (hook-writer), bob-roteiro (video-script), bob-copy-qa (copy-qa), bob-legenda (caption-writer), bob-referencia (reference-analyzer). Todas instaladas por junction.
+- `skills/narrativa/bob-storytelling/`: gate GN da bob-videos (narrativa antes do estilo). Fases F1-F7, chama as skills `bob-*` da central pelo Skill tool e guarda os métodos externos em `referencias/` (cinecode MIT, OpenMontage AGPL, hypit, huashu). Instalada por junction em ~/.claude/skills/bob-storytelling.
+- `biblioteca-narrativa/formatos-narrativos.json`: formatos N1-N11 e tipos de virada (aba Narrativa do catálogo).

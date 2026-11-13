@@ -17,7 +17,7 @@ Motor: `BOB-videos/motor-hyperframes` (CLI 0.8.145 fixado). Projetos: `BOB-video
 3. **Economia de tokens:** NÃO ler o router `referencia-hyperframes/hyperframes/SKILL.md` inteiro. Ler só a receita daqui e, dentro dela, só o trecho de referência que ela aponta.
 4. Rodar o CLI sempre por `python scripts/hf.py ...` (desliga telemetria e impede o `init` de instalar skills globais no ~/.claude).
 5. Aprovação humana igual ao resto: 3 variações nos primeiros ~10 s, travar só o aprovado, salvar no PERFIL.md do cliente (seção "Motion").
-6. Copy na tela passa pelo copy-qa-sms (sem travessão).
+6. Copy na tela passa pelo bob-copy-qa (sem travessão).
 
 ## Qual receita usar
 | Pedido | Receita | Entra onde |

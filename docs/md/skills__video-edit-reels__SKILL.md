@@ -49,7 +49,7 @@ Antes de cortar, legendar ou renderizar qualquer coisa:
 1. Mapa cena → take (roteiro x transcrição), com recomendação nos takes repetidos. Rodar antes `reels.py erros`: lista gaguejo, palavra repetida, frase abandonada e retake (inclusive fora das cenas, o que ajuda a escolher o take). Mostrar a lista com recomendação; o aprovado vira `remover: [[ini, fim]]` na cena (tempo do take) e o `montar` corta junto com as pausas. Repetição de ênfase ("nunca, nunca") não é erro.
 2. Marcação/estilo da legenda (mostrar antes do render final).
 3. Plano de B-roll por minutagem (frase dita → formato → material → fonte). Nada é inserido sem aprovação.
-4. Nunca publicar. Copy pública sem travessão (rodar copy-qa-sms).
+4. Nunca publicar. Copy pública sem travessão (rodar bob-copy-qa).
 5. **Gate da música:** todo render com `musica:` entrega DUAS mixagens: `<nome>.mp4` (atual, música em nível fixo) e `<nome>_carve.mp4` (faixa da voz na música abaixada e PARADA durante a fala, sem bombear; só sobe em pausa >= `musica.carve_pausa_min` 1,0 s; resto da música +4 dB; ajustes em `musica.carve_*`, ver receita 5). Mostrar as duas (às cegas, A/B) e o usuário escolhe; registrar a preferência no PERFIL.md do cliente.
 
 ### Cortes e áudio
