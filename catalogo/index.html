@@ -63,6 +63,31 @@
   .rota { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
   .rota h3 { margin:0 0 6px; font-size:16px; } .rota .k { color:var(--acc); }
   .lnk { color:var(--acc2); cursor:pointer; text-decoration:underline; }
+  /* trilho de gates (16/11/2026) */
+  .tr-top { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-bottom:14px; }
+  .tr-cond { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .tr-cond label { background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:13.5px; cursor:pointer; display:flex; gap:6px; align-items:center; }
+  .tr-cond label.on { border-color:var(--acc2); }
+  .tr-cond label.bloq { border-color:#e5484d; color:#e5484d; }
+  .tr-av { border-radius:12px; padding:10px 14px; margin:0 0 12px; font-size:14px; border:1px solid var(--line); background:var(--panel); }
+  .tr-av.ruim { border-color:#e5484d; background:color-mix(in srgb,#e5484d 10%,var(--panel)); }
+  .tr-av ul { margin:6px 0 0; padding-left:18px; }
+  .tr-prog { height:8px; background:var(--chip); border-radius:99px; overflow:hidden; margin:4px 0 16px; }
+  .tr-prog i { display:block; height:100%; background:var(--ok); }
+  .tr { position:relative; margin-left:14px; border-left:2px solid var(--line); padding-left:22px; }
+  .tr-no { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .tr-no::before { content:attr(data-n); position:absolute; left:-37px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--bg); border:2px solid var(--acc); color:var(--acc); font-size:12px; font-weight:700; display:grid; place-items:center; }
+  .tr-no.feito { border-color:color-mix(in srgb,var(--ok) 55%,var(--line)); }
+  .tr-no.feito::before { content:'✓'; background:var(--ok); border-color:var(--ok); color:#0d1017; }
+  .tr-no.atual { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc); }
+  .tr-h { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-weight:600; }
+  .tr-h .k { color:var(--acc); }
+  .tr-no code { display:block; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:12.5px; margin-top:6px; white-space:pre-wrap; word-break:break-word; }
+  .tr-ok { display:flex; gap:10px; align-items:flex-start; margin-top:8px; flex-wrap:wrap; }
+  .tr-ok label { font-size:13.5px; display:flex; gap:6px; align-items:center; cursor:pointer; white-space:nowrap; }
+  .tr-ok textarea { flex:1 1 260px; min-height:34px; background:var(--bg); color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 9px; font:inherit; font-size:13px; resize:vertical; }
+  .tr-fora { color:var(--mut); font-size:13px; margin:4px 0 0; }
+  .tr-saida { margin:8px 0 0; padding-left:18px; font-size:13.5px; } .tr-saida li { margin:3px 0; }
 </style>
 </head>
 <body>
@@ -81,7 +106,7 @@ const tr = t => TAG[t] || t;
 const SECOES = [['comecar', 'Começar'], ['narr', 'Narrativa (antes do estilo)'], ['nosso', 'Nosso (usar primeiro)'], ['pecasv', 'Peças para o vídeo'], ['anim', 'Animação'], ['mover', 'Como mover']];
 const SL = S.legendas_perfil || [], TM = S.transicoes_mov || [];
 const ABAS = [
-  ['comecar', 'Começar um vídeo', 9, 'Portão de briefing: responda e copie o resumo para o chat. Cada vídeo passa por G0 a G8 antes de produzir. Abaixo do formulário: as rotas (qual skill e quais abas usar), portões, gates de saída e o Arsenal ONE TAKE.', 'comecar'],
+  ['comecar', 'Trilho de criação', (S.trilho || {gates: []}).gates.length, 'Escolha cliente, rota e as condições do vídeo: o trilho mostra só os gates que valem, na ordem, com skill, motor, comando e onde escolher na biblioteca. Um gate por vez: PARAR e aprovar antes do próximo. O progresso fica salvo neste navegador por projeto. Fonte única: skills/bob-videos/gates.json (a mesma que a skill bob-videos segue).', 'comecar'],
   ['narrativas', 'Formatos de narrativa', (S.narrativas || []).length, 'Gate GN: decidir COMO contar a história antes de escolher o estilo visual. Responda a pergunta dramática, passe 10 ângulos pelo teste de previsão, escolha 1 formato e 1 tipo de virada. Cada formato indica os estilos visuais que combinam (o G3 abre só esses).', 'narr'],
   ['viradas', 'Tipos de virada', (S.viradas || []).length, 'Os 6 tipos de virada (cinecode). Todo vídeo curto tem 1; escreva como antes/depois.', 'narr'],
   ['aprovados', 'Estilos aprovados', S.aprovados.length, 'Modelos completos de vídeo (estrutura + peças + gerador) que o G3 oferece para produzir um vídeo novo. Os marcados Estudo não se publicam.', 'nosso'],
@@ -124,17 +149,75 @@ function nav(){
 
 function mais(total){ return total > limite ? `<button class="btn mais" id="mais">Mostrar mais (${total - limite} restantes)</button>` : ''; }
 
+// ---------- Trilho de gates (fonte: skills/bob-videos/gates.json) ----------
+const TRK = 'bobtrilho:';
+function trLer(p){ try { return JSON.parse(localStorage.getItem(TRK + p) || 'null'); } catch (e) { return null; } }
+function trEstado(){
+  let p = 'novo'; try { p = localStorage.getItem(TRK + 'ultimo') || 'novo'; } catch (e) {}
+  return trLer(p) || trNovo(p);
+}
+function trNovo(p, rota){ const r = rota || 'A', c = {}; S.trilho.condicoes.forEach(x => c[x.id] = x.padrao_rotas.includes(r)); return { projeto: p, cli: '', rota: r, cond: c, ok: {}, nota: {} }; }
+function trSalvar(st){ try { localStorage.setItem(TRK + st.projeto, JSON.stringify(st)); localStorage.setItem(TRK + 'ultimo', st.projeto); } catch (e) {} }
+const trVale = (q, st) => (!q.rotas || !q.rotas.length || q.rotas.includes(st.rota)) && (!q.cond || !!st.cond[q.cond]);
+function trPorque(q){ const T = S.trilho, p = []; if (q.rotas && q.rotas.length) p.push('rotas ' + q.rotas.join(', ')); if (q.cond) p.push((T.condicoes.find(c => c.id === q.cond) || {}).nome || q.cond); return p.join(' + '); }
+function trAbaNome(a){ return (ABAS.find(x => x[0] === a) || [a, a])[1]; }
+function trDesenhar(st){
+  const T = S.trilho, g = id => document.getElementById(id), R = T.rotas.find(r => r.id === st.rota), C = T.lista_clientes.find(c => c.c === st.cli) || null;
+  const proibe = (C && C.proibe) || [];
+  g('trcond').innerHTML = T.condicoes.map(c => `<label class="${st.cond[c.id] ? 'on' : ''} ${proibe.includes(c.id) ? 'bloq' : ''}"><input type="checkbox" data-cond="${c.id}" ${st.cond[c.id] ? 'checked' : ''}>${esc(c.nome)}${proibe.includes(c.id) ? ' · proibido p/ cliente' : ''}</label>`).join('');
+  const conflitos = proibe.filter(c => st.cond[c]).map(c => (T.condicoes.find(x => x.id === c) || {}).nome);
+  let av = '';
+  if (!C) av = `<div class="tr-av">Cliente novo: onboarding no Master (social-media-context-sms) e o perfil de vídeo nasce no 1º vídeo (<code style="display:inline">perfil.py</code> mostra o que falta).</div>`;
+  else {
+    const fora = C.rotas && C.rotas.length && !C.rotas.includes(st.rota);
+    av = `<div class="tr-av ${conflitos.length ? 'ruim' : ''}"><b>${esc(C.c)}</b> · rotas usuais: ${(C.rotas || []).join(', ') || 'sem histórico'}${fora ? ` · <b>rota ${st.rota} não é usual para este cliente</b>` : ''}${conflitos.length ? `<br><b>Conflito:</b> ${conflitos.map(esc).join(', ')} é proibido para este cliente.` : ''}${(C.regras || []).length ? `<ul>${C.regras.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</div>`;
+  }
+  const ativos = T.gates.filter(x => trVale(x.quando, st)), fora = T.gates.filter(x => !trVale(x.quando, st));
+  const feitos = ativos.filter(x => st.ok[x.id]).length, atual = (ativos.find(x => !st.ok[x.id]) || {}).id;
+  const saida = T.saida.filter(x => trVale(x.quando, st));
+  const no = (x, i) => {
+    const skill = x.skill === '@rota' ? R.skill : x.skill, cmd = x.comando === '@rota' ? R.comando : x.comando;
+    const abas = x.abas.includes('@rota') ? R.abas : x.abas;
+    const extra = x.id === 'PR' ? `<div class="d"><b>Motor:</b> ${esc(R.motor)}</div>` : x.id === 'GS' ? `<ul class="tr-saida">${saida.map(s => `<li><b>${esc(s.nome)}</b> · <code style="display:inline;padding:1px 5px">${esc(s.comando)}</code></li>`).join('')}</ul>` : '';
+    return `<div class="tr-no ${st.ok[x.id] ? 'feito' : ''} ${x.id === atual ? 'atual' : ''}" data-n="${i + 1}">
+      <div class="tr-h"><span class="k">${esc(x.id)}</span>${esc(x.nome)}${x.quando.cond || (x.quando.rotas || []).length ? `<span class="tg">${esc(trPorque(x.quando))}</span>` : ''}${x.id === atual ? '<span class="tg acc">agora: PARAR e aprovar</span>' : ''}</div>
+      <div class="d"><b>Entrega:</b> ${esc(x.entrega)}</div>${skill ? `<div class="d"><b>Skill:</b> ${esc(skill)}</div>` : ''}${extra}
+      ${abas.length ? `<div class="d"><b>Abrir na biblioteca:</b> ${abas.map(a => `<span class="lnk" data-go="${a}">${esc(trAbaNome(a))}</span>`).join(' · ')}</div>` : ''}
+      ${cmd ? `<code>${esc(cmd)}</code>` : ''}
+      <div class="tr-ok"><label><input type="checkbox" data-ok="${x.id}" ${st.ok[x.id] ? 'checked' : ''}>aprovado</label><textarea data-nota="${x.id}" placeholder="decisão, link ou arquivo">${esc(st.nota[x.id] || '')}</textarea></div></div>`;
+  };
+  g('trilho').innerHTML = av + `<div class="d">${feitos} de ${ativos.length} gates aprovados · rota ${st.rota}: <b>${esc(R.skill)}</b> · motor ${esc(R.motor)}</div><div class="tr-prog"><i style="width:${ativos.length ? Math.round(100 * feitos / ativos.length) : 0}%"></i></div>
+    <div class="tr">${ativos.map(no).join('')}</div>
+    ${fora.length ? `<p class="tr-fora">Não valem neste caso: ${fora.map(x => `<b>${esc(x.id)}</b> (${esc(trPorque(x.quando))})`).join(' · ')}</p>` : ''}
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="trcopia">Copiar BRIEFING.md</button><button class="btn" id="trzera">Zerar este projeto</button></div>
+    <textarea id="saida" readonly></textarea>`;
+  g('saida').value = trBriefing(st, ativos, saida, R, C);
+  document.querySelectorAll('#trilho [data-go]').forEach(e => e.onclick = () => { aba = e.dataset.go; filtro = null; location.hash = aba; render(); scrollTo(0, 0); });
+  document.querySelectorAll('[data-cond]').forEach(e => e.onchange = () => { st.cond[e.dataset.cond] = e.checked; trSalvar(st); trDesenhar(st); });
+  document.querySelectorAll('[data-ok]').forEach(e => e.onchange = () => { st.ok[e.dataset.ok] = e.checked; trSalvar(st); trDesenhar(st); });
+  document.querySelectorAll('[data-nota]').forEach(e => e.oninput = () => { st.nota[e.dataset.nota] = e.value; trSalvar(st); g('saida').value = trBriefing(st, ativos, saida, R, C); });
+  g('trcopia').onclick = () => { g('saida').select(); try { navigator.clipboard.writeText(g('saida').value); } catch (e) { document.execCommand('copy'); } g('trcopia').textContent = 'Copiado'; };
+  g('trzera').onclick = () => { if (!confirm('Zerar aprovações e notas de "' + st.projeto + '"?')) return; const n = trNovo(st.projeto, st.rota); n.cli = st.cli; Object.assign(st, n); trSalvar(st); trDesenhar(st); };
+}
+function trBriefing(st, ativos, saida, R, C){
+  const T = S.trilho, L = [];
+  L.push(`# BRIEFING · ${st.projeto}`, `Cliente: ${st.cli || '(novo)'} · Rota ${R.id}: ${R.nome} → ${R.skill} · motor ${R.motor}`);
+  L.push('Condições: ' + (T.condicoes.filter(c => st.cond[c.id]).map(c => c.nome).join(' · ') || 'nenhuma'));
+  if (C && (C.regras || []).length) L.push('Regras do cliente: ' + C.regras.join(' · '));
+  L.push('Regra: um gate por vez, PARAR e aprovar antes do próximo.', '');
+  ativos.forEach(x => { L.push(`## ${x.id} · ${x.nome}  [${st.ok[x.id] ? 'aprovado' : 'pendente'}]`, `Entrega: ${x.entrega}`); if (st.nota[x.id]) L.push(st.nota[x.id]); if (x.id === 'G3') L.push('Consultado na biblioteca: '); if (x.id === 'GS') saida.forEach(s => L.push(`- [ ] ${s.nome} (${s.comando})`)); L.push(''); });
+  return L.join('\n');
+}
+function ligarTrilho(){
+  const g = id => document.getElementById(id); let st = trEstado();
+  g('trp').onchange = () => { const p = g('trp').value.trim() || 'novo'; st = trLer(p) || Object.assign(trNovo(p, st.rota), { cli: st.cli }); trSalvar(st); render(); };
+  g('trc').onchange = () => { st.cli = g('trc').value; const C = S.trilho.lista_clientes.find(c => c.c === st.cli); if (C) (C.proibe || []).forEach(p => st.cond[p] = false); trSalvar(st); trDesenhar(st); };
+  g('trr').onchange = () => { st.rota = g('trr').value; S.trilho.condicoes.forEach(c => st.cond[c.id] = c.padrao_rotas.includes(st.rota)); const C = S.trilho.lista_clientes.find(c => c.c === st.cli); if (C) (C.proibe || []).forEach(p => st.cond[p] = false); trSalvar(st); trDesenhar(st); };
+  trDesenhar(st);
+}
 function ligarAbas(){
   document.querySelectorAll('[data-go]').forEach(e => e.onclick = () => { aba = e.dataset.go; filtro = null; location.hash = aba; render(); scrollTo(0, 0); });
-  if (aba !== 'comecar') return;
-  const F = S.fluxos, g = id => document.getElementById(id);
-  const upd = () => { const r = F.rotas.find(x => x.id === g('f1').value);
-    g('f1d').innerHTML = `Skill: <b>${esc(r.skill)}</b><br>Gates: ${esc(r.gates.join(' · '))}`;
-    g('f3d').innerHTML = 'Escolher em: ' + r.abas.map(a => `<span class="lnk" data-go="${a}">${esc((ABAS.find(x => x[0] === a) || [a, a])[1])}</span>`).join(' · ');
-    document.querySelectorAll('#f3d [data-go]').forEach(e => e.onclick = () => { aba = e.dataset.go; location.hash = aba; render(); scrollTo(0, 0); });
-    g('saida').value = `BRIEFING DE VÍDEO (BOB-videos)\nG0 Pra quem: ${g('f0').value} | ${g('f0b').value}\nG1 Tipo: ${r.id} · ${r.nome} → ${r.skill}\nG2 Formato: ${g('f2').value} | ${g('f2b').value}\nG3 Estilo: ${g('f3').value}\nG4 Gancho: ${g('f4').value || '(gerar 5-7 opções)'}\nG5 Roteiro/material: ${g('f5').value}\nG6 Observações: ${g('f6').value}\nGates de saída: ${r.gates.join(', ')}`; };
-  document.querySelectorAll('.fq select, .fq input, .fq textarea').forEach(e => e.oninput = upd); upd();
-  g('copiar').onclick = () => { g('saida').select(); try { navigator.clipboard.writeText(g('saida').value); } catch (e) { document.execCommand('copy'); } g('copiar').textContent = 'Copiado'; };
+  if (aba === 'comecar') ligarTrilho();
 }
 function render(){
   nav();
@@ -145,24 +228,16 @@ function render(){
     if (sub === 'componentes') h += `<p class="intro">Formatos de vídeo com roteiro (referência Hypit): ${S.formatos.map(f => esc(f.nome)).join(' · ')}.</p>`;
   }
   if (aba === 'comecar') {
-    const F = S.fluxos, op = a => a.map(x => `<option>${esc(x)}</option>`).join('');
-    h += `<div class="form">
-      <div class="fq"><label><span class="g">G0</span>Pra quem</label><select id="f0">${op(['(novo cliente)', ...F.clientes])}</select><input id="f0b" placeholder="público e objetivo (seguir, comentar, vender...)"></div>
-      <div class="fq"><label><span class="g">G1</span>Tipo de vídeo</label><select id="f1">${F.rotas.map(r => `<option value="${r.id}">${r.id} · ${esc(r.nome)}</option>`).join('')}</select><div class="d" id="f1d"></div></div>
-      <div class="fq"><label><span class="g">G2</span>Formato</label><select id="f2">${op(['9:16 Reels/Shorts', '1:1', '4:5', '16:9'])}</select><input id="f2b" placeholder="duração · narração (gravada / voz do Diego / sem) · CTA"></div>
-      <div class="fq"><label><span class="g">G3</span>Estilo</label><input id="f3" placeholder="item escolhido na biblioteca ou referência"><div class="d" id="f3d"></div></div>
-      <div class="fq"><label><span class="g">G4</span>Gancho (3 s)</label><textarea id="f4" placeholder="ideia do gancho ou deixe vazio: a central gera 5-7 (hook-writer + protocolo viral, 3 camadas: fala, texto, 1º segundo)"></textarea></div>
-      <div class="fq"><label><span class="g">G5</span>Roteiro / material</label><textarea id="f5" placeholder="link, arquivo, tema ou roteiro (copy-qa obrigatório)"></textarea></div>
-      <div class="fq"><label><span class="g">G6</span>Observações</label><textarea id="f6" placeholder="prazo, o que não pode, referências"></textarea></div>
-    </div><textarea id="saida" readonly></textarea><button class="btn" id="copiar" style="margin-top:8px">Copiar briefing</button>`;
+    const T = S.trilho, st = trEstado(), sel = (v, a) => a.map(([k, n]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    h += `<div class="tr-top">
+      <div class="fq"><label><span class="g">Projeto</span>nome (o progresso fica salvo neste navegador)</label><input id="trp" value="${esc(st.projeto)}" placeholder="ex.: 2026-11-16_halloween"></div>
+      <div class="fq"><label><span class="g">G0</span>Cliente</label><select id="trc">${sel(st.cli, [['', '(cliente novo)'], ...T.lista_clientes.map(c => [c.c, c.c + (c.k ? '' : ' · sem marca CSS')])])}</select></div>
+      <div class="fq"><label><span class="g">G1</span>Rota</label><select id="trr">${sel(st.rota, T.rotas.map(r => [r.id, r.id + ' · ' + r.nome]))}</select></div>
+    </div><div class="tr-cond" id="trcond"></div><div id="trilho"></div>`;
   }
   if (aba === 'comecar') {
-    h += `<h2 style="margin:30px 0 10px">Rotas: qual skill roda e onde escolher o estilo</h2>`;
     const F = S.fluxos;
-    h += `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${F.rotas.filter(has).map(r => `<div class="rota"><h3><span class="k">${r.id}</span> · ${esc(r.nome)}</h3><div class="d"><b>Skill:</b> ${esc(r.skill)}</div><div class="d"><b>Abas para escolher o estilo:</b> ${r.abas.map(a => `<span class="lnk" data-go="${a}">${esc((ABAS.find(x => x[0] === a) || [a, a])[1])}</span>`).join(' · ')}</div><div class="tags" style="margin-top:8px">${r.gates.map(g => `<span class="tg acc">${esc(g)}</span>`).join('')}</div></div>`).join('')}</div>`;
-    h += `<h3 style="margin:26px 0 8px">Clientes: o que já existe (G0)</h3><div class="wrap"><table><tr><th>Cliente</th><th>Master (voz, marca, copy)</th><th>Perfil de VÍDEO</th><th>Marca CSS (motion)</th></tr>${F.cobertura.map(c => `<tr><td><b>${esc(c.c)}</b></td><td>${c.m ? '<span class="tg ok">sim</span>' : '-'}</td><td>${c.v ? '<span class="tg ok">pronto</span>' : '<span class="tg">criar no 1º vídeo</span>'}</td><td>${c.k ? '<span class="tg ok">sim</span>' : '-'}</td></tr>`).join('')}</table></div>`;
-    h += `<h3 style="margin:26px 0 8px">Portões de entrada</h3><div class="wrap"><table><tr><th>Portão</th><th>O quê</th><th>Como</th></tr>${F.portoes.map(p => `<tr><td><b>${p[0]}</b></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')}</table></div>`;
-    h += `<h3 style="margin:26px 0 8px">Gates de saída</h3><div class="wrap"><table><tr><th>Gate</th><th>Comando</th></tr>${F.saida.map(p => `<tr><td>${esc(p[0])}</td><td><code>${esc(p[1])}</code></td></tr>`).join('')}</table></div>`;
+    h += `<h3 style="margin:30px 0 8px">Clientes: o que já existe (G0)</h3><div class="wrap"><table><tr><th>Cliente</th><th>Master (voz, marca, copy)</th><th>Perfil de VÍDEO</th><th>Marca CSS (motion)</th></tr>${F.cobertura.map(c => `<tr><td><b>${esc(c.c)}</b></td><td>${c.m ? '<span class="tg ok">sim</span>' : '-'}</td><td>${c.v ? '<span class="tg ok">pronto</span>' : '<span class="tg">criar no 1º vídeo</span>'}</td><td>${c.k ? '<span class="tg ok">sim</span>' : '-'}</td></tr>`).join('')}</table></div>`;
     h += `<h3 style="margin:26px 0 8px">Arsenal ONE TAKE · 11 dinâmicas (uso comercial ok)</h3><div class="wrap"><table><tr><th>#</th><th>Dinâmica</th><th>Chamada</th><th>Quando usar</th></tr>${F.dinamicas.map(x => `<tr><td>${x.n}</td><td><b>${esc(x.nome)}</b></td><td><code>${esc(x.cham)}</code></td><td>${esc(x.uso)}</td></tr>`).join('')}</table></div>`;
   }
   if (aba === 'sons') {

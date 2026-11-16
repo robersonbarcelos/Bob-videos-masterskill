@@ -10,6 +10,8 @@ Como o production-orchestrator-sms do Master, mas para vídeo: interpreta o pedi
 Central: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos` (mapa completo em `CENTRAL.md`).
 Nenhum vídeo começa sem passar pelos portões G0 a G8. Cada portão termina com aprovação do usuário.
 
+**Mapa dos gates:** `skills/bob-videos/gates.json` é a fonte única de ordem, condição (rota, pessoa falando, narração, B-roll, referência), skill, motor, comando e abas de cada gate, mais as restrições por cliente. A aba **Começar** da biblioteca desenha o trilho a partir dele. Mudou um gate aqui? Mudar também no gates.json (a auditoria confere).
+
 ## Regra de parada (inegociável)
 - **Um portão por vez, e PARAR.** Ao fim de cada portão: mostrar o resultado por escrito e fazer a pergunta de aprovação. Não emendar o portão seguinte na mesma resposta, não "ir fazendo".
 - "Pode gerar"/"pode fazer" aprova SÓ o portão em que o usuário está; o próximo portão volta a parar.
