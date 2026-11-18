@@ -31,3 +31,9 @@ Palco central que se transforma a cada frase (UI simulada: prompt, cards, gráfi
 ## Formatos aprovados do perfil (04/11/2026)
 - **MOTION CARROSSEL ACHEI**: `PERFIL-VIDEO-ACHEI.md` (estilos 04/05 da biblioteca).
 - **DOSSIÊ INTUS** (storytelling de caso real, narrador VOZ NARRACAO DOSSIE1): `PERFIL-VIDEO-DOSSIE.md`. Modelo: `projetos/2026-11-04_dossie-vaga-dos-sonhos/` (fonte/dossie.py + fonte/som_v3.py FINAL B). Estilo na biblioteca: `biblioteca-motion/estilos/06-dossie-intus/`. Legenda aprovada do #01 em `projetos/2026-11-04_dossie-vaga-dos-sonhos/LEGENDA.md`.
+
+## Montagem 16:9 com mascote (18/11/2026, CALCULADORA reforma tributária, aprovado)
+- Vídeos verticais em 16:9: centralizados sobre fundo noite da marca, bordas com fade (120 px lados, 70 px topo/base). Sirenes piscando em volta (sirene da polícia baixa, -17 dB, só ao aparecer).
+- Entrada do mascote: glitch (fatias + RGB split no vídeo, mascote revelado por linhas), sons glitch_scifi_06 e glitch_transicao_01. Alternativas testadas: A explosão de luz, S chicote.
+- Mascote falando à esquerda, cards (imagem + logo) à direita, painel "ilustrativo" em dinheiro com caixa registradora. Motor: projetos/2026-11-18_calculadora-reforma-tributaria/fonte (compor.py, mix.py).
+- Cuidado: voz do mascote com adelay de 7 s na mixagem (esquecer isso sobrepõe a voz ao orador).
