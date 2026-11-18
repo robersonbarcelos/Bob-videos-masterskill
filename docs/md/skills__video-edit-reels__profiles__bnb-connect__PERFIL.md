@@ -136,3 +136,21 @@ Final: `projetos/2026-11-12_institucional-coanfitriao/entregas/BNB_INSTITUCIONAL
 - **Legenda:** palavra a palavra no tempo da fala, auto-ajuste de tamanho para caber numa linha, texto do trilho curto ("Acompanhamento de calendário").
 - **Música:** ES_Light Years - Out To The World, trecho contínuo a partir de 19,6 s da faixa (virada em 36,15 s cai na entrada da solução), com a quebra de 65,86 a 100,05 s retirada para o fundo ficar estável; -17 dB fixo; carve = corte fixo 200 a 4500 Hz (-10 dB). NUNCA compressor/sidechain (bombeia), rampa de filtro, loop ou trecho com quebra. Final ~-15,4 LUFS, pico -2,5 dBFS (`alimiter=limit=0.75:level=0`).
 - **Gates:** continuidade ficou 0,66 e movimento 1,6 (abaixo da meta): próximo foco é carregar elementos entre cenas e dar vida nas telas de card.
+
+
+## Caixinha de perguntas (Reels com sticker do Instagram) · aprovado 16/11/2026
+Formato: a Glauce lê a pergunta no começo do take e responde. O sticker "Faça uma pergunta" do Instagram fica no topo **o vídeo inteiro**. Script pronto: `kit/scripts/caixinha/caixinha.py` (`analisar SRC PASTA` mostra transcrição e silêncios; `render SRC PASTA "PERGUNTA" SAIDA.mp4 [--corrige "antes=depois"]`). Bases: `C:\ARQUIVOS\JOBS E EMPREGOS\BNB CONNECT\16-11 -  videos caixinha de perguntas\BASES` (12 takes 720x1280 HEVC).
+- **Entrega:** só a versão **COM legenda** (a sem legenda foi descartada pelo Diego). Sem música. Um vídeo por vez; antes do render, definir o texto do sticker (a pergunta que ela lê, limpa, com "?").
+- **Sticker:** PNG gerado por `kit/scripts/caixinha/sticker.py` (barra escura #1C2124 com "Faça uma pergunta" em Segoe UI Bold 34 + corpo branco, texto centralizado Segoe UI 42, largura 918, cantos 34, sombra). Posição x=21, y=60 do PNG (≈ y 120 do vídeo), entra com fade + deslize de 40 px em 0,25 s a partir de 0,2 s. Não cobre o rosto (cabeça começa em ~y 690).
+- **FILTRO: NENHUM.** Cor e nitidez ORIGINAIS: só `scale=1080:1920:flags=lanczos` + `unsharp=5:5:0.6:5:5:0.0`. **NUNCA** usar nlmeans nem colorbalance/eq neste formato (reprovado 16/11: pele mole e rosada). O filtro limpo da seção 2 vale só para takes escuros.
+- **Cortes:** tira silêncio do início e do fim (início = fim do silêncio inicial − 0,15 s; fim = início do silêncio final + 0,45 s); pausas internas > 0,35 s ficam em 0,24 s.
+- **Legenda:** Montserrat ExtraBold 72 (nome de fonte no ASS: "Montserrat ExtraBold", Bold=0), grupos de até 4 palavras, 1 palavra em azul #6BB8D4 a cada 2 grupos, abaixo do queixo (MarginV 1350). Whisper medium com palavra a palavra. **Conferir a escrita antes do render** (script já corrige check-in, check-out, AirCover, "%"; usar `--corrige` para o resto). Pergunta dita como pergunta termina com "?" (Whisper põe ponto).
+- **CTA final:** fade para BRANCO (0,4 s) e fica **só a logo BNB CONNECT centralizada em azul petróleo #052F42** sobre branco por ~2,6 s; áudio com fade junto. Arte: `kit/assets_cards/cta_logo_branco_1080x1920.png` (logo recolorida de `BNB-Connect-logo-branca-transparente.png`). Sem botão LINK NA BIO neste formato (o Diego pediu só a logo).
+- **Escrita:** "check-in" e "check-out" sempre com hífen (sticker e legenda iguais); "BNB" em caixa alta; "AirCover" junto.
+- Referências visuais do sticker: `DdaUD8RJK3I.mp4`, `Dc_DbhSxT3b.mp4`, `DehEggcpQay.mp4` em Downloads. Encode final: libx264 CRF 15 preset slow, 30 fps, AAC 192k (corte intermediário CRF 14).
+- Versão de referência aprovada: vídeo 1, `BNB_PERGUNTA01_v4.mp4` (BPQB1966, pergunta sobre check-out e avaria).
+
+**Caixinha, extras aprovados (17/11/2026):**
+- **Selos em recorte** (vídeo 3, Superhost e Preferido dos hóspedes): `--overlay "png|t0|t1|cx|cy|largura|sons"` no caixinha.py. Recortes prontos em `kit/assets_cards/selos/` (contorno branco + sombra; Preferido = recorte do topo do print em cartão arredondado). Ficam um pouco abaixo do sticker (y≈500 a 560), Superhost à direita, Preferido à esquerda, entram na palavra que ela cita com "pulo" de escala 0,45 s e saem com fade 0,25 s. Sons do arsenal: Superhost = `swoosh_whoosh_1` + `sino_acerto_ding`; Preferido = `swoosh_15` + `sino_acerto_correct`.
+- **Final sem o gesto de parar a gravação:** terminar ~0,4 s depois da última palavra (variável `CAUDA`, padrão 0,55) e iniciar o fade para a logo ali (vídeo 10).
+- Projeto fechado: `projetos/2026-11-16_caixinha-perguntas/entregas/` (11 vídeos).

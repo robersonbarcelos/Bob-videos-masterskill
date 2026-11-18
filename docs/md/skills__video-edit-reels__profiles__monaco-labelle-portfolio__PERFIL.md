@@ -88,7 +88,7 @@ Mesma estrutura do vídeo Mônaco da FIERGS (ficha V1 moldura, rota SP→POA com
 - **Grafia:** LABELLE (como logo e brand-spec). Nunca citar a Mônaco.
 - **Legendas:** Cormorant 700, `*palavra*` vira itálico dourado; cartão creme translúcido (variante site) com filete dourado; fonte reduz sozinha até 940 px.
 - **Ficha (site):** véu creme 0,80 sobre a foto aérea, título "Porto Alegre *RS*" Cormorant 104, eyebrow "● 55ª CONVENÇÃO NACIONAL UNIMED", km em Cormorant itálico, pílula dourada com texto petróleo, logo LA BELLE entra no canto (250 px).
-- **Cartão final:** branco, logo, "Um banheiro, como o banheiro da sua casa, *pelo tempo que você precisar*" (frase do site), "ATENDEMOS TODO O BRASIL" (flyer), WhatsApp **(11) 95223-2817** (Ana Maria, do flyer; não usar o número da Mônaco), banheiroslabelle.com.br.
+- **Cartão final:** branco, logo, "Um banheiro, como o banheiro da sua casa, *pelo tempo que você precisar*" (frase do site), "ATENDEMOS TODO O BRASIL" (flyer), WhatsApp **(11) 95223-2818** (Ana Maria, do flyer; não usar o número da Mônaco), banheiroslabelle.com.br.
 - **Música:** "Anytime Soon" (Hampus Naeselius), MUS_SS=2, entrada suave que sobe junto com o corpo. Medida por andamento/energia, não ouvida. Ganho final volume 1,5 antes do limitador (pico -2,2 dB).
 - **Inserções:** vídeo 23.35.43 (ss 1.9 d 3.4 e ss 16.2 d 2.8) + fotos 35 (2), 36 (1), 38. Alguns módulos têm faixa azul lateral (aparece nas imagens).
 - **Pendências:** áudio não ouvido; ambient do vídeo 0,16 só na cena de chegada.
@@ -162,7 +162,7 @@ O restaurante (Armazém Bertolotti, turístico, italiano e mineiro) fez a reform
 - **Transição:** galho de buganvília (flores magenta, folhas) cruza a tela na troca ficha→corpo e antes do cartão (`GAL`, `fio` em `completo.py`).
 - **Música:** "I Love You So (Instrumental Version)" de Mr. Steve, The Music Man (pasta `MUSICAS PARA USAR\ESTILOS INSTITUCIONAL`), nível constante desde o início; volume final 1,0, pico -2,0 dB.
 - **Interior:** 1 cena do interior LA BELLE (pasta de materiais): "Qualidade *LABELLE*, até na reforma".
-- **Estrutura:** outdoor, selo, jardim, salão cheio, módulo chega (caminhão), equipe leva, equipe posiciona, módulo pronto ("Pronto para atender"), restaurante não parou, interior LA BELLE, cartão final LA BELLE (WhatsApp (11) 95223-2817).
+- **Estrutura:** outdoor, selo, jardim, salão cheio, módulo chega (caminhão), equipe leva, equipe posiciona, módulo pronto ("Pronto para atender"), restaurante não parou, interior LA BELLE, cartão final LA BELLE (WhatsApp (11) 95223-2818).
 - **Pendências:** não há foto da reforma dos banheiros nem do módulo em uso; áudio não ouvido (não bloqueou a aprovação).
 
 

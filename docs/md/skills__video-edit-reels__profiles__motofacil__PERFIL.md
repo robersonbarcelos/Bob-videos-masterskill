@@ -162,3 +162,13 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 
 ## 11/11/2026: TEMPLATE CLARO SALVO (congelado)
 - Snapshot em `kit/templates/tema_claro/` (overlay_build, titan_kit, icons, kit.css, logo clara, projeto_exemplo.json, LEIA-ME.md). É o padrão de todo vídeo novo Moto Fácil (`"tema":"claro"`); `"escuro"` só se o Diego pedir.
+
+## 16/11/2026: Yamaha Factor 150 preta 2018 aprovada (v1, tema claro)
+- Pedido do cliente: placa não pode aparecer. Solução: escolher takes fora dos trechos com placa (conferir 1 quadro/s da fonte antes de fixar os takes). Música ES New York City Punks (145 BPM: cut 7, gancho/fim 14). Painel desta moto não mostra km (só teste 88/0): km só no selo.
+
+## 16/11/2026: Titan Fan 160 Flex 2022 aprovada (v1) + SELOS EM GRADE (novo padrão)
+- Selos ANO/KM/selo3/REVISADA em 2 colunas na parte inferior (mesma grade da capa: x 56 e 552, y 1390 e 1510, escala .86), título desce só até y+200 (acima da grade). Ativar com `"selos":"grade"` no projeto.json; `pilha` (centro) é o modo antigo. Diego não gostou dos dados empilhados no meio da tela: usar GRADE como padrão.
+
+## Biz 125 ES preta 2013 aprovada (v2, tema claro, selos em grade)
+- Música ES Torpedo (140 BPM: cortes 7 batidas, gancho/fecho 14, batida 0,428), queda 27,5 s.
+- Evitar na fonte trechos de close do painel com giro/tremida (20-23 s); trocar por take estável em vez de remover take (remover quebra a sincronia do fecho: manter sempre 8 takes).
