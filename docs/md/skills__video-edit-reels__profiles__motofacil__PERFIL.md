@@ -172,3 +172,7 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 ## Biz 125 ES preta 2013 aprovada (v2, tema claro, selos em grade)
 - Música ES Torpedo (140 BPM: cortes 7 batidas, gancho/fecho 14, batida 0,428), queda 27,5 s.
 - Evitar na fonte trechos de close do painel com giro/tremida (20-23 s); trocar por take estável em vez de remover take (remover quebra a sincronia do fecho: manter sempre 8 takes).
+
+## Titan Fan ESDI 150 Flex 2014 aprovada (v1, tema claro, selos em grade)
+- Sem foto do cliente: capa = primeiro quadro do vídeo (crop 576x420 do quadro, fundo desfocado); fica mais suave que foto.
+- Música damhall-biker-trail (120 BPM), queda 16,5 s. Selo 3 = FLEX (bomba); "toda revisada" já é coberto pelo selo REVISADA.

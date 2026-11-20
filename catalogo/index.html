@@ -88,6 +88,15 @@
   .tr-ok textarea { flex:1 1 260px; min-height:34px; background:var(--bg); color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:6px 9px; font:inherit; font-size:13px; resize:vertical; }
   .tr-fora { color:var(--mut); font-size:13px; margin:4px 0 0; }
   .tr-saida { margin:8px 0 0; padding-left:18px; font-size:13.5px; } .tr-saida li { margin:3px 0; }
+
+  #gres { display:none; position:fixed; z-index:60; width:min(520px,calc(100vw - 16px)); max-height:70vh; overflow:auto; background:var(--panel); color:var(--tx); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.18); padding:6px; font-size:14px; }
+  #gres .gh, #gres .gv { padding:8px 10px; color:var(--mut, #6b7280); font-size:13px; }
+  #gres .gg { padding:4px 0; border-top:1px solid var(--line); }
+  #gres .gt { display:flex; justify-content:space-between; gap:8px; padding:6px 10px; font-size:12px; color:var(--mut, #6b7280); }
+  #gres .gt a { color:var(--acc); cursor:pointer; font-weight:600; }
+  #gres .gi { display:flex; justify-content:space-between; gap:10px; padding:7px 10px; border-radius:8px; cursor:pointer; }
+  #gres .gi:hover { background:var(--bg); }
+  #gres .gi em { color:var(--mut, #6b7280); font-style:normal; font-size:12px; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@
   <div class="sub" id="sub"></div>
 </header>
 <nav><div class="navin"><div class="secs" id="secs"></div><div id="tabs" style="display:flex;flex-wrap:wrap;gap:8px"></div><input id="busca" placeholder="Buscar (ex.: número, gráfico, chat, 3d, mapa)"></div></nav>
+<div id="gres"></div>
 <main id="main"></main>
 <script src="dados.js"></script>
 <script>
@@ -131,9 +141,83 @@ let aba = location.hash.slice(1) || 'comecar', filtro = null, limite = 60;
 if (VELHAS[aba]) { [aba, sub] = [VELHAS[aba][0], VELHAS[aba][1] || sub]; }
 if (!ABAS.find(a => a[0] === aba)) aba = 'comecar';
 $('#sub').textContent = `Central de vídeo: comece pela aba Começar · tudo o que a central sabe fazer em edição, motion e animação · gerado em ${D.gerado}`;
-$('#busca').oninput = () => { limite = 60; render(); };
-const q = () => $('#busca').value.trim().toLowerCase();
-const has = (o) => !q() || JSON.stringify(o).toLowerCase().includes(q());
+const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-_.]+/g, ' ').replace(/\s+/g, ' ');
+const q = () => norm($('#busca').value.trim());
+const has = (o) => !q() || norm(JSON.stringify(o)).includes(q());
+$('#busca').oninput = () => { limite = 60; render(); buscaGlobal(); };
+$('#busca').onfocus = () => buscaGlobal();
+
+// ---------- Busca global (20/11/2026): acha o material RAIZ em qualquer aba; clicar leva para a aba certa ----------
+// Casa pelo NOME/ID do item (e tipo, no caso de cards). Itens que só citam o termo na descrição ficam recolhidos.
+let IDX = null, CITAM = false;
+function idxMontar(){
+  const L = [], add = (a, sb, t, k, o, chaves, qj, extra) => { if (t) L.push(Object.assign({ a, sb, t: String(t), k, qj: qj || t, ch: norm(chaves.join(' ')), txt: norm(JSON.stringify(o)) }, extra || {})); };
+  (S.aprovados || []).forEach(o => add('aprovados', null, o.nome, 'estilo aprovado', o, [o.nome]));
+  (S.pecas || []).forEach(o => add('pecas', null, o.nome, 'peça aprovada', o, [o.nome, o.tipo]));
+  (S.clientes || []).forEach(o => add('clientes', null, o.nome || o.slug, 'cliente', o, [o.nome, o.slug]));
+  (S.nossos || []).forEach(o => add('nossos', null, o.nome, 'teste', o, [o.nome]));
+  (S.legendas || []).forEach(o => add('legendas', null, o.nome, 'legenda', o, [o.nome]));
+  (S.legendas_perfil || []).forEach(o => add('legendas', null, o.nome, 'legenda de perfil', o, [o.nome]));
+  (S.talking || []).forEach(o => add('talking', null, o.nome || o.fx, 'talking head', o, [o.nome, o.fx]));
+  (S.cards || []).forEach(o => add('cards', 'cards', o.id, 'card', o, [o.id, o.variante, o.tipo], o.id, { est: o.estilo, tp: o.tipo }));
+  // um item por ESTILO de card (ex.: "Papel explicativo" = 01-papel-explicativo), com a contagem de cards
+  const ne = {}; (S.cards || []).forEach(o => ne[o.estilo] = (ne[o.estilo] || 0) + 1);
+  Object.keys(ne).forEach(e => add('cards', 'cards', e.replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()) + ' (' + e + ')', 'estilo de cards · ' + ne[e], { e }, [e], e));
+  (S.registro || []).forEach(o => add('cards', 'registro', o.titulo || o.nome, 'bloco HyperFrames', o, [o.titulo, o.nome]));
+  (S.componentes || []).forEach(o => add('cards', 'componentes', o.nome, 'componente Hypit', o, [o.nome]));
+  (S.transicoes || []).forEach(o => add('transicoes', null, typeof o === 'string' ? o : o.nome, 'transição', o, [typeof o === 'string' ? o : o.nome]));
+  (S.transicoes_mov || []).forEach(o => add('transicoes', null, o.nome, 'transição (dicionário)', o, [o.nome, o.id]));
+  (S.sons || []).forEach(o => add('sons', null, o.nome, 'som', o, [o.nome]));
+  (S.animacao || []).forEach(o => add('animacao', null, o.nome || o.slug, 'estilo de animação', o, [o.nome, o.slug]));
+  (S.inspiracoes || []).forEach(o => add('inspiracoes', null, (o.cat ? o.cat + ' · ' : '') + (o.a || ''), 'inspiração', o, [o.a, o.cat]));
+  (S.curvas || []).forEach(o => add('curvas', null, o.pt, 'curva', o, [o.pt, o.orig]));
+  (S.jogadas || []).forEach(o => add('jogadas', null, o.id + ' · ' + (o.mec || ''), 'jogada', o, [o.id, o.mec], o.id));
+  (S.movimentos || []).forEach(o => add('movimentos', null, o.nome, 'movimento', o, [o.nome, o.id]));
+  (S.narrativas || []).forEach(o => add('narrativas', null, o.nome, 'formato de narrativa', o, [o.nome, o.id]));
+  (S.viradas || []).forEach(o => add('viradas', null, o.nome, 'tipo de virada', o, [o.nome]));
+  return L;
+}
+function irPara(a, sb, qj){
+  aba = a; if (sb) sub = sb; filtro = null; limite = 60; location.hash = a;
+  if (qj != null) $('#busca').value = qj;
+  $('#gres').style.display = 'none'; render(); window.scrollTo(0, 0);
+}
+function buscaGlobal(){
+  const box = $('#gres'), t = q();
+  if (!t) { box.style.display = 'none'; return; }
+  if (!IDX) IDX = idxMontar();
+  const raiz = [], citam = [];
+  IDX.forEach(r => { if (r.ch.includes(t)) raiz.push(r); else if (r.txt.includes(t)) citam.push(r); });
+  // cards: muitas variantes do mesmo tipo viram UMA linha de família (ex.: 60 lower-thirds do vidro escuro)
+  const fam = {}, lista = [];
+  raiz.forEach(r => { if (r.a === 'cards' && r.est) (fam[r.est + '|' + r.tp] = fam[r.est + '|' + r.tp] || []).push(r); else lista.push(r); });
+  Object.values(fam).forEach(g => {
+    if (g.length > 3) lista.push({ a: 'cards', sb: 'cards', t: g[0].tp + ' · ' + g[0].est, k: g.length + ' variantes', qj: $('#busca').value.trim() });
+    else g.forEach(r => lista.push(r));
+  });
+  const mostrar = CITAM ? lista.concat(citam.map(r => Object.assign({}, r, { cit: 1 }))) : lista;
+  const por = {};
+  mostrar.forEach(r => (por[r.a] = por[r.a] || []).push(r));
+  const ordem = ABAS.map(x => x[0]).filter(x => por[x]);
+  const total = mostrar.length;
+  const r0 = $('#busca').getBoundingClientRect();
+  box.style.top = (r0.bottom + 6) + 'px'; box.style.right = Math.max(8, innerWidth - r0.right) + 'px'; box.style.display = 'block';
+  const rodape = citam.length ? `<div class="gh"><a id="gcit" style="color:var(--acc);cursor:pointer;font-weight:600">${CITAM ? 'esconder' : 'mostrar também'} ${citam.length} item${citam.length > 1 ? 's' : ''} que só citam "${esc($('#busca').value.trim())}" na descrição</a></div>` : '';
+  if (!total) { box.innerHTML = `<div class="gv">Nenhum material com esse nome. </div>` + rodape; const c = $('#gcit'); if (c) c.onclick = () => { CITAM = !CITAM; buscaGlobal(); }; return; }
+  box.innerHTML = `<div class="gh">${total} material${total > 1 ? 'is' : ''} em ${ordem.length} aba${ordem.length > 1 ? 's' : ''}. Clique para abrir.</div>` + ordem.map(x => {
+    const ab = ABAS.find(y => y[0] === x), sec = (SECOES.find(y => y[0] === ab[4]) || [0, ''])[1], l = por[x];
+    return `<div class="gg"><div class="gt"><span>${esc(sec)} › <b>${esc(ab[1])}</b></span></div>` +
+      l.slice(0, 6).map((y, i) => `<a class="gi" data-ir="${x}" data-sb="${y.sb || ''}" data-i="${x}:${i}"><span>${esc(y.t.length > 70 ? y.t.slice(0, 70) + '…' : y.t)}</span><em>${esc(y.k)}${y.cit ? ' · só cita' : ''}</em></a>`).join('') +
+      (l.length > 6 ? `<div class="gt"><span>+ ${l.length - 6} nesta aba</span><a data-ir="${x}" data-sb="${l[0].sb || ''}" data-i="${x}:all">abrir a aba</a></div>` : '') + `</div>`;
+  }).join('') + rodape;
+  box.querySelectorAll('[data-ir]').forEach(el => el.onclick = () => {
+    const [x, i] = (el.dataset.i || ':').split(':'), alvo = i === 'all' ? null : por[x][+i];
+    irPara(el.dataset.ir, el.dataset.sb, alvo ? alvo.qj : null);
+  });
+  const c = $('#gcit'); if (c) c.onclick = () => { CITAM = !CITAM; buscaGlobal(); };
+}
+document.addEventListener('click', e => { if (!e.target.closest('#gres') && e.target.id !== 'busca') $('#gres').style.display = 'none'; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#gres').style.display = 'none'; });
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function hoverVideo(el){ const v = el.querySelector('video'); if(!v) return; el.onmouseenter = () => { if(!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }; el.onmouseleave = () => v.pause(); }
