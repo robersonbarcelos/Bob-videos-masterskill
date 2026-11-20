@@ -27,8 +27,8 @@ Aula gravada pelo Fabiano (pessoa falando para a câmera, plano único, 16:9) co
 ## 5. Fecho
 Última palavra + 0,9 s: imagem funde para navy #06213A em ~1,3 s e a logo desliza do canto ao centro (transform x, y, scale; 760 px), fica parada ~2 s (jogadas PL0016/PL0039). Rótulo, painéis e legenda já saíram.
 
-## 6. Qualidade (regra do usuário)
-Prévia no chat pode ser leve (720p, crf 24, `compor_aula.py --modo previa`), avisando que é prévia. O FINAL aprovado é o MASTER na resolução da fonte: H.264 crf 13 preset slow (~25 Mbps), AAC 256k, tags BT.709 (colorspace/primaries/trc, range tv). Conferência: mesma imagem alinhada quadro a quadro dá PSNR Y ~44 dB contra o original (transparente). Só uma versão em entregas/.
+## 6. Qualidade (regra do usuário; classes A/B/C em ENTREGA-MODELO.md §2)
+Aulas do curso = classe C (master). Prévia no chat pode ser leve (720p, crf 24, `compor_aula.py --modo previa`), avisando que é prévia. O FINAL aprovado é o MASTER na resolução da fonte: H.264 crf 13 preset slow (~25 Mbps), AAC 256k, tags BT.709 (colorspace/primaries/trc, range tv). Conferência: mesma imagem alinhada quadro a quadro dá PSNR Y ~44 dB contra o original (transparente). Só uma versão em entregas/.
 
 ## 7. Fluxo e arquivos (próximas aulas)
 1. Copiar `projetos/2026-11-20_aula-boas-vindas/fonte/` (build.py, template.tpl, fonts, gsap.min.js, assets/logo) para a nova aula. 2. `python ferramentas/ler-referencia/ler_referencia.py <aula.mp4> <projeto>/referencia --passo 3` (transcrição com tempos em leitura.json). 3. Escolher ≤5 painéis ligados a frases fortes (nada que repita a legenda), tempos pelas palavras (`when()` do build.py). 4. Quadros de conferência: `SIDE=left python build.py preview <tempos>` e `hf.py snapshot` (tempos em ordem CRESCENTE, senão logo e rótulo somem da captura). 5. Render: `hf.py render <fonte> --format webm --quality delivery --fps 30 --output overlay.webm` (~7 min para 2,5 min). 6. `clientes/fbrasil-academy/compor_aula.py` (previa e final). 7. QA: loudness (ebur128), pretos/congelado/silêncio, 12+ quadros reais do vídeo pronto (inclusive onde há legenda trocando). 8. `fechar_projeto.py` e apagar versões antigas.

@@ -55,6 +55,7 @@ Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, exp
 Em C, D e B o **Arsenal ONE TAKE** (`biblioteca-motion/arsenal-one-take/DINAMICAS.md`) entra sempre: cena vira a próxima, câmera operador.
 
 ## G2 · Formato
+**Classe de qualidade do final (obrigatório, `ENTREGA-MODELO.md` §2):** A Leve (Reels rápido, WhatsApp) · B Alta (YouTube, institucional, portfólio, anúncio, Reels elaborado ou longo) · C Master (aula/plataforma, arquivo de guarda, fonte em taxa alta). Perguntar junto da plataforma; o padrão é A para Reels curto e B para o resto. Prévia no chat pode ser leve, o final aprovado sai na classe escolhida.
 Proporção (9:16 padrão Reels · 1:1 · 4:5 · 16:9) · duração alvo · plataforma · narração (gravada / voz do Diego no ElevenLabs / sem) ·
 legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o perfil já define, não perguntar.
 
@@ -194,6 +195,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 | Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
 | Copy na tela | `bob-copy-qa` | todos |
 | Talking Head Effects: rosto livre, zonas do Reels, marca do cliente, dado real | folha de `fx.py --still` + auto-revisão de `biblioteca-motion/talking-head-effects/GUIA.md` §6 | vídeo com efeito sobre a pessoa |
+| Qualidade do final (classe A/B/C do G2) | `ffprobe` (resolução, fps, taxa, tags de cor) + `ebur128`; classe C: PSNR do brilho ≥ 42 dB contra a fonte alinhada | todos |
 | Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
 Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final salvo** (ENTREGA-MODELO.md §3b). Toda entrega segue `ENTREGA-MODELO.md` (vídeo dentro da conversa: copiar para a pasta da sessão, `SendUserFile` em render, título `vN`, "O que mudou", o que foi e não foi conferido).
 

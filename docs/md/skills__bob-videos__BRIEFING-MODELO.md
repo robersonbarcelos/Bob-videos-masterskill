@@ -9,7 +9,7 @@ Tipo (A edição · B edição+motion · C motion do zero · D animação · E c
 Rota/skill:
 
 ## G2 · Formato
-Proporção: · Duração: · Plataforma: · Narração: · Legenda: · CTA: · Prazo:
+Proporção: · Duração: · Plataforma: · Narração: · Legenda: · CTA: · Prazo: · **Classe de qualidade do final (A leve / B alta / C master):**
 
 ## GN · Narrativa (bob-storytelling)
 Pergunta dramática: ·
