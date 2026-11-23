@@ -195,7 +195,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 | Layout/contraste HyperFrames | `hf.py check <pasta>` | motion |
 | Copy na tela | `bob-copy-qa` | todos |
 | Talking Head Effects: rosto livre, zonas do Reels, marca do cliente, dado real | folha de `fx.py --still` + auto-revisão de `biblioteca-motion/talking-head-effects/GUIA.md` §6 | vídeo com efeito sobre a pessoa |
-| Qualidade do final (classe A/B/C do G2) | `ffprobe` (resolução, fps, taxa, tags de cor) + `ebur128`; classe C: PSNR do brilho ≥ 42 dB contra a fonte alinhada | todos |
+| Qualidade do final (classe A/B/C do G2) | `ffprobe` (resolução, fps, taxa, tags de cor) + `ebur128`; classe C: SSIM ≥ 0,98 e PSNR do brilho ≥ 36 dB contra a fonte (mesmo retime, média de 30 s) | todos |
 | Aprovação de cliente | `ferramentas/comparador` (antes × depois) | quando houver versão anterior |
 Nunca publicar. **Ao aprovar, sempre mostrar o link da pasta e do arquivo final salvo** (ENTREGA-MODELO.md §3b). Toda entrega segue `ENTREGA-MODELO.md` (vídeo dentro da conversa: copiar para a pasta da sessão, `SendUserFile` em render, título `vN`, "O que mudou", o que foi e não foi conferido).
 
