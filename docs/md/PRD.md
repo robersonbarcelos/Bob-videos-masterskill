@@ -50,7 +50,7 @@ Usuário ──► bob-videos (ORQUESTRADOR) ◄──► Biblioteca HTML (catal
 |---|---|---|
 | Orquestrador `bob-videos` | `skills/bob-videos/` (SKILL.md, BRIEFING-MODELO.md, perfil.py, broll_plano.py, freepik_busca.py, sincronizar.py) | novo, testado |
 | Edição | `skills/video-edit-reels/` (fonte oficial em `~/.claude/skills`) | estável; 7 perfis de cliente |
-| Motion | `skills/video-motion-hf/` (7 receitas, hf.py, card_reels, aplicar_overlay, look, continuidade, onetake) + `motor-hyperframes/` 0.8.145 | estável |
+| Motion | `skills/video-motion-hf/` (7 receitas, hf.py, card_reels, aplicar_overlay, look, continuidade, onetake) + `motor-hyperframes/` 0.9.83 | estável |
 | Arsenal ONE TAKE | `biblioteca-motion/arsenal-one-take/` (dinamicas.js com 11 dinâmicas, DINAMICAS.md) | novo, usado no ACHEI v5 |
 | Biblioteca de motion | `biblioteca-motion/` (406 cards, peças, marcas, legendas, transições, curvas, jogadas) | estável |
 | Animação | `BOB-ANIMACOES/` (animate, opuscar, hand-drawn, personagens) | 4 motores testados |
@@ -129,7 +129,7 @@ Clonar fora da central → ler → comparar com o que existe → agregar só com
 - Dependências pesadas isoladas (`.venv`, `node_modules` locais).
 - Telemetria do HyperFrames desligada; nenhum upload de mídia de cliente.
 - Chaves só em `.env` fora do git: `BOB-videos/.env` (ElevenLabs, Freepik), `get-brolls/.env` (Pixabay).
-- Versões fixadas: HyperFrames 0.8.145, Playwright 1.58.0, torch 2.11 cu128.
+- Versões fixadas: HyperFrames 0.9.83, Playwright 1.58.0, torch 2.11 cu128.
 - Tokens: receitas curtas; referências lidas só no trecho apontado.
 
 ## 8. Métricas medidas

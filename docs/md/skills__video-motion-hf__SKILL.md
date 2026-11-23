@@ -8,7 +8,7 @@ metadata:
 # Motion e acabamento premium (HyperFrames)
 
 Central: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos/CENTRAL.md` (mapa de qual fluxo usar).
-Motor: `BOB-videos/motor-hyperframes` (CLI 0.8.145 fixado). Projetos: `BOB-videos/projetos-motion/<cliente>-<peca>/`. Peças aprovadas reutilizáveis: `BOB-videos/biblioteca-motion/`.
+Motor: `BOB-videos/motor-hyperframes` (CLI 0.9.83 fixado). Projetos: `BOB-videos/projetos-motion/<cliente>-<peca>/`. Peças aprovadas reutilizáveis: `BOB-videos/biblioteca-motion/`.
 **Fonte oficial desta skill:** `BOB-videos/skills/video-motion-hf/` (SKILL.md, receitas, scripts, referência). Todo caminho relativo abaixo (`receitas/`, `scripts/`, `referencia-hyperframes/`) é relativo a essa pasta. A cópia em `~/.claude/skills/video-motion-hf` tem só este SKILL.md; depois de editar, rodar `python scripts/sincronizar.py`.
 
 ## Regra de ouro
