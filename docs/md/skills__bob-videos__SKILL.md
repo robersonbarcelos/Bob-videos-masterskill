@@ -8,7 +8,7 @@ description: "ORQUESTRADOR e porta de entrada de todo vídeo da central BOB-vide
 Como o production-orchestrator-sms do Master, mas para vídeo: interpreta o pedido, roda os portões, chama as skills de gancho/roteiro/copy, roteia para a skill de produção certa e cobra os gates de saída. Pedidos de vídeo que chegarem pelo orquestrador do Master também caem aqui.
 
 Central: `C:/Users/Pichau/Downloads/intus-newsletter/SKILLS/BOB-videos` (mapa completo em `CENTRAL.md`).
-Nenhum vídeo começa sem passar pelos portões G0 a G8. Cada portão termina com aprovação do usuário.
+Nenhum vídeo começa sem passar pelos portões G0 a G8 (mais o GC quando o plano usa recorte de imagem). Cada portão termina com aprovação do usuário.
 
 **Mapa dos gates:** `skills/bob-videos/gates.json` é a fonte única de ordem, condição (rota, pessoa falando, narração, B-roll, referência), skill, motor, comando e abas de cada gate, mais as restrições por cliente. A aba **Começar** da biblioteca desenha o trilho a partir dele. Mudou um gate aqui? Mudar também no gates.json (a auditoria confere).
 
@@ -134,6 +134,19 @@ Antes de escrever qualquer código de cena: para **cada cena**, 2 ou 3 ideias de
 e pontuar no checklist das 10 alavancas (profundidade, dado real como herói, objeto certo, um herói por momento, ação na palavra,
 câmera viva, hierarquia, camadas de vida, som casado, respiro da fala 3,0-3,4 pal/s). PARAR e pedir aprovação.
 **Vocabulário de movimento (obrigatório):** cada ideia de motion nomeia o movimento, nesta ordem de prioridade: (1) o que já é nosso: dinâmica do Arsenal ONE TAKE para a passagem (`arsenal-one-take/DINAMICAS.md`, 11: Transformar, Abrir do sujeito, Atravessar, Câmera operador, Chicote, Cursor causa, Aperto, Dividir/juntar, Chegar/sair, Digitar, Respirar), ID da jogada (`jogadas/consultar.py`), curva (`curvas/CURVAS.md`) e transição (`transicoes/referencia/`); (2) o dicionário motion-prompt, para o movimento DENTRO da cena que nossa biblioteca não nomeia (aba **Movimentos, enquadramento e transições** da biblioteca, 192 nomes em pt-BR, `BOB-ANIMACOES/motion-prompt-ptbr.json`: mask reveal, stagger, pop-in, whip pan, dolly zoom...), sempre com duração e intensidade no formato do "Como pedir" (ex.: "Chicote para a cena 3 + mask reveal de baixo, 0,6 s, linha a linha, curva pousoSuave"). Cena sem nenhum nome de movimento = cena parada; reescrever.
+
+## GC · Recortes: prévia aprovada antes de montar e renderizar (obrigatório quando o plano usa recorte de imagem)
+Vale para produto, máquina, placa, selo ou bloco recortado de uma arte do cliente, ou qualquer elemento tirado do fundo. O recorte é a parte do vídeo em que o usuário mais reprova (filete dourado solto, cunha clara, mancha, dente na borda, produto cortado), então ele é aprovado ANTES de entrar na composição.
+1. **Escolher a ferramenta pelo tipo de peça:**
+   | Peça | Ferramenta |
+   |---|---|
+   | Bloco com borda colorida e formato repetido (painel de preço, placa, barra de condição) | `skills/bob-videos/ferramentas/recortar_bloco_borda.py` (recorte pela geometria da borda + auditoria automática; `--ref-contorno`/`--recuo` quando um produto cobre a borda) |
+   | Produto ou objeto solto numa arte | SAM 2 com pontos positivos (`ferramentas/separacao-objetos`, ver `clientes/servitec/projetos/2026-11-24_ofertas-black-friday/fonte/recorta_oferta.py`): caixa de busca, vários pontos sobre o objeto, manter todos os componentes grandes |
+   | Máquina de folha de catálogo de fundo claro | `skills/bob-videos/ferramentas/recortar_catalogo.py` |
+   | Selo octogonal ou metálico | medir a borda do metal por saturação (sombra do cartão é cinza quente, o metal é neutro) |
+2. **Conferir como o usuário vai conferir:** folha ampliada (2x ou mais) de cada recorte sobre magenta E sobre a cor real do fundo do vídeo, olhando cantos, pontas, topo e base. Rodar a auditoria automática (`recortar_bloco_borda.py` já gera `_auditoria.png`); a checagem de "pixel claro" é só informativa, então a conferência visual continua obrigatória. Nunca retocar com inpaint perto de texto. Peça com defeito que não dá para corrigir sai (ou vira cartão branco, se o usuário aceitar).
+3. **PARAR e mostrar a folha dos recortes ampliados ao usuário** (SendUserFile). Só com "aprovo o recorte" segue para a composição. Correção pedida → refazer, mostrar de novo, não reaproveitar aprovação anterior.
+4. Aprovado: salvar as peças em `assets/` do projeto e registrar o método e as armadilhas no `PERFIL.md` do cliente. Os quadros do G8 e o render só usam peças aprovadas aqui.
 
 ## G8 · Quadros-chave antes do render (obrigatório)
 `hf.py snapshot` (ou folha do motor) com 1 quadro por cena, já com personagem/legenda compostos, em uma folha. PARAR e pedir aprovação.
