@@ -176,3 +176,7 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 ## Titan Fan ESDI 150 Flex 2014 aprovada (v1, tema claro, selos em grade)
 - Sem foto do cliente: capa = primeiro quadro do vídeo (crop 576x420 do quadro, fundo desfocado); fica mais suave que foto.
 - Música damhall-biker-trail (120 BPM), queda 16,5 s. Selo 3 = FLEX (bomba); "toda revisada" já é coberto pelo selo REVISADA.
+
+## Yamaha Fazer 250 2008 aprovada (v1, tema claro, selos em grade)
+- Pedido era música GERADA (rock leve, batidas acompanhando transições); entreguei faixa existente (Riding High) por interpretação errada e o Diego manteve assim. Quando pedirem "música estilo X" sem citar arquivo, perguntar/gerar pela ElevenLabs /v1/music (chave no .env) antes de usar a biblioteca.
+- Sem cor informada: l3 = "250 CC" (cilindrada); legendas salvas em LEGENDAS.md na pasta do projeto.

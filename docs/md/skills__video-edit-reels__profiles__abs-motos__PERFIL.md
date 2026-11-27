@@ -51,3 +51,17 @@ HyperFrames (skill video-motion-hf) por cima de uma BASE SEM TEXTO. Geradores: `
 3. `python scripts/finalizar.py [peca]` → cor por trecho + overlay + sons + mix final.
 Scripts usam caminhos do projeto `BOB-videos/abs moto` (ajustar MAT/MUS para material novo).
 Pendências: checar audibilidade do impacto grave sob a música (não medida); Story seco no padrão V3 não feito.
+
+## 9. Acabamento Glossy ABS (aprovado 25/11/2026, Black Friday Biz v2)
+Projeto: `BOB-videos/clientes/abs-motos/projetos/2026-11-25_black-friday-biz/` (scripts em `fonte/`: tempos_bf.py, build_bf.py, gerar_bf.py, finalizar_bf.py). O cliente reprovou os cards chapados em Anton ("lixo de baixa qualidade"): para vídeos com serviço mostrado, usar este acabamento.
+- **Pílula vermelha com brilho** (igual ao card do cliente): gradiente #FF6A5E, #E53935, #C62828, #951818, borda branca 30%, reflexo que passa (animar `x`, nunca `left`), skew -8°, texto Montserrat 900 itálico (o compilador da HyperFrames embute). Variações: escura (ponte), verde (virada, contraste com texto branco), branca (placa da logo), dourada (etiqueta).
+- **Saindo da peça:** mira amarela na peça, linha de chamada, pílula com o nome da peça, selo metálico "FEITO n/8", etiqueta dourada. Âncora medida por quadro com grade de coordenadas; clipe em movimento usa a posição do meio do corte.
+- **Texto dos passos:** etiqueta = nome do serviço (TROCA, LIMPEZA, REGULAGEM, AJUSTE), pílula = peça. Nunca "LIMPO" nem "REGULADAS" (reprovado). Palavras do mecânico: limpeza de bico, regulagem de válvula, troca de vela.
+- **Fechamento aprovado:** "CHEGOU PRECISANDO DE REVISÃO. / SAIU PRONTA PRA RODAR." ("SUJA" soa como se só tivesse sido lavada).
+- **Gancho:** primeiro quadro já com título; logo ABS (transparente 265x64, ampliada com Lanczos) numa placa branca acima da pílula; sem selo "ANTES".
+- **Material:** clipes "revisao suja completa" e "completa2" têm barras gravadas de 280 px (conteúdo 720x720: `crop=720:720:0:280`, depois fundo desfocado); fotos de story: 653 `crop=720:1032:0:200`, 657 `crop=720:1081:0:96`. Medir barras por desvio padrão de linhas, não por cropdetect.
+- **Som:** Racing Hard Driving (pasta "mais rock") editada na batida (batida 0,3569 s; trechos 64,17 / 83,08 pausa sob a fala / 105,24 volta forte); efeitos só do arsenal real (swoosh_whoosh, swoosh_08, rise_cinematico_19, clique_mouse); falas reais cortadas no silêncio entre palavras (medir energia e transcrever cada corte), loudnorm das falas fora do grafo, final -14,2 LUFS.
+- **Oferta (card do cliente):** Revisão Geral de R$ 280 por R$ 220, válido para Fan, Titan 150, Biz 100/125 e YBR 150, selo "R$ 60 A MENOS", "PARA DEIXAR SUA MOTO EM DIA.", sem data de validade.
+- **Gate:** `hf.py check` com 0 erros (shine por transform; `data-layout-allow-occlusion` no contorno do preço; título no quadro 0; nada parado 3 s). Avisos de zona segura são só aviso: as pílulas ficam na faixa baixa onde o Reels pode pôr a legenda.
+- **Cuidados:** não afirmar cor nem ano da moto; placa SUN 1B86 aparece no "revisao suja completa" a ~16 s (não usar); clipes da pasta `outros` (Freitas Express) são de outra oficina.
+- **Pendências:** mira de "PNEU E RELAÇÃO" cai na base do amortecedor; pílula do passo 1 cobre parte do filtro novo; falas conferidas por transcrição, não de ouvido.
