@@ -50,6 +50,8 @@ Perguntar só: público e objetivo DESTE vídeo (seguir, comentar, clicar, vende
 | I · **Lançamento de site ou produto** (15-25 s, interface real, música no ritmo) | **video-motion-hf** receita 8 (+ modelos e método huashu-motion no G3) | plano + tom aprovados, trilha com marcas por cena, legibilidade 0,3 s/palavra, continuidade, capa no quadro 0, texto do post |
 | H · ONE TAKE (estudo, NÃO publica) | receita 7 | só quando o usuário escrever "ONE TAKE" |
 
+**Preparo da filmagem (rotas A e B, só quando o `ferramentas/ffmpeg-skill` estiver instalado; ver `ferramentas/ffmpeg-skill/LEIA-ME.md`):** antes do `reels.py`, `probe.py` para conhecer a filmagem; se vier em HDR ou Dolby Vision, `color.py --to-sdr`; imagem trepidada, `stabilize.py`; cena noturna com ruído, `denoise.py`. Sempre `--dry-run` antes. O fluxo editorial continua no `reels.py`.
+
 Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, explicação com apresentador, demonstração narrada, short-drama): ler o roteiro do formato em `biblioteca-motion/referencia-hypit/formatos/` antes do plano de cenas.
 
 Em C, D e B o **Arsenal ONE TAKE** (`biblioteca-motion/arsenal-one-take/DINAMICAS.md`) entra sempre: cena vira a próxima, câmera operador.
@@ -209,6 +211,7 @@ Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as 
 | Gate | Comando | Vale para |
 |---|---|---|
 | QA técnico (pretos, congelados, áudio, legenda) | `reels.py qa <video>` | todos |
+| Plataforma PASS/WARN/FAIL (só quando o ffmpeg-skill estiver instalado) | `ferramentas/ffmpeg-skill/repo/scripts/check.py <video> --platform reels --content` | rotas A e B |
 | Som (picos, cliques, níveis) | `verificar_som.py` | todos com efeitos |
 | Efeitos REAIS (nunca sintetizados) | `sons/arsenal` + `sons/cc0-kenney`, alinhados pelo pico; listar os arquivos usados | todos com efeitos |
 | Música: 2 mixagens (atual × carve) | `reels.py render` / `fonte/som.py` | todos com música |

@@ -388,7 +388,7 @@ function render(){
   if (aba === 'animacao') {
     const mot = [...new Set(S.animacao.map(a => a.motor))].map(m => [m, S.animacao.filter(a => a.motor === m).length]);
     const L = S.animacao.filter(a => has(a) && (!filtro || a.motor === filtro));
-    h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="../${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags">${selo(a.selo)}<span class="tg">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
+    h += chips(mot) + `<div class="grid">${L.map(a => `<div class="it"><div class="media"><img loading="lazy" src="${/^https?:/.test(a.img) ? '' : '../'}${esc(a.img)}" alt=""></div><div class="body"><div class="t">${esc(a.nome)}</div><div class="d">${esc(a.desc)}</div><div class="tags">${selo(a.selo)}<span class="tg">${esc(a.motor)}</span><span class="tg">${esc(a.slug)}</span></div></div></div>`).join('')}</div>`;
   }
   if (aba === 'talking') {
     const T = S.talking || [];

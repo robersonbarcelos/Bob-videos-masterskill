@@ -33,3 +33,7 @@ Base: compare.html do Barty-Bart (MIT), traduzido.
 - **Para quê:** medir de um vídeo de referência a fala com tempo, palavras por segundo, cortes fortes e volume, para preencher a ficha de storytelling sem depender do Gemini (cota de 20 chamadas/dia).
 - **Uso:** `python analisar_video.py --pasta <categorias> --lote N --tamanho 10 --saida <pacotes>` e depois `python agregar.py --pacotes <pacotes> --saida biblioteca-narrativa/METRICAS-VIDEOS.md`. Detalhe em `analisar-video/LEIA-ME.md`.
 - **Velocidade:** ~2 s de processamento por segundo de vídeo (modelo `medium` em CPU).
+
+## ffmpeg-skill/ · caixa de ferramentas FFmpeg (A INSTALAR pelo usuário)
+- **Para quê:** HDR para SDR, estabilizar, reduzir ruído, alinhar câmeras, conferir o final por plataforma (PASS/WARN/FAIL) e presets de exportação. Complementa o `reels.py`, não o substitui.
+- **Estado:** auditado por leitura em 29/11/2026 (sem rede, sem `shell=True`); versão fixada `v4.35.0`; instalação isolada, comandos em `ffmpeg-skill/LEIA-ME.md`. Não instalar como skill global.
