@@ -195,7 +195,6 @@ Registrar no BRIEFING.md: voz escolhida, motor, idioma(s), autorização de clon
 3. As ideias são a **base da busca**: `broll_plano.py brief <projeto>` gera `projeto_brolls/BRIEF.md` do get-brolls só com as ideias banco/ambos e valida. `broll_plano.py status <projeto>` mostra o que falta do usuário.
 4. Busca e aprovação pelo get-brolls (`get-brolls/SKILL.md`): `gb.py brief` (comandos prontos por ideia) → `search` → `preview` → `review` (página de aprovação) → `fetch` (só o trecho aprovado) → `deliver` (com `ORIGEM.md` de direitos por clipe). Nada entra no vídeo sem aprovação.
 5. Uso em cliente: conferir a licença no `ORIGEM.md`; YouTube só com permissão clara.
-6. Imagem ou clipe em baixa resolução (foto de WhatsApp, imagem de 1K para tela cheia 1080x1920, B-roll de 720p): `realesrgan-ncnn-vulkan` (Real-ESRGAN, BSD-3, executável portátil; **a instalar pelo usuário**, ainda não está no PATH). Serve para imagem; não conserta texto nem rosto. Conferir o resultado olhando antes de usar.
 
 ## Produção
 Entregar para a skill da rota com o BRIEFING.md. **Projeto em `BOB-videos/clientes/<cliente>/projetos/AAAA-MM-DD_<peca>/`** (estrutura nova, piloto Servitec 23/10/2026):
@@ -208,7 +207,6 @@ Na sessão (worktree) fica só a prévia para mostrar no chat. **Fechamento obri
 - Nunca escrever "igual ao original" sem mostrar a tira de comparação (ver `engenharia-reversa-video`, Gate de leitura).
 - JSON de imagem: colar completo no chat, um por imagem; imagem colada no chat pode não chegar como arquivo, então conferir o disco e pedir para salvar na pasta `assets`.
 - **Música de fundo:** antes de gerar, perguntar qual é o tema e o que o storytelling deve passar. Montar o mapa emocional por trecho do roteiro (gancho, curiosidade, o que está em jogo, ironia, virada, caso não isolado, suspense sem resposta, CTA) e escrever o prompt com essa estrutura no tempo (entrada firme, build, quase silêncio na virada, pulso mais denso, acorde suspenso, abertura no CTA). O tom segue o tema: notícia de segurança pede suspense jornalístico de tensão média, nem sombrio nem festivo. Sem relógio, sem drone de terror, sem "hit" de trailer; baixa sob a voz com ducking. Gerar uma de cada vez (erro 429 em paralelo) e entregar 3 opções para o usuário ouvir.
-- **Gerador de música local (em teste):** `ferramentas/ace-step/` (ACE-Step 1.5, pacote pronto; o usuário instala e roda). O banco de músicas continua o padrão; faixa gerada só entra em cliente depois de aprovada de ouvido e de teste de Content ID.
 - **Som de figurinha e etiqueta:** montar a trilha de efeitos pelos tempos reais da composição (script que lê os tempos do gerador), com sons do arsenal, baixos sob a voz; o usuário ouve e aprova.
 - **Texto na tela sem acento em marca ("INTUS")**; o acento fica só na narração.
 Perfil editado: `python skills/bob-videos/sincronizar_perfis.py` (copia para as duas pastas profiles/; o sincronizar.py da video-edit-reels recria profiles/ e apaga perfis que só existam na cópia).
