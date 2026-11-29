@@ -74,9 +74,10 @@ legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o p
 ## GN · Narrativa: como contar a história (obrigatório antes do G3)
 **Acionar a skill `bob-storytelling` pelo Skill tool** (fases F1-F7: pesquisa, funil de ângulos, formato e virada, gancho, roteiro com tempos, teste de retenção + bob-copy-qa, legenda). Ela chama as skills de narrativa da central (`skills/narrativa/`: bob-angulos, bob-viral, bob-gancho, bob-roteiro, bob-copy-qa, bob-legenda, bob-referencia) e usa os métodos em `skills/narrativa/bob-storytelling/referencias/`. Resumo:
 Antes de escolher qualquer estilo visual, decidir junto com o usuário COMO a história será contada. Abrir a aba **Narrativa (antes do estilo) → Formatos de narrativa** da biblioteca (dados em `biblioteca-narrativa/formatos-narrativos.json`).
+0. **Categoria (A achado · B história surpreendente · C aprendizado · D tese · E "E se" · F parábola · G construção peça por peça · H mundo com regra)**, confirmada com o usuário (`biblioteca-narrativa/PADROES-VENCEDORES.md`).
 1. **Pergunta dramática** que o vídeo inteiro responde (1 frase).
 2. **Funil de ângulos** (cinecode): 10 ângulos → 3 finalistas → teste de previsão (se o fim é adivinhável, cai). Gerar os ângulos com `bob-angulos` (pela bob-storytelling).
-3. **Formato narrativo** N1 a N11 + **tipo de virada** (reversão, revelação, transformação, limiar, espelho, contraste), escrita como antes/depois.
+3. **Formato narrativo** N1 a N22 + **tipo de virada** (reversão, revelação, transformação, limiar, espelho, contraste), escrita como antes/depois.
 4. **Pesquisa em camadas** por marco: o quê, como, por quê, o que custou, detalhe humano (mínimo 3 com fonte; tabela de checagem).
 5. Apresentar ao usuário: pergunta + 3 ângulos + formato + virada + esqueleto com % de tempo. Só seguir com aprovação.
 O formato aprovado define a lista de estilos que o G3 oferece (campo "Estilos que combinam"). Gancho (G4) e roteiro (G5) seguem o esqueleto aprovado aqui. Método completo: `skills/narrativa/bob-storytelling/SKILL.md`.

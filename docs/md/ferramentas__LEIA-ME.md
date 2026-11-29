@@ -28,3 +28,8 @@ Base: compare.html do Barty-Bart (MIT), traduzido.
 - `python servir.py <pasta> 8766` → `http://localhost:8766/comparar.html` (servidor com suporte a avançar no vídeo; o `http.server` comum NÃO serve, o vídeo trava em 0:00).
 - Modos: lado a lado, empilhado, cortina (arrasta para comparar). Marcas na linha do tempo levam a cada animação.
 - Uso: revisão interna e aprovação com cliente (compartilhar tela ou publicar como página).
+
+## analisar-video/ · pacote de análise de storytelling de um vídeo (local, sem API)
+- **Para quê:** medir de um vídeo de referência a fala com tempo, palavras por segundo, cortes fortes e volume, para preencher a ficha de storytelling sem depender do Gemini (cota de 20 chamadas/dia).
+- **Uso:** `python analisar_video.py --pasta <categorias> --lote N --tamanho 10 --saida <pacotes>` e depois `python agregar.py --pacotes <pacotes> --saida biblioteca-narrativa/METRICAS-VIDEOS.md`. Detalhe em `analisar-video/LEIA-ME.md`.
+- **Velocidade:** ~2 s de processamento por segundo de vídeo (modelo `medium` em CPU).
