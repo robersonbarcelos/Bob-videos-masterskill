@@ -37,3 +37,6 @@ Base: compare.html do Barty-Bart (MIT), traduzido.
 ## ffmpeg-skill/ · caixa de ferramentas FFmpeg (A INSTALAR pelo usuário)
 - **Para quê:** HDR para SDR, estabilizar, reduzir ruído, alinhar câmeras, conferir o final por plataforma (PASS/WARN/FAIL) e presets de exportação. Complementa o `reels.py`, não o substitui.
 - **Estado:** auditado por leitura em 29/11/2026 (sem rede, sem `shell=True`); versão fixada `v4.35.0`; instalação isolada, comandos em `ffmpeg-skill/LEIA-ME.md`. Não instalar como skill global.
+
+## Auditoria de voz e música (29/11/2026)
+- CosyVoice, fish-speech e ACE-Step comparados com o que temos: `estudos/AUDITORIA-VOZ-E-MUSICA-2026-11-29.md`. Resumo: CosyVoice não tem português; fish-speech é candidato só pela API (local pede GPU de 24 GB); ACE-Step 1.5 cabe na RTX 2060 e vale um teste para camas instrumentais. Nada instalado.
