@@ -180,3 +180,7 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 ## Yamaha Fazer 250 2008 aprovada (v1, tema claro, selos em grade)
 - Pedido era música GERADA (rock leve, batidas acompanhando transições); entreguei faixa existente (Riding High) por interpretação errada e o Diego manteve assim. Quando pedirem "música estilo X" sem citar arquivo, perguntar/gerar pela ElevenLabs /v1/music (chave no .env) antes de usar a biblioteca.
 - Sem cor informada: l3 = "250 CC" (cilindrada); legendas salvas em LEGENDAS.md na pasta do projeto.
+
+## Biz 125 ES flex 2015 aprovada (v2, tema claro, selos em grade)
+- Música escolhida pelo Diego: NYC Punks (145 BPM, queda 26,0). Selo 3 = ÚNICO DONO (ícone orig); "pneus novos" só em legenda.
+- Regra global: todo pedido de vídeo começa perguntando se passa pelos portões da bob-videos ou se é template; Moto Fácil = template.
