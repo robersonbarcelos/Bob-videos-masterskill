@@ -57,7 +57,7 @@ Formato do vídeo (ranking, podcast a dois, entrevista de rua, talking-head, exp
 Em C, D e B o **Arsenal ONE TAKE** (`biblioteca-motion/arsenal-one-take/DINAMICAS.md`) entra sempre: cena vira a próxima, câmera operador.
 
 ## G2 · Formato
-**Classe de qualidade do final (obrigatório, `ENTREGA-MODELO.md` §2):** A Leve (Reels rápido, WhatsApp) · B Alta (YouTube, institucional, portfólio, anúncio, Reels elaborado ou longo) · C Master (aula/plataforma, arquivo de guarda, fonte em taxa alta). Perguntar junto da plataforma; o padrão é A para Reels curto e B para o resto. Prévia no chat pode ser leve, o final aprovado sai na classe escolhida.
+**Classe de qualidade do final (obrigatório, `ENTREGA-MODELO.md` §2):** A Leve (Reels rápido, WhatsApp) · B Alta (YouTube, institucional, portfólio, anúncio, Reels elaborado ou longo) · C Master (aula/plataforma, arquivo de guarda, fonte em taxa alta). Perguntar junto da plataforma; o padrão é A para Reels curto e B para o resto. Prévia no chat pode ser leve, o final aprovado sai na classe escolhida. **Regra geral (02/12/2026): todo vídeo para postar em Reels sai em 1080x1920, um único arquivo final, sem versão extra em outra resolução.** No cartoon3d isso é `render_final.mjs --scale 1`.
 Proporção (9:16 padrão Reels · 1:1 · 4:5 · 16:9) · duração alvo · plataforma · narração (gravada / voz do Diego no ElevenLabs / sem) ·
 legenda na tela (estilo do perfil) · CTA · legenda do POST · prazo. O que o perfil já define, não perguntar.
 
