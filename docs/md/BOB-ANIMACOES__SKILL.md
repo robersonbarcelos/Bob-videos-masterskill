@@ -27,6 +27,15 @@ Todo estilo ou motor que precise DESENHAR imagem (personagens, painéis, fundos,
 - Os outros motores (animate, hand-drawn, HyperFrames, motion de cards) que precisarem de imagem chamam o CLI `gpt-image` (skill `gpt-image`) do mesmo jeito.
 - **Fora desta regra:** estilos que dependem de **gerador de VÍDEO externo** (Kling, Higgsfield, Seedance, Omni/Flow, colagem IA da rota E) são outra sistemática (`video-engine-gate`, `broll-colagem`, skills 01-15 Seedance). Na biblioteca ficam na família "Gerador de vídeo externo".
 
+## Voz de qualquer filme: sempre ElevenLabs ou VoiceStudio (regra de 09/12/2026)
+Todo estilo, motor ou demo que precise de VOZ (narração, falas de personagem, chamados) usa um destes dois caminhos, com a voz que o cliente ou o projeto definir (não é só a voz do Diego). Nunca depender do Kokoro nem do edge-tts como voz final.
+- **ElevenLabs:** voz salva em `core/tts/vozes_externas.json` (Diego, Dossie, LaBelle, Servitec) ou um `voice_id`. Sempre `eleven_multilingual_v2` (o v3 distorce voz salva). Chave `ELEVENLABS_API_KEY` em `BOB-videos/.env`.
+- **VoiceStudio:** clone ou receita de `ferramentas/voicestudio/vozes.json`, via `narrar.py` (liga o motor sozinho; sussurro não vem de clone).
+- **Opuscar:** `OPUSCAR_VOZ_MOTOR=elevenlabs|voicestudio OPUSCAR_VOZ=<voz> python core/tts/tts.py lines.json out_dir`. Com a variável, `tts.py` e `tts_zh.py` chamam `core/tts/tts_externo.py`, que grava `out_dir/<id>.wav` (24 kHz mono) e o `dur.json` com as durações reais; os tempos das cenas vêm desse arquivo. Uma linha pode trazer `"voz"` próprio (personagens diferentes).
+- Outros motores (animate, hand-drawn, HyperFrames, mg-styles): gerar o áudio por estes caminhos e ajustar as cenas à duração real.
+- **Entrega:** mais de um modelo para escolher de ouvido (`narrar_multi.py`); voz do Diego em blocos contínuos, não frase por frase; avisar o custo de créditos do ElevenLabs antes de gerar muito.
+- Teste de 09/12/2026: uma linha pelos dois caminhos gerou wav 24 kHz e `dur.json` corretos.
+
 ## Qual motor usar
 | Pedido | Motor | Por quê |
 |---|---|---|
