@@ -65,3 +65,11 @@ Projeto: `BOB-videos/clientes/abs-motos/projetos/2026-11-25_black-friday-biz/` (
 - **Gate:** `hf.py check` com 0 erros (shine por transform; `data-layout-allow-occlusion` no contorno do preço; título no quadro 0; nada parado 3 s). Avisos de zona segura são só aviso: as pílulas ficam na faixa baixa onde o Reels pode pôr a legenda.
 - **Cuidados:** não afirmar cor nem ano da moto; placa SUN 1B86 aparece no "revisao suja completa" a ~16 s (não usar); clipes da pasta `outros` (Freitas Express) são de outra oficina.
 - **Pendências:** mira de "PNEU E RELAÇÃO" cai na base do amortecedor; pílula do passo 1 cobre parte do filtro novo; falas conferidas por transcrição, não de ouvido.
+
+## Reel "Reforma da Bizinha" (aprovado 04/12/2026) — melhorias a repetir
+- Projeto: `clientes/abs-motos/projetos/2026-12-04_biz-reforma/` (final `entregas/ABS_reforma_bizinha_v3.mp4`, 50 s, Racing Hard Driving, grade 166,7 BPM, 140 batidas).
+- Gancho B com REWIND: abre na moto pronta + fala real, música baixa, "◀◀ REW" + contador + "VAMOS VOLTAR LÁ PRO INÍCIO…". Usar a peça `rewind-vhs-canonico` e o som `rewind_fita_cassete` (canônicos).
+- Pares antes e depois: mínimo 6 batidas (~2,1 s) de ANTES e 6 de DEPOIS; menos que isso não dá para ver.
+- Card de revelação no TOPO (y≈250), nunca sobre a moto. Marca d'água da ABS no canto inferior esquerdo depois do gancho, até o CTA.
+- Final com a moto pronta: incluir vídeo dos detalhes (frente, escapamento, rodas), não só a foto.
+- Blur na placa; não afirmar cor/ano; CTA com os 2 endereços + WhatsApp (16) 99182-9495. Texto "BIZ 2006 / COM CARA DE 2027." com etiqueta REFORMA GERAL.

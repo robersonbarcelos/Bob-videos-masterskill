@@ -184,3 +184,6 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 ## Biz 125 ES flex 2015 aprovada (v2, tema claro, selos em grade)
 - Música escolhida pelo Diego: NYC Punks (145 BPM, queda 26,0). Selo 3 = ÚNICO DONO (ícone orig); "pneus novos" só em legenda.
 - Regra global: todo pedido de vídeo começa perguntando se passa pelos portões da bob-videos ou se é template; Moto Fácil = template.
+
+## Titan Fan 150 ESI flex 2010 aprovada (v1, tema claro, selos em grade)
+- Música ES Lasers And Stuff (135 BPM, queda 13,5). Selo 3 = FLEX; l3 = 150 ESI. Pedido tratado como template (sem portões).
