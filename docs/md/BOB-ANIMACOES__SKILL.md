@@ -18,6 +18,15 @@ Incidente 16/10/2026: 3 testes feitos "à mão" em canvas/three.js, fora dos mot
 - [ ] **2 a 3 quadros parados** em 1080x1920, lado a lado com a referência, aprovados pelo usuário ANTES de animar. Teste também passa por aqui.
 - [ ] Se o estilo pedido não existe em nenhum motor: criar estilo novo pelo `skill-animate/new-style.md` (ou STYLE.md no opuscar) com as referências, não improvisar.
 
+## Imagem gerada por IA: sempre pela chave OpenAI (regra de 09/12/2026)
+Todo estilo ou motor que precise DESENHAR imagem (personagens, painéis, fundos, folhas de peças) usa a chave OpenAI, modelo `gpt-image-2`. Nunca desenhar personagem substituto em código e não depender do Codex CLI.
+- **Opuscar (estilos ✦: Comic History, Manga Panels, Text Flash Cuts):** `python core/image/gen_image.py ...` (dentro de `opuscar/`). Com o Codex ausente ele entra sozinho no backend OpenAI (`core/image/gen_image_openai.py`, patch nosso; original guardado em `gen_image.py.orig`). Mesmos argumentos do motor: `"<prompt>" --aspect 9:16 --ref <ficha> --edit --out <pasta> --name <base>`, mais `--quality low|medium|high` (padrão medium).
+- `python core/image/gen_image.py --check` confere chave, CLI `gpt-image` e acesso ao modelo (sem gerar nem cobrar).
+- Chave: `OPENAI_API_KEY` em `SKILLS/gpt-image2-skill/.env`; entra só no processo do comando, nunca é exibida.
+- **Antes de gerar:** dizer ao usuário quantas imagens, de quê e em qual qualidade (cobra por chamada; high custa cerca de 10x o low). Rascunho em `low`, arte final em `high`.
+- Os outros motores (animate, hand-drawn, HyperFrames, motion de cards) que precisarem de imagem chamam o CLI `gpt-image` (skill `gpt-image`) do mesmo jeito.
+- **Fora desta regra:** estilos que dependem de **gerador de VÍDEO externo** (Kling, Higgsfield, Seedance, Omni/Flow, colagem IA da rota E) são outra sistemática (`video-engine-gate`, `broll-colagem`, skills 01-15 Seedance). Na biblioteca ficam na família "Gerador de vídeo externo".
+
 ## Qual motor usar
 | Pedido | Motor | Por quê |
 |---|---|---|
