@@ -36,6 +36,9 @@ Todo estilo, motor ou demo que precise de VOZ (narração, falas de personagem, 
 - **Entrega:** mais de um modelo para escolher de ouvido (`narrar_multi.py`); voz do Diego em blocos contínuos, não frase por frase; avisar o custo de créditos do ElevenLabs antes de gerar muito.
 - Teste de 09/12/2026: uma linha pelos dois caminhos gerou wav 24 kHz e `dur.json` corretos.
 
+## Fontes: nunca chinesas (regra de 09/12/2026)
+Nossos vídeos são em pt-BR ou inglês. Não baixar nem usar fonte chinesa/japonesa/coreana nem em teste. Quando um demo pedir uma fonte CJK (Alimama, Douyin, HarmonyOS, Resource Han, LXGW etc.) que não temos, testar com fonte nossa (Anton para títulos pesados, Inter para texto) e trocar a copy do demo para pt-BR ou inglês no filme real. Demo cujo texto é só chinês e não tem versão nossa: marcar como candidato a sair. Para recortes de fonte, usar só os caracteres latinos.
+
 ## Qual motor usar
 | Pedido | Motor | Por quê |
 |---|---|---|
