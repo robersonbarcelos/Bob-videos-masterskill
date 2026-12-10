@@ -187,3 +187,8 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 
 ## Titan Fan 150 ESI flex 2010 aprovada (v1, tema claro, selos em grade)
 - Música ES Lasers And Stuff (135 BPM, queda 13,5). Selo 3 = FLEX; l3 = 150 ESI. Pedido tratado como template (sem portões).
+
+## CB Twister 250 2008 aprovada (v1, tema claro, selos em grade, fonte horizontal 1024x576)
+- Novo no kit: textos.km_custom {"txt","icone"} troca o selo do km por outro dado quando não há km (usar km "0"); overlay_build.pre_kmcustom.py é o backup.
+- titan_kit: recorte "detalhe" agora proporcional à altura (serve 854x480 e 1024x576); backup titan_kit.pre_proporcional.py.
+- Capa a partir do primeiro quadro do vídeo (crop 860x450 + fundo desfocado). Música ES LEGENDS (86 BPM, cut 4/gancho 8, queda 13,0).
