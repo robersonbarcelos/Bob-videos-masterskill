@@ -111,7 +111,8 @@ Sons extras aprovados: rise antes da virada, glitch no flash, ding mais alto no 
 - Legenda atrás da pessoa (gancho): 3 variações testadas (ink, loud, keynote) em `clientes/bnb-connect/projetos/2026-10-10_teste-legendas/`; escolha pendente.
 
 ## Voz de narração (aprovada em 16/10/2026)
-**PADRÃO / TOP 1: `Glauce acolhedora`** (a própria Glauce preferiu esta). Amostra de referência do resultado: `BOB-videos/clientes/bnb-connect/vozes/glauce-clonagem/testes/Glauce_acolhedora-pausa_blocos.mp3`. Usar sempre que o vídeo precisar de narração na voz dela; `Glauce completa` é a 2ª opção e as BNB Voz 1/2/3 ficam para quando não for falar como a Glauce.
+- **PADRÃO ÚNICO desde 13/12/2026: ElevenLabs v4**, "Glauce BNB (clone)", voice_id `2UtjeN9K7Y2xHkmGfmp4`, seed 7, para TODA narração da Glauce (calma ou com emoção). Receita e texto modelo em `vozes/glauce-elevenlabs/MODELAGEM-V4.md`.
+(Histórico, não usar mais como padrão) **Antiga TOP 1 no VoiceStudio: `Glauce acolhedora`** (a própria Glauce preferiu esta). Amostra de referência do resultado: `BOB-videos/clientes/bnb-connect/vozes/glauce-clonagem/testes/Glauce_acolhedora-pausa_blocos.mp3`. Usar sempre que o vídeo precisar de narração na voz dela; `Glauce completa` é a 2ª opção e as BNB Voz 1/2/3 ficam para quando não for falar como a Glauce.
 Usar quando o vídeo pedir narração que não foi gravada pela Glauce (gate GV do orquestrador bob-videos).
 | Voz | Motor | Como chamar | Amostra aprovada |
 |---|---|---|---|
@@ -154,3 +155,18 @@ Formato: a Glauce lê a pergunta no começo do take e responde. O sticker "Faça
 - **Selos em recorte** (vídeo 3, Superhost e Preferido dos hóspedes): `--overlay "png|t0|t1|cx|cy|largura|sons"` no caixinha.py. Recortes prontos em `kit/assets_cards/selos/` (contorno branco + sombra; Preferido = recorte do topo do print em cartão arredondado). Ficam um pouco abaixo do sticker (y≈500 a 560), Superhost à direita, Preferido à esquerda, entram na palavra que ela cita com "pulo" de escala 0,45 s e saem com fade 0,25 s. Sons do arsenal: Superhost = `swoosh_whoosh_1` + `sino_acerto_ding`; Preferido = `swoosh_15` + `sino_acerto_correct`.
 - **Final sem o gesto de parar a gravação:** terminar ~0,4 s depois da última palavra (variável `CAUDA`, padrão 0,55) e iniciar o fade para a logo ali (vídeo 10).
 - Projeto fechado: `projetos/2026-11-16_caixinha-perguntas/entregas/` (11 vídeos).
+
+## Regra canônica: movimento fluido em vídeo com fotos (14/12/2026)
+
+Vale para todo vídeo da BNB CONNECT montado com fotos (zoom, pan, Ken Burns, tour de imóvel, Casas com Alma), com ou sem IA.
+
+- Zoom e pan em **velocidade constante** do primeiro ao último quadro de cada cena.
+- **Nunca frear nem parar** o movimento antes da troca. O corte seco acontece com a imagem ainda em movimento.
+- Proibido: easing que assenta no fim (ease-out, cosseno), pausa antes do corte, foto parada.
+- ffmpeg: zoompan com `E = on/N` (linear), escala de trabalho 3240x5760 para não serrilhar.
+- Prompts de vídeo IA (Higgsfield etc.): pedir "continuous camera motion until the cut, no slowing down or pause before the cut".
+- Referência aprovada: `VIDEO-PREMIUM/previa/v40` (PREVIA_v40c_fluida), Pé na Areia Maresias Paradise.
+
+## Repertório de movimentos de câmera (gate de vídeos de imóveis)
+
+Antes do GN, G3 e G6 de todo vídeo de imóvel da BNB CONNECT, abrir `BOB-videos/clientes/bnb-connect/REPERTORIO-MOVIMENTOS-CAMERA.md` e escolher um pacote de movimento (Calmo, Ritmado ou Tour) para o plano de cenas.

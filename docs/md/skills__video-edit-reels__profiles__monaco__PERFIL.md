@@ -18,3 +18,8 @@ Voz: "nós", sofisticado, tranquilo, hospitalidade de hotel; verbos cuidar, rece
 
 ## Templates de capa (JSON)
 Modelos de capa da Mônaco (9:16 com recuo 4:5, estilos Bordas e Moldura fade; YouTube 16:9 Gaviões e Festa junina nos dois estilos) indexados em `skills/video-edit-reels/profiles/reels-monaco/templates/LEIA-ME-CAPAS.md` e em `Master-social-design-system/clients/monaco-banheiros/monaco/templates/`.
+## Voz de narração (vídeos com narração pedida pelo Diego)
+Voz MONACO: perfil salvo "MONACO (clone da T1 aprovada)" no VoiceStudio (vozes.json, modo perfil). Detalhes e armadilhas em `clientes/monaco/vozes/LEIA-ME.md`. Vídeo modelo: `projetos/2026-11-26_faq-como-funciona/` (YouTube 16:9, estilo Vidro Escuro; recorte do trailer real com borda branca em `fonte/hf/img/trailer_adesivo.png`).
+**ElevenLabs v4 (APROVADA 13/12/2026, padrão):** "MONACO narrador", voice_id `xFpEqCMYPKVA6dSVc3Tn` (clone da T1 aprovada). eleven_v4, stability .45, similarity .80, style .20, seed 7; tags contidas ([calm] [serious] [warm]) e pausas por tag; texto inteiro numa chamada. Take de referência: `vozes/testes-v4/MONACO_narrador_v4_take1.mp3`. VoiceStudio fica como alternativa grátis.
+
+**VOZ MONACO** e modelo de vídeo aprovados em 27/11/2026: estilo salvo na biblioteca em `biblioteca-motion/estilos/09-monaco-faq-vidro-escuro` (aba Estilos aprovados). Para narrar, sempre `--voz MONACO`.

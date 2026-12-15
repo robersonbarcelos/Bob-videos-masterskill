@@ -51,3 +51,16 @@ Projeto: `clientes/carol-staggemeier/projetos/2026-11-11_fada-madrinha` · Peça
 - **Gates que o Diego pediu neste formato:** roteiro e gancho aprovados, plano visual por cena, quadros-chave em folha (duas rodadas), só então animar.
 - **Lições:** separar o pano da mesa (contorno manual; separação por cor falha com madeira e bege) para ele sumir quando vira fita; tirar as fibras grandes do papel em parede e mesa; encher os planos abertos com letreiro, estrelas e objetos, porque o livro é mais largo que alto.
 
+
+## Voz clonada (VoiceStudio)
+- Clonada em 04/12/2026 a partir de áudio de WhatsApp enviado pelo usuário; **autorização da Carol confirmada pelo usuário**.
+- Perfil VoiceStudio: `Carol Staggemeier (clone autorizado)`; voz em `ferramentas/voicestudio/vozes.json` ("Carol Staggemeier"). Uso: `narrar.py texto.txt saida.mp3 --voz "Carol Staggemeier"`.
+- Referência: trecho de 8 s (`vozes/clonagem/referencias/carol-ref-8s.wav`; o VoiceStudio aceita no máximo 20 s). Original de 46 s guardado na mesma pasta.
+- Licença do OmniVoice (CC-BY-NC, não comercial) aceita pelo usuário em 04/12/2026.
+- **Atualização 04/12/2026:** voz oficial = variação A (referência limpa de 8 s com denoise/normalização, velocidade 1.0). Perfil VoiceStudio agora é `Carol varA`; a entrada "Carol Staggemeier" do `vozes.json` aponta para ele. Variações B e C descartadas.
+
+## Voz no ElevenLabs v4 e regras de fala (13/12/2026)
+- Carol é gaúcha: pedir sotaque gaúcho na tag de abertura; "de" e "te" soam "dê" e "tê" (nunca "dji"/"tchi").
+- **Nunca usar "bah"** na fala dela (nem todo gaúcho usa; ela não usa). "Tu" pode.
+- **VOZ APROVADA (13/12/2026): "Carol Staggemeier (so 2min)", ElevenLabs `s9yVMPA6ZoMlHpawD2tF`**, clonada SÓ da gravação longa `vozes/clonagem/referencias/carol-ref-2026-12-13-longa-2min.m4a` (gravador do celular; nunca usar áudio de WhatsApp, abafa). Modelo **eleven_v4**: stability .45, similarity .85, style .20, seed 7. Take aprovado: `testes-voz/2026-12-13_clone-so-2min/K1_coquetel_v4.mp3`.
+- Tags: só contidas ([calm] [warm] [curious] [serious] [happy]). Evitar [playful] [laughs] [excited]: mudam o timbre. Sem tag de sotaque e sem grafia forçada ("tê", "dê"): o clone já fala "de"/"te" do jeito dela.
