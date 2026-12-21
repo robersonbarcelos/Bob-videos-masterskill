@@ -192,3 +192,6 @@ Uma pasta só por cliente: `BOB-videos/clientes/motofacil/`
 - Novo no kit: textos.km_custom {"txt","icone"} troca o selo do km por outro dado quando não há km (usar km "0"); overlay_build.pre_kmcustom.py é o backup.
 - titan_kit: recorte "detalhe" agora proporcional à altura (serve 854x480 e 1024x576); backup titan_kit.pre_proporcional.py.
 - Capa a partir do primeiro quadro do vídeo (crop 860x450 + fundo desfocado). Música ES LEGENDS (86 BPM, cut 4/gancho 8, queda 13,0).
+
+## Biz 125 ES flex 2014 aprovada (21/12/2026, tema claro, selos em grade)
+- Capa: nunca esfumar as bordas da foto da moto (apagou as rodas e foi reprovado). Usar o recorte nítido da foto na maior resolução disponível, moto inteira; completar as laterais fora da moto.
